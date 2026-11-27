@@ -156,7 +156,7 @@ select.mchip{padding-inline:12px 8px}
 .mlive{position:absolute;left:12px;bottom:50px;z-index:2;display:flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--ink);max-width:calc(100% - 90px)}
 .mlive b{font-weight:700}.pulse{width:8px;height:8px;border-radius:50%;background:#2fa36b;flex:none;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:npl 2s infinite;display:inline-block}
 @keyframes npl{70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
-.mlab.port.live{font-weight:500;color:light-dark(#3d5566,#b8c8d6)}.no-ais .mlab.live,.no-ais .mlive{display:none}
+.mlab.port.live{font-weight:500;color:light-dark(#3d5566,#b8c8d6);display:none}.mlab.port.live.big,.zl .mlab.port.live{display:block}.no-ais .mlab.live,.no-ais .mlive{display:none}
 @media(max-width:700px){.mlive{bottom:12px;font-size:12px}}
 .mctl{position:absolute;right:12px;bottom:28px;display:grid;background:var(--paper);border-radius:10px;box-shadow:0 2px 6px #0003;overflow:hidden;z-index:3}
 .mctl button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:600 21px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -789,7 +789,7 @@ async function loadAIS(){if(AIS.st==='loading')return;AIS.st='loading';aisChip()
 let LPM=[];const PLAB={};
 function livePorts(){for(const m of LPM)m.remove();LPM=[];if(!MAP||AIS.st!=='ok')return;const cnt={};for(const v of Object.values(AIS.by))if(v.dk&&v.etaMs&&v.etaMs>Date.now()-12*36e5&&v.etaMs<Date.now()+7*864e5)cnt[v.dk]=(cnt[v.dk]||0)+1;
   for(const[p,e]of Object.entries(PLAB)){const k=PLOC[p];e.textContent=k&&cnt[k]?`${p} · ${cnt[k]} arriving`:p}
-  const own=new Set(Object.values(PLOC));for(const[k,n]of Object.entries(cnt)){if(own.has(k))continue;const L=LOC[k];const e=document.createElement('button');e.className='mlab port live';e.textContent=`${L[0]} · ${n} arriving`;e.setAttribute('aria-label',`${L[0]}, ${n} ships arriving in the next 7 days`);
+  const own=new Set(Object.values(PLOC));for(const[k,n]of Object.entries(cnt)){if(own.has(k))continue;const L=LOC[k];const e=document.createElement('button');e.className='mlab port live'+(n>=2?' big':'');e.textContent=`${L[0]} · ${n} arriving`;e.setAttribute('aria-label',`${L[0]}, ${n} ships arriving in the next 7 days`);
     e.addEventListener('click',ev=>{ev.stopPropagation();pick({k:'lport',id:k})});LPM.push(new maplibregl.Marker({element:e,anchor:'left',offset:[8,0]}).setLngLat([L[2],L[1]]).addTo(MAP))}}
 function aisChip(){const b=document.querySelector('.mchip[data-k="ais"]');if(!b)return;const n=Object.keys(AIS.by).length;
   const lv=$('#mlive');if(lv)lv.innerHTML=AIS.st==='ok'?`<i class="pulse"></i><b>${n}</b> Handysize-sized ships live in the Baltic · updated ${ago(AIS.at)}`:AIS.st==='off'?'Live AIS is off in this preview. It runs on the hosted site.':'<i class="pulse"></i>Loading live ships…';
@@ -985,7 +985,7 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
     if(k==='ship')mk(p,'s',ICON.ship,'ship:'+o.id,o.name+', open at '+port,()=>pick({k:'ship',id:o.id}));
     else mk(p,'c',ICON.cargo,'cargo:'+o.id,n0(o.qty)+' t '+o.what+' from '+port,()=>pick({k:'cargo',id:o.id}))});
   md.deals.filter(d=>d.status==='fixed').forEach(d=>{const v=vesselAt(d);mk(v.p,'v',ICON.arrow,'deal:'+d.id,'Voyage of '+ship(d.ship).name,()=>pick({k:'deal',id:d.id}),v.b)});
-  const zoomCls=()=>{const z=map.getZoom();g.classList.toggle('zp',z>=4.2);g.classList.toggle('zs',z>=1.6&&z<6.2);const b=map.getBearing(),pt=map.getPitch();const c=$('#mcomp');if(c)c.style.transform=`rotate(${-b}deg)`;const t=$('#m3d');if(t)t.setAttribute('aria-pressed',pt>10)};
+  const zoomCls=()=>{const z=map.getZoom();g.classList.toggle('zp',z>=4.2);g.classList.toggle('zs',z>=1.6&&z<6.2);g.classList.toggle('zl',z>=5.6);const b=map.getBearing(),pt=map.getPitch();const c=$('#mcomp');if(c)c.style.transform=`rotate(${-b}deg)`;const t=$('#m3d');if(t)t.setAttribute('aria-pressed',pt>10)};
   let occT=0;const occ=()=>{occT=0;const tr=map.transform;if(!tr||!tr.isLocationOccluded)return;for(const[e,p]of MKP){let hid=false;try{hid=tr.isLocationOccluded(new maplibregl.LngLat(p[0],p[1]))}catch(err){}e.classList.toggle('occ',hid)}};
   map.on('move',()=>{zoomCls();if(!occT)occT=requestAnimationFrame(occ)});zoomCls();map.once('idle',occ);
   map.on('load',()=>{for(const id of['neg','fix','bal'])map.on('click',id,e=>{const f=e.features&&e.features[0];if(f)pick({k:'deal',id:f.properties.id},false)});
