@@ -1789,6 +1789,13 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
       wake(px,py,s,v.rot,col,a*.32*inA);hull(px,py,s,v.rot,col,a*inA)});
     // cargoes at ports
     for(const[n,[lon,lat]]of Object.entries(PORT)){const[px,py]=S(lon,lat),q=s*.95;x.save();x.globalAlpha=inA*(n==='A'?1:.75);x.fillStyle=n==='A'?BLUE:INK;x.beginPath();x.roundRect(px-q,py-q,2*q,2*q,q*.35);x.fill();x.restore()}
+    // the brokers: a person with a name tag at the heart of each network
+    const BN={A:'Riga',B:'Gdańsk',C:'Gothenburg',D:'Luleå'};for(const[n,[lon,lat]]of Object.entries(NETC)){let a=terr;if(sweep>0&&sweep<1.3){const sx=R.x-R.w*.2+sweep*R.w*1.4;if(S(lon,lat)[0]<sx)a*=0}if(a<=0)continue;if(zoomA>0&&n!=='A')a*=1-.7*zoomA;
+      const[px,py]=S(lon,lat),u=Math.max(5,Math.min(9,s*.9)),col=n==='A'?BLUE:INK;x.save();x.globalAlpha=a*inA;x.fillStyle=BG;x.beginPath();x.arc(px,py-u*.3,u*1.75,0,7);x.fill();x.fillStyle=col;
+      x.beginPath();x.arc(px,py-u*.95,u*.55,0,7);x.fill();x.beginPath();x.moveTo(px-u,py+u*.75);x.quadraticCurveTo(px-u,py-u*.15,px,py-u*.15);x.quadraticCurveTo(px+u,py-u*.15,px+u,py+u*.75);x.closePath();x.fill();
+      const tag='Broker, '+BN[n];x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(tag).width;x.fillStyle=BG;x.beginPath();x.roundRect(px-tw/2-6,py+u*1.2,tw+12,16,8);x.fill();x.strokeStyle=col;x.globalAlpha=a*inA*.5;x.lineWidth=1;x.stroke();x.globalAlpha=a*inA;x.fillStyle=col;x.textAlign='center';x.fillText(tag,px,py+u*1.2+11.5);x.restore()}
+    // label your cargo
+    const yc=seg(t,7.6,8.6)*(1-seg(t,10.8,11.4));if(yc>0){const[px,py]=pA,tag='Your cargo';x.save();x.globalAlpha=yc*inA;x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(tag).width;x.fillStyle=BLUE;x.beginPath();x.roundRect(px+s+4,py-8,tw+12,16,8);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(tag,px+s+10,py+3.5);x.restore()}
     // light sweep
     if(sweep>0&&sweep<1.3){const sx=R.x-R.w*.2+sweep*R.w*1.4;const g=x.createLinearGradient(sx-60,0,sx+20,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.75,dk?'rgba(255,255,255,.10)':'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(sx-60,R.y,80,R.h)}
     // the fair matches
