@@ -157,7 +157,12 @@ select.mchip{padding-inline:12px 8px}
 .mlive b{font-weight:700}.pulse{width:8px;height:8px;border-radius:50%;background:#2fa36b;flex:none;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:npl 2s infinite;display:inline-block}
 @keyframes npl{70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 .mlab.port.live{font-weight:500;color:light-dark(#3d5566,#b8c8d6);display:none}.zl .mlab.port.live{display:block}
-.no-market .pin.mk:not(.match):not(.sel){display:none}.pin.mine{width:38px;height:38px;box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 80%,transparent),0 3px 10px #0007;z-index:3}
+.no-nships .pin.s.mk:not(.match):not(.sel),.no-ncargo .pin.c.mk:not(.match):not(.sel){display:none}
+.gmap .pin.hull{width:24px;height:24px;border:0;background:none;box-shadow:none;border-radius:0;padding:0;position:relative;overflow:visible;color:inherit}
+.pin.hull svg{width:100%;height:100%;fill:light-dark(#1e9e64,#3cc98a);stroke:#fff;stroke-width:3;filter:drop-shadow(0 1px 2px #0006);position:relative;z-index:1}
+.gmap .pin.hull.mine{width:32px;height:32px}.pin.hull.mine::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:2.5px solid light-dark(#1e9e64,#3cc98a);background:color-mix(in srgb,light-dark(#1e9e64,#3cc98a) 14%,transparent)}
+.gmap .pin.hull:hover,.gmap .pin.hull.sel{transform:none;box-shadow:none}.pin.hull.sel::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:3px solid #ffcf33}
+.pin.v.hull{display:grid}.tri.ns{background:light-dark(#1e9e64,#3cc98a)}.pin.mine{width:38px;height:38px;box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 80%,transparent),0 3px 10px #0007;z-index:3}
 .mlab.voy{display:block;pointer-events:auto;border:0;background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 8px;font:600 12px Inter,sans-serif;box-shadow:0 1px 4px #0003;cursor:pointer;text-shadow:none}
 .mlab.rlab{display:block;background:#1a73e8;color:#fff;border-radius:6px;padding:4px 9px;font:600 12.5px Inter,sans-serif;text-shadow:none;box-shadow:0 2px 6px #0004}.mlab.rlab.bal{background:var(--paper);color:var(--ink)}
 .ring{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid #1a73e8;flex:none}.mleg .d+.d{margin-left:-2px}
@@ -773,7 +778,7 @@ ${c.sanc==='review'?`<div class="note warn" style="margin-top:10px">Name similar
 ${c.docs.length<DOCS.length?'<div class="demo" style="margin-top:6px">Can’t approve until every document is in.</div>':''}${!(contactOf(c)&&contactOf(c).phoneOk&&contactOf(c).emailOk)?'<div class="demo" style="margin-top:6px">Can’t approve without a verified phone number and contact email.</div>':''}</div>`).join('')||'<div class="empty">Queue is empty. Register a company on the Members tab to test it.</div>'}</div>
 <div class="card"><h3>Audit log</h3>${S.audit.length?`<ul class="feed">${S.audit.slice(0,12).map(a=>`<li>${esc(a.t)}<time>${dt(a.at)}</time></li>`).join('')}</ul>`:'<div class="empty">No decisions yet.</div>'}</div>`}
 // world map (MapLibre GL, globe)
-const ML={market:false,ais:true};let MROUTE=null,RLAB=[];
+const ML={nships:true,ncargo:false,ais:true};let MROUTE=null,RLAB=[];
 const mine=x=>x&&x.co===S.me;const myDeal=d=>d.owner===S.me||d.chrt===S.me;
 // Live AIS from Fintraffic Digitraffic (open data, CC BY 4.0, Baltic coverage). Ships not on Naupact: position only, never offered.
 const AIS={st:'idle',meta:null,fc:{type:'FeatureCollection',features:[]},by:{},at:0,timer:null};
@@ -864,7 +869,7 @@ function mapData(){const vis=x=>x.st==='open'&&co(x.co).status==='verified';
 function vesselAt(d){const sh=ship(d.ship),cg=cargo(d.cargo);const bal=pts(sh.port,cg.load),lad=pts(cg.load,cg.disch);
   const[line,f]=[[bal,.5],[bal,.92],[lad,.02],[lad,.5],[lad,1],[lad,1]][d.stage];const p=along(line,f),q=along(line,Math.min(1,f+.01)),q0=along(line,Math.max(0,f-.01));
   return{p,b:f>=1?brg(q0,p):brg(p,q)}}
-const ICON={ship:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 14h16l-2.2 5.2a1.5 1.5 0 0 1-1.4.8H7.6a1.5 1.5 0 0 1-1.4-.8L4 14zm3-6h4V5h2v3h4l1.5 5h-13L7 8z"/></svg>',
+const ICON={hull:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3Q29 12 29 22L29 35Q20 38 11 35L11 22Q11 12 20 3Z"/></svg>',ship:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 14h16l-2.2 5.2a1.5 1.5 0 0 1-1.4.8H7.6a1.5 1.5 0 0 1-1.4-.8L4 14zm3-6h4V5h2v3h4l1.5 5h-13L7 8z"/></svg>',
   cargo:'<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2zM5 9.1l6 3v7.4l-6-3V9.1zm8 10.4v-7.4l6-3v7.4l-6 3z"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 20 21l-8-4-8 4z"/></svg>',
   search:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>'};
@@ -872,10 +877,10 @@ let MAPKEY='';function vMap(){const mk0=S.me+'|'+(me()?me().type:'');if(mk0!==MA
   return`<div class="gmap ${MAPSEL?'open':''}" id="gmap"><aside class="mpanel" id="mpanel" ${MAPSEL?'':'hidden'}><div class="mhandle" aria-hidden="true"></div><div id="mpbody">${MAPSEL?infoHtml(MAPSEL):''}</div></aside><div class="mstage"><div id="map" class="mapcanvas" role="region" aria-label="Interactive globe of Naupact ships, cargoes and deals"><div class="mload"><span class="spin"></span> Loading map…</div></div>
 <div class="mtop"><div class="msearch">${ICON.search}<input id="msq" placeholder="Search ports, ships, cargoes" autocomplete="off" aria-label="Search the map"><button class="mx" data-act="msclear" aria-label="Clear search">×</button></div>
 <div class="mres" id="mres" hidden></div>
-<div class="mchips">${chip('ais','<i class="tri st"></i>Live ships…')}${chip('market',`<i class="d s"></i>Naupact market ${md.ships.filter(x=>!mine(x)).length+md.cargoes.filter(x=>!mine(x)).length}`)}
+<div class="mchips">${chip('ais','<i class="tri st"></i>Live ships…')}${chip('nships',`<i class="tri ns"></i>Naupact ships ${md.ships.filter(x=>!mine(x)).length}`)}${chip('ncargo',`<i class="d c"></i>Naupact cargoes ${md.cargoes.filter(x=>!mine(x)).length}`)}
 <select class="mchip" id="mreg" aria-label="Jump to a region"><option value="">Jump to…</option>${Object.entries(MREG).map(([k,[l]])=>`<option value="${k}">${l}</option>`).join('')}</select></div></div>
 <div class="mctl"><button data-act="m3d" aria-label="Tilt to 3D" id="m3d">3D</button><button data-act="mnorth" aria-label="Reset to north" id="mcomp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="var(--red)"/><path d="M12 21l-4-9h8z" fill="var(--mute)"/></svg></button><span class="msep"></span><button data-act="mzin" aria-label="Zoom in">+</button><button data-act="mzout" aria-label="Zoom out">−</button><span class="msep"></span><button data-act="mglobe" aria-label="Show the whole globe"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.9-8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg></button></div>
-<div class="mlive" id="mlive"><i class="pulse"></i>Loading live ships…</div><div class="mleg"><span><i class="d c"></i><i class="d s"></i>Your cargo or ship</span><span><i class="ring"></i>Likely open for your cargo</span><span><i class="tri mv"></i>Other live ships</span></div></div></div>`}
+<div class="mlive" id="mlive"><i class="pulse"></i>Loading live ships…</div><div class="mleg"><span><i class="tri ns"></i>Ship on Naupact</span><span><i class="tri mv"></i>Other live ship</span><span><i class="d c"></i>Cargo</span><span><i class="ring"></i>Likely open for your cargo</span></div></div></div>`}
 function mapIntro(){return''}
 function focusItem(){const m=me();if(!m)return null;const g=S.cargoes.find(x=>x.co===m.id&&x.st==='open'),sh=S.ships.find(x=>x.co===m.id&&x.st==='open');
   if(m.type==='Charterer'&&g)return{k:'cargo',id:g.id};if(m.type==='Owner'&&sh)return{k:'ship',id:sh.id};return g?{k:'cargo',id:g.id}:sh?{k:'ship',id:sh.id}:null}
@@ -970,7 +975,7 @@ function mapLayers(){const md=mapData();
     bal:lineFC(md.deals.map(d=>[pts(ship(d.ship).port,cargo(d.cargo).load),{id:d.id}])),
     neg:lineFC(md.deals.filter(d=>d.status!=='fixed').map(d=>[pts(cargo(d.cargo).load,cargo(d.cargo).disch),{id:d.id}])),
     fix:lineFC(md.deals.filter(d=>d.status==='fixed').map(d=>[pts(cargo(d.cargo).load,cargo(d.cargo).disch),{id:d.id}]))}}
-function applyLayers(){const g=$('#gmap');if(!g)return;for(const k of['market','ais'])g.classList.toggle('no-'+k,!ML[k]);
+function applyLayers(){const g=$('#gmap');if(!g)return;for(const k of['nships','ncargo','ais'])g.classList.toggle('no-'+k,!ML[k]);
   for(const b of document.querySelectorAll('.mchip[data-k]'))b.setAttribute('aria-pressed',ML[b.dataset.k]);
   if(MAP&&MAP.getLayer('tape')){MAP.setLayoutProperty('tape','visibility','none');for(const id of['ais-dot','ais-hi','ais-likely','likely-ln'])if(MAP.getLayer(id))MAP.setLayoutProperty(id,'visibility',ML.ais?'visible':'none');for(const id of['bal','neg-case','neg','fix-case','fix'])MAP.setLayoutProperty(id,'visibility','none')}}
 async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
@@ -1017,9 +1022,9 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
   const byPort={};const at=(port,o)=>{(byPort[port]=byPort[port]||[]).push(o)};md.ships.forEach(s=>at(s.port,['ship',s]));md.cargoes.forEach(c=>at(c.load,['cargo',c]));
   for(const[port,arr]of Object.entries(byPort))arr.forEach(([k,o],i)=>{const base=ll(port);const n=arr.length,ang=(i/n)*2*Math.PI,off=n>1?.18:0;const p=[base[0]+Math.cos(ang)*off/Math.cos(base[1]*R2),base[1]+Math.sin(ang)*off];
     const own=mine(o)?' mine':' mk';
-    if(k==='ship')mk(p,'s'+own,ICON.ship,'ship:'+o.id,(own===' mine'?'Your ship ':'')+o.name+', open at '+port,()=>pick({k:'ship',id:o.id}));
+    if(k==='ship')mk(p,'s hull'+own,ICON.hull,'ship:'+o.id,(own===' mine'?'Your ship ':'')+o.name+', open at '+port,()=>pick({k:'ship',id:o.id}));
     else mk(p,'c'+own,ICON.cargo,'cargo:'+o.id,(own===' mine'?'Your cargo: ':'')+n0(o.qty)+' t '+o.what+' from '+port,()=>pick({k:'cargo',id:o.id}))});
-  md.deals.filter(d=>d.status==='fixed'&&myDeal(d)).forEach(d=>{const v=vesselAt(d),sh=ship(d.ship),cg=cargo(d.cargo);mk(v.p,'v mine',ICON.arrow,'deal:'+d.id,'Your voyage: '+sh.name,()=>pick({k:'deal',id:d.id}),v.b);
+  md.deals.filter(d=>d.status==='fixed'&&myDeal(d)).forEach(d=>{const v=vesselAt(d),sh=ship(d.ship),cg=cargo(d.cargo);mk(v.p,'v hull mine',ICON.hull,'deal:'+d.id,'Your voyage: '+sh.name,()=>pick({k:'deal',id:d.id}),v.b);
     const e=document.createElement('button');e.className='mlab voy';e.textContent=`${sh.name} · ${cg.load} → ${cg.disch}`;e.addEventListener('click',ev=>{ev.stopPropagation();pick({k:'deal',id:d.id})});MKP.push([e,v.p]);new maplibregl.Marker({element:e,anchor:'left',offset:[22,0]}).setLngLat(v.p).addTo(map)});
   const zoomCls=()=>{const z=map.getZoom();g.classList.toggle('zp',z>=4.2);g.classList.toggle('zs',z>=1.6&&z<6.2);g.classList.toggle('zl',z>=5.6);const b=map.getBearing(),pt=map.getPitch();const c=$('#mcomp');if(c)c.style.transform=`rotate(${-b}deg)`;const t=$('#m3d');if(t)t.setAttribute('aria-pressed',pt>10)};
   let occT=0;const occ=()=>{occT=0;const tr=map.transform;if(!tr||!tr.isLocationOccluded)return;for(const[e,p]of MKP){let hid=false;try{hid=tr.isLocationOccluded(new maplibregl.LngLat(p[0],p[1]))}catch(err){}e.classList.toggle('occ',hid)}};
