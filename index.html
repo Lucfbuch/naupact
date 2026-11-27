@@ -287,7 +287,12 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 .rp-spark{width:min(240px,50%);height:44px;color:var(--rr)}
 .rp-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.rp-board div{padding:12px 0 0}.rp-board div+div{border-left:1px solid var(--rhair);padding-left:14px}
 .rp-board dt{font-size:12.5px;color:var(--rgrey)}.rp-board dd{margin:2px 0 0;font:800 34px/1 Archivo,sans-serif;font-stretch:112%}
-.rp-doubt{padding:clamp(64px,8vw,120px) 0 clamp(56px,7vw,96px);background:var(--rtint)}
+.rp-doubt{padding:clamp(64px,8vw,120px) 0 clamp(56px,7vw,96px);background:var(--rtint);position:relative;overflow:hidden}
+.rp-doubt>.rp-wrap{position:relative;z-index:1}#dcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.dlive{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;line-height:1.35;color:var(--rgrey)}
+.dlive span{transition:opacity .25s;max-width:36em}@media(min-width:761px){.rp-dsub{max-width:22em}}.dpause{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rhair);background:var(--rbg);color:var(--rink);display:grid;place-items:center;cursor:pointer;padding:0}
+.dpause:focus-visible{outline:2px solid #1f86bb;outline-offset:2px}
+@media(max-width:760px){.rp-doubt{padding-top:340px}.dlive{justify-content:flex-start}}
 .rp-dq{margin:0;font:400 clamp(40px,5.4vw,84px)/1.02 Archivo,Inter,system-ui,sans-serif;letter-spacing:-.035em;color:var(--rink);max-width:16ch}
 .rp-dsub{margin:18px 0 0;font-size:clamp(19px,1.7vw,24px);color:var(--rgrey)}
 .rp-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rhair);padding-top:28px}
@@ -1723,6 +1728,56 @@ void main(){vec2 f=gl_FragCoord.xy;vec2 p=(f-C)/L;float c=cos(A),s=sin(A);vec2 q
  vec2 uv=f/R;float vg=smoothstep(1.35,.3,length((uv-.5)*vec2(1.1,1.3)));col*=.7+.3*vg;
  gl_FragColor=vec4(col,1.);}`;
 let HERO=null;
+// "Brokers can't be replaced" background: the closed market, then Naupact opening it (loops ~24 s)
+let DOUBT=null;
+function killDoubt(){if(DOUBT){cancelAnimationFrame(DOUBT.raf);DOUBT.io&&DOUBT.io.disconnect();DOUBT.ro&&DOUBT.ro.disconnect();DOUBT=null}}
+function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||!cv)return;const x=cv.getContext('2d');if(!x)return;
+  const cap=$('#dcap'),btn=$('#dpause'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LOOP=24,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
+  let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  // 4 networks; each: one cargo + three ships (offsets in circle units)
+  const NET=[[.25,.3],[.75,.3],[.25,.76],[.75,.76]];
+  const ITEMS=[];NET.forEach((c,n)=>{ITEMS.push({k:'c',n,ox:-.45,oy:-.1});[[.35,-.5],[.5,.15],[-.05,.55]].forEach(([ox,oy],j)=>ITEMS.push({k:'s',n,ox,oy,j}))});
+  ITEMS.forEach(o=>{o.sx=rnd();o.sy=rnd();o.rot=rnd()*Math.PI*2});
+  const MY=ITEMS.find(o=>o.k==='c'&&o.n===0),CHEAP=ITEMS.find(o=>o.k==='s'&&o.n===3&&o.j===0),OWN=ITEMS.find(o=>o.k==='s'&&o.n===2&&o.j===1),BEST=ITEMS.find(o=>o.k==='c'&&o.n===1);
+  const ease=v=>v<0?0:v>1?1:v<.5?2*v*v:1-(-2*v+2)**2/2,cl=v=>v<0?0:v>1?1:v,seg=(t,a,b)=>ease((t-a)/(b-a));
+  const ink=()=>getComputedStyle(sec).getPropertyValue('--rink').trim()||'#0e0e0e';
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);
+    const nar=W<760,sr=sec.getBoundingClientRect(),q=$('.rp-dq',sec).getBoundingClientRect(),g=$('.rp-dgrid',sec).getBoundingClientRect(),wr=$('.rp-wrap',sec).getBoundingClientRect();
+    if(nar)R={x:W*.04,y:20,w:W*.92,h:250};else{const x0=Math.max(q.right-sr.left+48,W*.5),y0=Math.max(24,q.top-sr.top-70);R={x:x0,y:y0,w:wr.right-sr.left-x0,h:g.top-sr.top-y0-58}}R.r=Math.min(R.w/2,R.h/2)*.4;
+    const lv=$('.dlive',sec);if(lv){lv.style.left=R.x+'px';lv.style.top=(R.y+R.h+10)+'px';lv.style.width=R.w+'px'}}
+  const home=o=>{const c=NET[o.n];return[R.x+c[0]*R.w+o.ox*R.r,R.y+c[1]*R.h+o.oy*R.r]};
+  const start=o=>[R.x+o.sx*R.w,R.y+o.sy*R.h];
+  function hull(px,py,s,rot,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(rot);x.fillStyle=col;x.beginPath();x.moveTo(0,-s);x.bezierCurveTo(s*.42,-s*.7,s*.45,-s*.2,s*.45,0);x.lineTo(s*.45,s*.82);x.quadraticCurveTo(s*.45,s,s*.3,s);x.lineTo(-s*.3,s);x.quadraticCurveTo(-s*.45,s,-s*.45,s*.82);x.lineTo(-s*.45,0);x.bezierCurveTo(-s*.45,-s*.2,-s*.42,-s*.7,0,-s);x.fill();x.restore()}
+  function box(px,py,s,col,a){x.save();x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.roundRect(px-s,py-s,2*s,2*s,s*.35);x.fill();x.restore()}
+  function line(a,b,col,a1,w,dash){x.save();x.globalAlpha=a1;x.strokeStyle=col;x.lineWidth=w;if(dash)x.setLineDash(dash);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.restore()}
+  function caption(s){if(cap&&s!==lastCap){lastCap=s;cap.style.opacity=0;setTimeout(()=>{cap.textContent=s;cap.style.opacity=s?1:0},250)}}
+  function frame(t){const I=ink();x.clearRect(0,0,W,H);const fade=1-seg(t,22.2,23.6),inA=seg(t,0,1.2);
+    const gather=seg(t,2.5,6.5),walls=seg(t,5,7.5)*(1-seg(t,14.5,16.5)),web=seg(t,15.5,18)*(1-.6*seg(t,19,20)),best=seg(t,19,20.5);
+    // network rings
+    NET.forEach((c,n)=>{const cx=R.x+c[0]*R.w,cy=R.y+c[1]*R.h;x.save();x.globalAlpha=.32*walls*fade;x.strokeStyle=I;x.lineWidth=1.5;x.setLineDash([3,7]);x.beginPath();x.arc(cx,cy,R.r*1.05,-Math.PI/2,-Math.PI/2+Math.PI*2*walls);x.stroke();x.restore()});
+    const P=o=>{const a=start(o),b=home(o),g=ease(cl((gather*1.25)-(o.n*.06)));return[a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g]};
+    // closed phase: each cargo sees only its own ships
+    const own=seg(t,8,9)*(1-seg(t,14,15));ITEMS.filter(o=>o.k==='c').forEach(c=>ITEMS.filter(s=>s.k==='s'&&s.n===c.n).forEach(s=>line(P(c),P(s),c===MY?BLUE:I,(c===MY?.6:.22)*own*fade,1.4)));
+    // emails between networks
+    const mail=seg(t,8.5,9.5)*(1-seg(t,13.5,14.5));if(mail>0){for(let k=0;k<7;k++){const u=k%4,v=(k*3+1)%4;if(u===v)continue;const f=((t-8.5)*.22+k*.17)%1;const A=NET[u],B=NET[v];const ax=R.x+A[0]*R.w,ay=R.y+A[1]*R.h,bx=R.x+B[0]*R.w,by=R.y+B[1]*R.h;
+      const px=ax+(bx-ax)*f,py=ay+(by-ay)*f-Math.sin(Math.PI*f)*R.r*.9;x.save();x.globalAlpha=.4*mail*Math.sin(Math.PI*f)*fade;x.strokeStyle=I;x.lineWidth=1.2;x.strokeRect(px-7,py-5,14,10);x.beginPath();x.moveTo(px-7,py-5);x.lineTo(px,py+1);x.lineTo(px+7,py-5);x.stroke();x.restore()}}
+    // the missed ship
+    const miss=seg(t,11.5,12.2)*(1-seg(t,15,16));if(miss>0){const c=P(CHEAP);x.save();x.globalAlpha=.7*miss*fade;x.strokeStyle=RED;x.lineWidth=2;x.beginPath();x.arc(c[0],c[1],R.r*.42+Math.sin(t*5)*2,0,7);x.stroke();x.restore();line(P(MY),c,RED,.5*miss*fade,1.4,[5,6])}
+    // open market web
+    if(web>0)ITEMS.filter(o=>o.k==='c').forEach(c=>ITEMS.filter(s=>s.k==='s').forEach(s=>line(P(c),P(s),I,.12*web*fade,1)));
+    if(best>0){const a=P(MY),b=P(CHEAP),c=P(OWN),d=P(BEST);const pa=[a[0]+(b[0]-a[0])*best,a[1]+(b[1]-a[1])*best],pc=[c[0]+(d[0]-c[0])*best,c[1]+(d[1]-c[1])*best];line(a,pa,BLUE,.85*fade,3);line(c,pc,RED,.85*fade,3)}
+    // items
+    const s=Math.max(7,R.r*.16);ITEMS.forEach(o=>{const p=P(o),a=inA*fade;if(o.k==='c')box(p[0],p[1],s*.8,o===MY?BLUE:I,(o===MY?.9:.45)*a);
+      else{const rot=o.rot*(1-gather)+(o.n%2?.4:-.4)*gather;hull(p[0],p[1],s,rot,o===OWN?RED:I,(o===OWN?.9:o===CHEAP&&(miss>0||best>0)?.8:.42)*a)}});
+    caption(t<7.5?'Today, every ship and cargo sits in some broker’s private network.':t<11.5?'Lists travel by email, one contact at a time. Nobody sees all of it.':t<15?'The cheapest ship was in another network. Your broker never saw it.':t<19?'Naupact puts every verified ship and cargo in one market.':'Sealed bids find the fair price, for cargo owners and shipowners.')}
+  function loop(now){DOUBT.raf=requestAnimationFrame(loop);if(!document.body.contains(cv)){killDoubt();return}if(paused||!vis){t0=now-tp*1000;return}tp=((now-t0)/1000)%LOOP;frame(tp)}
+  DOUBT={raf:0};size();
+  DOUBT.ro=new ResizeObserver(()=>{size();frame(paused?(red?21:tp):tp)});DOUBT.ro.observe(sec);
+  DOUBT.io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.05});DOUBT.io.observe(sec);
+  if(btn){btn.hidden=red;btn.onclick=()=>{paused=!paused;btn.setAttribute('aria-pressed',paused);btn.setAttribute('aria-label',paused?'Play the animation':'Pause the animation');btn.innerHTML=paused?'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>'}}
+  if(red){tp=21;frame(21)}DOUBT.raf=requestAnimationFrame(loop)}
+
 function killHero(){if(HERO){cancelAnimationFrame(HERO.raf);HERO.io&&HERO.io.disconnect();removeEventListener('resize',HERO.rs);HERO=null}}
 function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-hero');
   if(box&&!cv){const pb=$('#nxpause'),vd=$('#nxvid'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1777,7 +1832,7 @@ ${tChart(pt,null,false,true)}<div class="rp-key"><span><i class="k1"></i>Winning
   return`<div class="rp">
 ${heroBlock()}
 <div class="rp-main">
-<section class="rp-doubt" id="rp-doubt" aria-labelledby="rp-doubt-h"><div class="rp-wrap">
+<section class="rp-doubt" id="rp-doubt" aria-labelledby="rp-doubt-h"><canvas id="dcv" aria-hidden="true"></canvas><div class="dlive"><button type="button" id="dpause" class="dpause" aria-label="Pause the animation" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button><span id="dcap"></span></div><div class="rp-wrap">
 <p class="rp-dq" id="rp-doubt-h">“Brokers can’t be replaced.”</p>
 <p class="rp-dsub">You have heard it. So have we. Here is what a broker does on a voyage, and what Naupact does instead.</p>
 <div class="rp-dgrid">
@@ -1853,7 +1908,7 @@ function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.vie
   renderNav();const[v,id]=S.view.split('-');killMap();killHero();document.body.classList.toggle('lp',v==='welcome');$('#app').classList.toggle('full',v==='map'||v==='welcome');
   const V={welcome:vWelcome,home:vHome,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin}[v];
   $('#app').innerHTML=(v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'?'':`<div class="row sp demo" style="margin-top:20px"><span>Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</span><button class="btn ghost sm" data-act="reset">Reset demo</button></div>`);
-  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;if(v==='map')drawMap();if(v==='welcome')drawHero();save()}
+  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}save()}
 function go(v){S.view=v;if(location.hash.slice(1)!==v){location.hash=v}else{render();window.scrollTo(0,0)}}
 // modals
 function offerForm(title,o,attrs){modal(`<h2>${title}</h2><form class="form" id="oform" style="margin-top:12px" ${attrs}><div class="two">
