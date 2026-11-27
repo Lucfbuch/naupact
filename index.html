@@ -152,6 +152,12 @@ main.full{max-width:none;padding:0;display:block}
 .mchip[aria-pressed=false] .d{opacity:.3}
 select.mchip{padding-inline:12px 8px}
 .d{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}.d.s{background:#11638a}.d.c{background:#b8232f;border-radius:3px}.d.v{background:#c98a00}.d.a{background:transparent;border:2px solid #6f8794;width:11px;height:11px}
+.tri{display:inline-block;width:9px;height:13px;clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);flex:none}.tri.mv{background:light-dark(#2e4a62,#cfdcea)}.tri.st{background:light-dark(#8597a8,#7d91a6)}
+.mlive{position:absolute;left:12px;bottom:50px;z-index:2;display:flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--ink);max-width:calc(100% - 90px)}
+.mlive b{font-weight:700}.pulse{width:8px;height:8px;border-radius:50%;background:#2fa36b;flex:none;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:npl 2s infinite;display:inline-block}
+@keyframes npl{70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.mlab.port.live{font-weight:500;color:light-dark(#3d5566,#b8c8d6)}.no-ais .mlab.live,.no-ais .mlive{display:none}
+@media(max-width:700px){.mlive{bottom:12px;font-size:12px}}
 .mctl{position:absolute;right:12px;bottom:28px;display:grid;background:var(--paper);border-radius:10px;box-shadow:0 2px 6px #0003;overflow:hidden;z-index:3}
 .mctl button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:600 21px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
 .mctl button:hover{background:var(--bg)}#m3d{font-size:14px;font-weight:700}#m3d[aria-pressed=true]{color:#fff;background:var(--sea)}#mcomp svg{transition:transform .1s}
@@ -775,12 +781,58 @@ async function loadAIS(){if(AIS.st==='loading')return;AIS.st='loading';aisChip()
   try{if(!AIS.meta){const meta=await dtGet('vessels');AIS.meta={};for(const m of meta)if(aisHandy(m))AIS.meta[m.mmsi]=m}
     let loc;try{loc=await dtGet('locations?from='+(Date.now()-6*3600e3))}catch(e){loc=await dtGet('locations')}
     const feats=[];AIS.by={};for(const f of loc.features||[]){const m=AIS.meta[f.mmsi];if(!m||!f.geometry)continue;const p=f.properties||{};const o={mmsi:f.mmsi,name:(m.name||'').trim()||'Unnamed',imo:m.imo,len:aisLen(m),draught:m.draught?m.draught/10:null,dest:(m.destination||'').trim(),eta:aisEta(m.eta),sog:p.sog,nav:p.navStat,ts:p.timestampExternal||p.timestamp,ll:f.geometry.coordinates};
-      AIS.by[o.mmsi]=o;feats.push({type:'Feature',properties:{mmsi:o.mmsi},geometry:{type:'Point',coordinates:o.ll}})}
+      o.dk=resolveDest(o.dest);o.etaMs=etaMs(m.eta);o.st=o.nav===1?'anchor':o.nav===5?'moored':(o.sog!=null&&o.sog>.5&&o.sog<102?'move':'still');const hd=p.heading!=null&&p.heading<360?p.heading:(p.cog!=null&&p.cog<360?p.cog:0);
+      AIS.by[o.mmsi]=o;feats.push({type:'Feature',properties:{mmsi:o.mmsi,rot:hd,st:o.st},geometry:{type:'Point',coordinates:o.ll}})}
     AIS.fc={type:'FeatureCollection',features:feats};AIS.at=Date.now();AIS.st='ok'}
   catch(e){AIS.st='off'}
-  aisChip();if(MAP&&MAP.getSource&&MAP.getSource('ais'))MAP.getSource('ais').setData(AIS.fc);if(MAPSEL&&MAPSEL.k==='ais'&&$('#mpbody'))$('#mpbody').innerHTML=infoHtml(MAPSEL)}
+  aisChip();if(MAP&&MAP.getSource&&MAP.getSource('ais'))MAP.getSource('ais').setData(AIS.fc);livePorts();if(MAPSEL&&['ais','cargo','port','lport'].includes(MAPSEL.k)&&$('#mpbody')){$('#mpbody').innerHTML=infoHtml(MAPSEL);setSel(MAPSEL)}}
+let LPM=[];const PLAB={};
+function livePorts(){for(const m of LPM)m.remove();LPM=[];if(!MAP||AIS.st!=='ok')return;const cnt={};for(const v of Object.values(AIS.by))if(v.dk&&v.etaMs&&v.etaMs>Date.now()-12*36e5&&v.etaMs<Date.now()+7*864e5)cnt[v.dk]=(cnt[v.dk]||0)+1;
+  for(const[p,e]of Object.entries(PLAB)){const k=PLOC[p];e.textContent=k&&cnt[k]?`${p} · ${cnt[k]} arriving`:p}
+  const own=new Set(Object.values(PLOC));for(const[k,n]of Object.entries(cnt)){if(own.has(k))continue;const L=LOC[k];const e=document.createElement('button');e.className='mlab port live';e.textContent=`${L[0]} · ${n} arriving`;e.setAttribute('aria-label',`${L[0]}, ${n} ships arriving in the next 7 days`);
+    e.addEventListener('click',ev=>{ev.stopPropagation();pick({k:'lport',id:k})});LPM.push(new maplibregl.Marker({element:e,anchor:'left',offset:[8,0]}).setLngLat([L[2],L[1]]).addTo(MAP))}}
 function aisChip(){const b=document.querySelector('.mchip[data-k="ais"]');if(!b)return;const n=Object.keys(AIS.by).length;
+  const lv=$('#mlive');if(lv)lv.innerHTML=AIS.st==='ok'?`<i class="pulse"></i><b>${n}</b> Handysize-sized ships live in the Baltic · updated ${ago(AIS.at)}`:AIS.st==='off'?'Live AIS is off in this preview. It runs on the hosted site.':'<i class="pulse"></i>Loading live ships…';
   b.innerHTML=`<i class="d a"></i>${AIS.st==='ok'?`Live AIS ${n}`:AIS.st==='off'?'Live AIS offline':'Live AIS…'}`;b.title=AIS.st==='off'?'Live AIS needs the hosted site; this preview blocks outside data':'Handysize-sized cargo ships, Baltic, from Fintraffic Digitraffic'}
+const LOC={FIHEL:['Helsinki',60.15,24.96],FIKTK:['Kotka',60.46,26.95],FIHMN:['Hamina',60.56,27.18],FIRAU:['Rauma',61.13,21.46],FIPOR:['Pori',61.59,21.47],FIKOK:['Kokkola',63.86,23.03],FIOUL:['Oulu',65.0,25.42],FIKEM:['Kemi',65.68,24.52],FITOR:['Tornio',65.78,24.16],FIUKI:['Uusikaupunki',60.8,21.38],FITKU:['Turku',60.43,22.21],FINLI:['Naantali',60.46,22.03],FIHKO:['Hanko',59.82,22.97],FIINK:['Inkoo',60.04,24.0],FILOV:['Loviisa',60.43,26.26],FIVAA:['Vaasa',63.08,21.57],FIRAA:['Raahe',64.68,24.4],FIKAS:['Kaskinen',62.38,21.21],FIPRS:['Pietarsaari',63.71,22.69],FIMHQ:['Mariehamn',60.09,19.93],FISKV:['Sköldvik',60.31,25.55],
+ SEGOT:['Gothenburg',57.69,11.86],SESTO:['Stockholm',59.33,18.1],SELLA:['Luleå',65.58,22.15],SESDL:['Sundsvall',62.39,17.33],SEGVX:['Gävle',60.68,17.2],SEOXE:['Oxelösund',58.66,17.12],SENRK:['Norrköping',58.6,16.2],SEMMA:['Malmö',55.62,12.98],SEHAD:['Halmstad',56.66,12.85],SETRG:['Trelleborg',55.37,13.15],SEUME:['Umeå',63.68,20.33],SESFT:['Skellefteå',64.68,21.25],SEHND:['Härnösand',62.63,17.94],SEKLR:['Kalmar',56.66,16.37],SEKAN:['Karlshamn',56.16,14.86],SEAHU:['Åhus',55.93,14.31],SEHEL:['Helsingborg',56.04,12.69],SEPIT:['Piteå',65.31,21.5],SEOER:['Örnsköldsvik',63.28,18.72],SESOE:['Södertälje',59.2,17.62],
+ EETLL:['Tallinn',59.45,24.77],EEMUG:['Muuga',59.49,25.0],EEPLA:['Paldiski',59.35,24.05],EESLM:['Sillamäe',59.4,27.73],EEKND:['Kunda',59.52,26.53],LVRIX:['Riga',57.05,24.03],LVVNT:['Ventspils',57.4,21.54],LVLPX:['Liepāja',56.52,21.0],LTKLJ:['Klaipėda',55.7,21.13],
+ PLGDN:['Gdańsk',54.4,18.67],PLGDY:['Gdynia',54.53,18.55],PLSZZ:['Szczecin',53.43,14.55],PLSWI:['Świnoujście',53.91,14.25],PLPOL:['Police',53.57,14.59],
+ DEHAM:['Hamburg',53.55,9.97],DEBRV:['Bremerhaven',53.55,8.58],DEBRE:['Bremen',53.1,8.77],DEKEL:['Kiel',54.32,10.14],DELBC:['Lübeck',53.87,10.69],DETRV:['Travemünde',53.96,10.87],DERSK:['Rostock',54.15,12.1],DEWIS:['Wismar',53.9,11.46],DEBKE:['Brake',53.33,8.48],DEEME:['Emden',53.35,7.2],
+ DKAAR:['Aarhus',56.15,10.22],DKCPH:['Copenhagen',55.69,12.6],DKFRC:['Fredericia',55.56,9.75],DKEBJ:['Esbjerg',55.46,8.44],DKAAL:['Aalborg',57.05,9.93],DKRNN:['Rønne',55.1,14.69],DKKAL:['Kalundborg',55.68,11.09],DKRAN:['Randers',56.46,10.04],DKGRE:['Grenaa',56.41,10.92],DKSKA:['Skagen',57.72,10.59],DKAAB:['Aabenraa',55.04,9.42],DKKOG:['Køge',55.45,12.2],
+ RULED:['St Petersburg',59.88,30.21],RUULU:['Ust-Luga',59.68,28.4],RUPRI:['Primorsk',60.35,28.67],RUVYS:['Vysotsk',60.62,28.57],RUKGD:['Kaliningrad',54.7,20.45],
+ NLRTM:['Rotterdam',51.95,4.1],NLAMS:['Amsterdam',52.4,4.85],NLIJM:['IJmuiden',52.46,4.6],NLVLI:['Vlissingen',51.44,3.6],NLTNZ:['Terneuzen',51.33,3.83],NLDZL:['Delfzijl',53.33,6.93],BEANR:['Antwerp',51.3,4.3],BEGNE:['Ghent',51.1,3.75],
+ NOOSL:['Oslo',59.9,10.73],NOBGO:['Bergen',60.4,5.32],NOSVG:['Stavanger',58.97,5.73],NOPOR:['Porsgrunn',59.14,9.65],NOKRS:['Kristiansand',58.14,8.0],NOFRK:['Fredrikstad',59.2,10.95],GBIMM:['Immingham',53.63,-0.19],GBHUL:['Hull',53.74,-0.3],GBTEE:['Teesport',54.6,-1.15],FRURO:['Rouen',49.45,1.1],FRDKK:['Dunkirk',51.05,2.36]};
+const LALIAS={STPETERSBURG:'RULED',SANKTPETERBURG:'RULED',SAINTPETERSBURG:'RULED',GOTHENBURG:'SEGOT',GOTEBORG:'SEGOT',COPENHAGEN:'DKCPH',KOBENHAVN:'DKCPH',ANTWERPEN:'BEANR',DANZIG:'PLGDN',SWINOUJSCIE:'PLSWI',KLAIPEDA:'LTKLJ',LIEPAJA:'LVLPX',SKOLDVIK:'FISKV',PORVOO:'FISKV',JAKOBSTAD:'FIPRS',ABO:'FITKU',HANGO:'FIHKO',HELSINGFORS:'FIHEL',VUOSAARI:'FIHEL',USTLUGA:'RUULU',LULEA:'SELLA'};
+const PLOC={'Luleå':'SELLA','Riga':'LVRIX','Gdańsk':'PLGDN','Gdynia':'PLGDY','Szczecin':'PLSZZ','Aarhus':'DKAAR','Hamburg':'DEHAM','Immingham':'GBIMM','Rotterdam':'NLRTM','Antwerp':'BEANR','Rouen':'FRURO'};
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Øø]/g,'O').replace(/[Ææ]/g,'AE').toUpperCase().replace(/[^A-Z]/g,'');
+const LNAME=Object.entries(LOC).map(([k,v])=>[fold(v[0]),k]).sort((a,b)=>b[0].length-a[0].length);
+function resolveDest(d){if(!d)return null;let t=String(d).toUpperCase();if(t.includes('>'))t=t.split('>').pop();const f=fold(t);if(f.length<4)return null;if(LOC[f.slice(0,5)])return f.slice(0,5);
+  for(const[a,k]of Object.entries(LALIAS))if(f.includes(a))return k;for(const[n,k]of LNAME)if(n.length>=4&&f.includes(n))return k;return null}
+function etaMs(v){if(!v)return null;const mo=(v>>16)&15,d=(v>>11)&31,h=(v>>6)&31,mi=v&63;if(!mo||!d||mo>12||h>23||mi>59)return null;const now=new Date();let y=now.getUTCFullYear();let t=Date.UTC(y,mo-1,d,h,mi);if(t<Date.now()-45*864e5)t=Date.UTC(y+1,mo-1,d,h,mi);return t}
+const nmBetween=(a,b)=>{const[la1,lo1]=a,[la2,lo2]=b;const p=Math.sin((la2-la1)*R2/2)**2+Math.cos(la1*R2)*Math.cos(la2*R2)*Math.sin((lo2-lo1)*R2/2)**2;return 2*3440*Math.asin(Math.sqrt(p))};
+const dShort=ms=>{const d=new Date(ms);return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+function nearLoc(lat,lon,max=25){let best=null,bd=max;for(const[k,v]of Object.entries(LOC)){const d=nmBetween([lat,lon],[v[1],v[2]]);if(d<bd){bd=d;best=k}}return best}
+const LIK={};
+function likelyFor(g){if(!g||AIS.st!=='ok'||!P[g.load])return[];const key=g.id+':'+AIS.at;if(LIK[key])return LIK[key];
+  const lp=[P[g.load][0],P[g.load][1]],l0=Date.parse(g.from),l1=Date.parse(g.to)+864e5,mid=(l0+l1)/2,now=Date.now(),out=[];
+  for(const v of Object.values(AIS.by)){let at,pos,where,how;
+    if(v.dk&&v.etaMs&&v.etaMs>now-864e5){const L=LOC[v.dk];pos=[L[1],L[2]];where=L[0];at=Math.max(now,v.etaMs)+2.5*864e5;how=`discharging at ${where}, ETA ${dShort(v.etaMs)}`}
+    else if(v.st==='moored'||v.st==='anchor'){const k=nearLoc(v.ll[1],v.ll[0]);if(!k)continue;pos=[v.ll[1],v.ll[0]];where=LOC[k][0];at=now+2*864e5;how=`${v.st==='moored'?'moored':'at anchor'} at ${where}`}
+    else continue;
+    const bal=Math.round(nmBetween(pos,lp)*1.2/10)*10;if(bal>1100)continue;const arr=at+bal/(12*24)*864e5;if(arr<l0-2*864e5||arr>l1+864e5)continue;
+    out.push({v,bal,free:at,where,how,sc:Math.abs(arr-mid)/864e5+bal/300})}
+  return LIK[key]=out.sort((a,b)=>a.sc-b.sc).slice(0,8)}
+function arrivals(k,days=7){const now=Date.now();return Object.values(AIS.by).filter(v=>v.dk===k&&v.etaMs&&v.etaMs>now-12*36e5&&v.etaMs<now+days*864e5).sort((a,b)=>a.etaMs-b.etaMs)}
+function inPort(k){const L=LOC[k];return Object.values(AIS.by).filter(v=>(v.st==='moored'||v.st==='anchor')&&nmBetween([v.ll[1],v.ll[0]],[L[1],L[2]])<12)}
+function liveHtml(k,place){if(AIS.st!=='ok')return`<div class="demo" style="margin-top:12px">Live AIS ${AIS.st==='off'?'is not available in this preview':'is loading'}.</div>`;
+  const ar=arrivals(k),ip=inPort(k);const row=(v,here)=>`<li><a href="#" data-act="mpick" data-k="ais" data-id="${v.mmsi}">${esc(v.name)}</a><time>${!here&&v.etaMs?'ETA '+esc(dShort(v.etaMs)):esc(NAV[v.nav]||'In port')} · ${v.len} m</time></li>`;
+  return`<h3 style="margin-top:14px">Arriving at ${esc(place)}, next 7 days (${ar.length})</h3>${ar.length?`<ul class="feed">${ar.map(v=>row(v,0)).join('')}</ul>`:'<div class="empty">None reported.</div>'}
+<h3 style="margin-top:12px">In port or at anchor now (${ip.length})</h3>${ip.length?`<ul class="feed">${ip.map(v=>row(v,1)).join('')}</ul>`:'<div class="empty">None right now.</div>'}<div class="demo" style="margin-top:8px">From destinations the ships report themselves; not every ship fills this in.</div>`}
+function likelyHtml(g){if(AIS.st!=='ok')return`<div class="demo" style="margin-top:12px">Live AIS ${AIS.st==='off'?'is not available in this preview':'is loading'}.</div>`;const L=likelyFor(g);
+  return`<h3 style="margin-top:14px">Likely open near ${esc(g.load)} (live AIS)</h3>${L.length?`<ul class="feed lk">${L.map(x=>`<li><a href="#" data-act="mpick" data-k="ais" data-id="${x.v.mmsi}">${esc(x.v.name)}</a><time>Free about ${esc(dShort(x.free))} · ${esc(x.how)} · ${n0(x.bal)} nm ballast</time></li>`).join('')}</ul>
+<div class="pact" style="margin-top:8px"><button class="btn sm sea" data-act="aisinvall" data-id="${g.id}">Invite all ${L.length} to tender</button></div><div class="demo" style="margin-top:6px">Not Naupact members: estimates from live position, reported destination and ETA. Naupact contacts each owner; none is offered until they verify and bid.</div>`
+  :`<div class="empty">No ship in live coverage looks free near ${esc(g.load)} for this laycan. Coverage today is Finnish and nearby Baltic waters.</div>`}`}
 const ago=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const MREG={world:['Whole world',[-20,30],1.3],europe:['Europe',[12,50],3.2],baltic:['Baltic',[19,59.5],4.6],north:['North Sea and Channel',[3,53.5],5],med:['Mediterranean',[17,37],4],red:['Suez and Red Sea',[34,25],4.6],atlantic:['Atlantic',[-45,38],2.4],gulf:['Gulf of Mexico',[-89,26],4.4]};
 const SEAS=[['Baltic Sea',[19.6,56.6]],['Gulf of Bothnia',[20.6,62.6]],['North Sea',[3.2,56.2]],['Norwegian Sea',[3,66.5]],['North Atlantic Ocean',[-36,42]],['Bay of Biscay',[-5.5,45.6]],['Mediterranean Sea',[18,34.6]],['Red Sea',[38.3,20.5]],['Gulf of Mexico',[-90,25.2]],['English Channel',[-1.6,50.1]]];
@@ -813,7 +865,7 @@ function vMap(){const md=mapData();const chip=(k,l)=>`<button class="mchip" data
 <div class="mchips">${chip('ships',`<i class="d s"></i>Ships ${md.ships.length}`)}${chip('cargo',`<i class="d c"></i>Cargoes ${md.cargoes.length}`)}${chip('deals',`<i class="d v"></i>Live deals ${md.deals.length}`)}${chip('tape','Past fixtures')}${chip('ais','<i class="d a"></i>Live AIS…')}
 <select class="mchip" id="mreg" aria-label="Jump to a region"><option value="">Jump to…</option>${Object.entries(MREG).map(([k,[l]])=>`<option value="${k}">${l}</option>`).join('')}</select></div></div>
 <div class="mctl"><button data-act="m3d" aria-label="Tilt to 3D" id="m3d">3D</button><button data-act="mnorth" aria-label="Reset to north" id="mcomp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="var(--red)"/><path d="M12 21l-4-9h8z" fill="var(--mute)"/></svg></button><span class="msep"></span><button data-act="mzin" aria-label="Zoom in">+</button><button data-act="mzout" aria-label="Zoom out">−</button><span class="msep"></span><button data-act="mglobe" aria-label="Show the whole globe"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.9-8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg></button></div>
-<div class="mleg"><span><i class="d s"></i>Open ship</span><span><i class="d c"></i>Cargo</span><span><i class="ln a"></i>Negotiating</span><span><i class="ln b"></i>Fixed, sailing</span><span><i class="ln t"></i>Past fixture</span><span><i class="d a"></i>AIS, position only</span></div></div></div>`}
+<div class="mlive" id="mlive"><i class="pulse"></i>Loading live ships…</div><div class="mleg"><span><i class="d s"></i>Open ship</span><span><i class="d c"></i>Cargo</span><span><i class="ln a"></i>Negotiating</span><span><i class="ln b"></i>Fixed, sailing</span><span><i class="ln t"></i>Past fixture</span><span><i class="tri mv"></i>Live ship, under way</span><span><i class="tri st"></i>Moored or at anchor</span></div></div></div>`}
 function mapIntro(){return''}
 function bestFor(s,c){if(s)return S.cargoes.filter(x=>x.st==='open'&&co(x.co).status==='verified'&&x.co!==s.co).map(x=>({o:x,r:match(s,x)})).filter(x=>x.r).sort((a,b)=>b.r.sc-a.r.sc)[0];
   return S.ships.filter(x=>x.st==='open'&&co(x.co).status==='verified'&&x.co!==c.co).map(x=>({o:x,r:match(x,c)})).filter(x=>x.r).sort((a,b)=>b.r.sc-a.r.sc)[0]}
@@ -826,7 +878,7 @@ ${b?`<div class="note info" style="margin-top:12px"><b>Best cargo match, ${b.r.s
   if(m.k==='cargo'){const g=cargo(m.id);if(!g)return'';const b=bestFor(null,g);const r=route(g.load,g.disch);const c=co(g.co);
     return pHead('Cargo',`${n0(g.qty)} t ${esc(g.what)}`,`${esc(g.load)} → ${esc(g.disch)} · ${n0(r.nm)} nm${r.via.includes('SAID')?' via Suez':''}`)+`<div class="pact"><button class="btn sm sea" data-act="mroute" data-a="${esc(g.load)}" data-b="${esc(g.disch)}">Show route</button>${b?`<button class="btn sm ghost" data-act="estimate" data-ship="${b.o.id}" data-cargo="${g.id}">Estimate</button>`:''}<a class="btn sm ghost" href="#member-${c.id}">Charterer</a></div>
 <dl class="kv"><dt>Laycan</dt><dd>${range(g.from,g.to)}</dd><dt>Terms</dt><dd>${n0(g.lr)} / ${n0(g.dr)} t a day SHINC</dd><dt>Rate idea</dt><dd>$${g.idea.toFixed(2)}/t</dd></dl>${coLine(c)}
-${b?`<div class="note info" style="margin-top:12px"><b>Best ship match, ${b.r.sc}% fit</b><br>${esc(b.o.name)}, ${n0(b.o.dwt)} dwt, open ${esc(b.o.port)} ${range(b.o.from,b.o.to)}</div>`:''}`}
+${b?`<div class="note info" style="margin-top:12px"><b>Best ship match, ${b.r.sc}% fit</b><br>${esc(b.o.name)}, ${n0(b.o.dwt)} dwt, open ${esc(b.o.port)} ${range(b.o.from,b.o.to)}</div>`:''}${likelyHtml(g)}`}
   if(m.k==='deal'){const d=deal(m.id);if(!d)return'';const sh=ship(d.ship),cg=cargo(d.cargo),l=last(d),r=route(cg.load,cg.disch),part=d.owner===S.me||d.chrt===S.me;
     const st=d.status==='fixed'?`Fixed · ${esc(STAGES[d.stage][0])}`:d.status==='subs'?'On subjects':'Negotiating';
     return pHead(st,`${esc(sh.name)} × ${n0(cg.qty)} t ${esc(cg.what)}`,`${esc(cg.load)} → ${esc(cg.disch)} · ${n0(r.nm)} nm${r.via.includes('SAID')?' via Suez':''}`)+`<div class="pact"><button class="btn sm sea" data-act="mroute" data-a="${esc(sh.port)}" data-b="${esc(cg.disch)}">Fit voyage</button>${part?`<a class="btn sm ghost" href="#deal-${d.id}">Open deal room</a>`:''}</div>
@@ -834,23 +886,29 @@ ${d.status==='fixed'?`<ol class="steps">${STAGES.map(([t],i)=>`<li class="${i<=d
 <dl class="kv"><dt>Owner</dt><dd>${esc(co(d.owner).name)}</dd><dt>Charterer</dt><dd>${esc(co(d.chrt).name)}</dd><dt>Laycan</dt><dd>${range(cg.from,cg.to)}</dd>${part?`<dt>Rate</dt><dd>$${l.rate.toFixed(2)}/t</dd>`:''}</dl>${part?'':'<div class="demo">Rate and terms stay private to the two parties.</div>'}`}
   if(m.k==='ais'){const v=AIS.by[m.id];if(!v)return pHead('AIS','Position no longer reported','')+'<div class="empty">This ship has not reported recently.</div>';
     return pHead('Not on Naupact · position only',esc(v.name),`${v.len} m cargo ship${v.imo?' · IMO '+v.imo:''} · AIS ${ago(v.ts)}`)+`<div class="pact"><button class="btn sm sea" data-act="mfly" data-lng="${v.ll[0]}" data-lat="${v.ll[1]}">Zoom here</button><button class="btn sm ghost" data-act="aisinv" data-id="${v.mmsi}">Invite to tender</button></div>
-<dl class="kv"><dt>Status</dt><dd>${esc(NAV[v.nav]||'Unknown')}${v.sog!=null&&v.sog<102?` · ${v.sog.toFixed(1)} kn`:''}</dd><dt>Heading to</dt><dd>${esc(v.dest||'Not given')}</dd><dt>ETA</dt><dd>${esc(v.eta||'Not given')}</dd><dt>Draught</dt><dd>${v.draught?v.draught.toFixed(1)+' m':'Not given'}</dd><dt>MMSI</dt><dd>${v.mmsi}</dd></dl>
+<dl class="kv"><dt>Status</dt><dd>${esc(NAV[v.nav]||'Unknown')}${v.sog!=null&&v.sog<102?` · ${v.sog.toFixed(1)} kn`:''}</dd><dt>Heading to</dt><dd>${esc(v.dk?LOC[v.dk][0]+(v.dest&&fold(v.dest)!==v.dk?' ('+v.dest+')':''):(v.dest||'Not given'))}</dd><dt>ETA</dt><dd>${esc(v.eta||'Not given')}</dd>${v.dk&&v.etaMs?`<dt>Likely free</dt><dd>About ${esc(dShort(v.etaMs+2.5*864e5))} at ${esc(LOC[v.dk][0])}</dd>`:''}<dt>Draught</dt><dd>${v.draught?v.draught.toFixed(1)+' m':'Not given'}</dd><dt>MMSI</dt><dd>${v.mmsi}</dd></dl>
 <div class="note info" style="margin-top:12px">This ship is not a Naupact member, so it is not offered. Invite it and Naupact contacts the owner; the charterer never sees the owner's details unless they verify and bid.</div><div class="demo" style="margin-top:8px">Live position from Fintraffic Digitraffic (CC BY 4.0). Size filtered by length 120 to 200 m; AIS gives no deadweight.</div>`}
+  if(m.k==='lport'){const L=LOC[m.id];if(!L)return'';return pHead('Port · live AIS',esc(L[0]),`${Math.abs(L[1]).toFixed(2)}°N, ${Math.abs(L[2]).toFixed(2)}°${L[2]>=0?'E':'W'} · not a Naupact port yet`)+`<div class="pact"><button class="btn sm sea" data-act="mfly" data-lng="${L[2]}" data-lat="${L[1]}">Zoom here</button></div>`+liveHtml(m.id,L[0])}
   if(m.k==='tape'){const t=S.tape[m.id];if(!t)return'';const[a,b]=t.route.split(' → ');return pHead('Past fixture',esc(t.route),`Fixed ${dd(t.at)} · shown without names`)+`<div class="pact"><button class="btn sm sea" data-act="mroute" data-a="${esc(a)}" data-b="${esc(b)}">Show route</button></div><dl class="kv"><dt>Ship</dt><dd>${esc(t.cls)}</dd><dt>Cargo</dt><dd>${n0(t.qty)} t ${esc(t.what)}</dd><dt>Rate</dt><dd>$${t.rate.toFixed(2)}/t</dd></dl>`}
   if(m.k==='port'){const p=m.id,sh=S.ships.filter(s=>s.st==='open'&&s.port===p&&co(s.co).status==='verified'),cg=S.cargoes.filter(c=>c.st==='open'&&c.load===p&&co(c.co).status==='verified');const[la,lo]=P[p];
     return pHead('Port',esc(p),`${esc(P[p][2])} · ${Math.abs(la).toFixed(2)}°${la>=0?'N':'S'}, ${Math.abs(lo).toFixed(2)}°${lo>=0?'E':'W'}`)+`<h3 style="margin-top:12px">Open ships here (${sh.length})</h3>${sh.length?`<ul class="feed">${sh.map(s=>`<li><a href="#" data-act="mpick" data-k="ship" data-id="${s.id}">${esc(s.name)}</a><time>${n0(s.dwt)} dwt · ${range(s.from,s.to)}</time></li>`).join('')}</ul>`:'<div class="empty">None right now.</div>'}
-<h3 style="margin-top:12px">Cargoes loading here (${cg.length})</h3>${cg.length?`<ul class="feed">${cg.map(c=>`<li><a href="#" data-act="mpick" data-k="cargo" data-id="${c.id}">${n0(c.qty)} t ${esc(c.what)} to ${esc(c.disch)}</a><time>laycan ${range(c.from,c.to)}</time></li>`).join('')}</ul>`:'<div class="empty">None right now.</div>'}`}
+<h3 style="margin-top:12px">Cargoes loading here (${cg.length})</h3>${cg.length?`<ul class="feed">${cg.map(c=>`<li><a href="#" data-act="mpick" data-k="cargo" data-id="${c.id}">${n0(c.qty)} t ${esc(c.what)} to ${esc(c.disch)}</a><time>laycan ${range(c.from,c.to)}</time></li>`).join('')}</ul>`:'<div class="empty">None right now.</div>'}${PLOC[p]?liveHtml(PLOC[p],p):''}`}
   return''}
-function posOf(m){if(m.k==='ais'){const v=AIS.by[m.id];return v?v.ll:null}if(m.k==='ship')return ll(ship(m.id).port);if(m.k==='cargo')return ll(cargo(m.id).load);if(m.k==='port')return ll(m.id);if(m.k==='deal'){const d=deal(m.id);return d.status==='fixed'?vesselAt(d).p:ll(cargo(d.cargo).load)}
+function posOf(m){if(m.k==='lport'){const L=LOC[m.id];return L?[L[2],L[1]]:null}if(m.k==='ais'){const v=AIS.by[m.id];return v?v.ll:null}if(m.k==='ship')return ll(ship(m.id).port);if(m.k==='cargo')return ll(cargo(m.id).load);if(m.k==='port')return ll(m.id);if(m.k==='deal'){const d=deal(m.id);return d.status==='fixed'?vesselAt(d).p:ll(cargo(d.cargo).load)}
   if(m.k==='tape'){const[a,b]=S.tape[m.id].route.split(' → ');return along(pts(a,b),.5)}return null}
 const narrow=()=>innerWidth<700;
 function selLines(m){if(!m)return[];if(m.k==='cargo'){const g=cargo(m.id);return g?[[pts(g.load,g.disch),'lad']]:[]}
   if(m.k==='tape'){const[a,b]=S.tape[m.id].route.split(' → ');return[[pts(a,b),'lad']]}
   if(m.k==='deal'){const d=deal(m.id);if(!d)return[];const sh=ship(d.ship),cg=cargo(d.cargo);return[[pts(sh.port,cg.load),'bal'],[pts(cg.load,cg.disch),'lad']]}
   if(m.k==='ship'){const s=ship(m.id),b=s&&bestFor(s);return b?[[pts(s.port,b.o.load),'bal'],[pts(b.o.load,b.o.disch),'lad']]:[]}return[]}
-function setSel(m){if(MAP&&MAP.getLayer&&MAP.getLayer('ais-hi'))MAP.setFilter('ais-hi',['==',['get','mmsi'],m&&m.k==='ais'?+m.id:-1]);if(!MAP||!MAP.getSource||!MAP.getSource('sel'))return;MAP.getSource('sel').setData({type:'FeatureCollection',features:selLines(m).map(([l,kind])=>({type:'Feature',properties:{kind},geometry:{type:'LineString',coordinates:dense(l)}}))})}
+function setSel(m){if(MAP&&MAP.getLayer&&MAP.getLayer('ais-hi'))MAP.setFilter('ais-hi',['==',['get','mmsi'],m&&m.k==='ais'?+m.id:-1]);
+  if(MAP&&MAP.getSource&&MAP.getSource('likely')){const g=m&&m.k==='cargo'?cargo(m.id):null,L=g?likelyFor(g):[],lp=g&&P[g.load]?[P[g.load][1],P[g.load][0]]:null;
+    MAP.getSource('likely').setData({type:'FeatureCollection',features:lp?L.map(x=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[x.v.ll,lp]}})):[]});
+    MAP.setFilter('ais-likely',['in',['get','mmsi'],['literal',L.map(x=>x.v.mmsi)]])}if(!MAP||!MAP.getSource||!MAP.getSource('sel'))return;MAP.getSource('sel').setData({type:'FeatureCollection',features:selLines(m).map(([l,kind])=>({type:'Feature',properties:{kind},geometry:{type:'LineString',coordinates:dense(l)}}))})}
 function pick(m,fly){MAPSEL=m;setSel(m);const pn=$('#mpanel');if(pn){$('#mpbody').innerHTML=infoHtml(m);pn.hidden=false;pn.scrollTop=0;$('#gmap').classList.add('open');if(MAP)MAP.resize()}
   for(const[k,el]of Object.entries(MK))el.classList.toggle('sel',k===m.k+':'+m.id);
+  if(MAP&&fly!==false&&m.k==='cargo'){const g=cargo(m.id),L=likelyFor(g);if(L.length&&P[g.load]){let a=P[g.load][1],b=P[g.load][0],c=a,d=b;for(const x of L){a=Math.min(a,x.v.ll[0]);c=Math.max(c,x.v.ll[0]);b=Math.min(b,x.v.ll[1]);d=Math.max(d,x.v.ll[1])}
+    MAP.fitBounds([[a,b],[c,d]],{padding:narrow()?{top:150,bottom:40,left:40,right:60}:{top:150,bottom:90,left:60,right:90},duration:reduced()?0:1000,maxZoom:6.5});return}}
   if(MAP&&fly!==false){const p=posOf(m);if(p)MAP.easeTo({center:p,zoom:Math.max(MAP.getZoom(),m.k==='port'?6.5:4.8),duration:reduced()?0:900})}}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function unpick(){MAPSEL=null;setSel(null);const pn=$('#mpanel');if(pn)pn.hidden=true;const g=$('#gmap');if(g)g.classList.remove('open');if(MAP)MAP.resize();for(const el of Object.values(MK))el.classList.remove('sel')}
@@ -868,8 +926,8 @@ function toPolys(gj){const area=r=>{let a=0;for(let i=0;i<r.length-1;i++)a+=r[i]
 function loadLand(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('map data');return r.json()});if(!LANDP)LANDP=Promise.all([get('land.json'),get('world.json')]).then(([land,t])=>({land,borders:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b)})).catch(e=>{LANDP=null;throw e});return LANDP}
 function loadDetail(){if(!DETP)DETP=fetch('detail.json').then(r=>{if(!r.ok)throw new Error('detail');return r.json()}).catch(e=>{DETP=null;throw e});return DETP}
 function mapColors(){const t=document.documentElement.dataset.theme;const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  return dark?{sea:'#17263c',land:'#253244',coast:'#3a4b60',border:'#4a5a6e',lab:'#8fa6bf',neg:'#f0c062',fix:'#6cc3ec',sel:'#8ab4f8',tape:'#7a8ea3',case:'#0f1b2a',space:'#060d14',hor:'#2a4a6a'}
-    :{sea:'#a9d3ec',land:'#f5f4ef',coast:'#b9cbd4',border:'#c9c3b8',lab:'#4a7a99',neg:'#c98a00',fix:'#11638a',sel:'#1a73e8',tape:'#6f8794',case:'#ffffff',space:'#0b1a26',hor:'#bfe0f2'}}
+  return dark?{aisMv:'#cfdcea',aisAn:'#e7b85c',aisSt:'#7d91a6',sea:'#17263c',land:'#253244',coast:'#3a4b60',border:'#4a5a6e',lab:'#8fa6bf',neg:'#f0c062',fix:'#6cc3ec',sel:'#8ab4f8',tape:'#7a8ea3',case:'#0f1b2a',space:'#060d14',hor:'#2a4a6a'}
+    :{aisMv:'#2e4a62',aisAn:'#b47c0c',aisSt:'#8597a8',sea:'#a9d3ec',land:'#f5f4ef',coast:'#b9cbd4',border:'#c9c3b8',lab:'#4a7a99',neg:'#c98a00',fix:'#11638a',sel:'#1a73e8',tape:'#6f8794',case:'#ffffff',space:'#0b1a26',hor:'#bfe0f2'}}
 function killMap(){MKP=[];if(MAP){try{const c=MAP.getCenter();MAPCAM={center:[c.lng,c.lat],zoom:MAP.getZoom(),pitch:MAP.getPitch(),bearing:MAP.getBearing()}}catch(e){}try{MAP.remove()}catch(e){}MAP=null;MK={}}}
 function sizeMap(){const g=$('#gmap');if(g)g.style.height=Math.max(420,innerHeight-$('.top').offsetHeight)+'px';if(MAP)MAP.resize()}
 function lineFC(items){return{type:'FeatureCollection',features:items.map(([line,props])=>({type:'Feature',properties:props,geometry:{type:'LineString',coordinates:dense(line)}}))}}
@@ -878,9 +936,9 @@ function mapLayers(){const md=mapData();
     bal:lineFC(md.deals.map(d=>[pts(ship(d.ship).port,cargo(d.cargo).load),{id:d.id}])),
     neg:lineFC(md.deals.filter(d=>d.status!=='fixed').map(d=>[pts(cargo(d.cargo).load,cargo(d.cargo).disch),{id:d.id}])),
     fix:lineFC(md.deals.filter(d=>d.status==='fixed').map(d=>[pts(cargo(d.cargo).load,cargo(d.cargo).disch),{id:d.id}]))}}
-function applyLayers(){const g=$('#gmap');if(!g)return;for(const k of['ships','cargo','deals'])g.classList.toggle('no-'+k,!ML[k]);
+function applyLayers(){const g=$('#gmap');if(!g)return;for(const k of['ships','cargo','deals','ais'])g.classList.toggle('no-'+k,!ML[k]);
   for(const b of document.querySelectorAll('.mchip[data-k]'))b.setAttribute('aria-pressed',ML[b.dataset.k]);
-  if(MAP&&MAP.getLayer('tape')){MAP.setLayoutProperty('tape','visibility',ML.tape?'visible':'none');for(const id of['ais-dot','ais-hi'])if(MAP.getLayer(id))MAP.setLayoutProperty(id,'visibility',ML.ais?'visible':'none');for(const id of['bal','neg-case','neg','fix-case','fix'])MAP.setLayoutProperty(id,'visibility',ML.deals?'visible':'none')}}
+  if(MAP&&MAP.getLayer('tape')){MAP.setLayoutProperty('tape','visibility',ML.tape?'visible':'none');for(const id of['ais-dot','ais-hi','ais-likely','likely-ln'])if(MAP.getLayer(id))MAP.setLayoutProperty(id,'visibility',ML.ais?'visible':'none');for(const id of['bal','neg-case','neg','fix-case','fix'])MAP.setLayoutProperty(id,'visibility',ML.deals?'visible':'none')}}
 async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
   try{await loadLibs()}catch(e){el.innerHTML='<div class="mload">The map engine could not load. Check your connection and reload.</div>';return}
   let geo;try{geo=await loadLand()}catch(e){el.innerHTML='<div class="mload">The map data could not load. Try reloading the page.</div>';return}
@@ -889,7 +947,7 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
   el.innerHTML='';const C=mapColors(),L=mapLayers(),first=!MAPCAM;
   const style={version:8,projection:{type:'globe'},sky:{'sky-color':C.space,'horizon-color':C.hor,'fog-color':C.hor,'sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.9,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.8,7,0]},
     sources:{land:{type:'geojson',data:geo.land,tolerance:0,buffer:16},borders:{type:'geojson',data:geo.borders},detail:{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:0,buffer:16},
-      tape:{type:'geojson',data:L.tape},sel:{type:'geojson',data:{type:'FeatureCollection',features:[]}},ais:{type:'geojson',data:AIS.fc},bal:{type:'geojson',data:L.bal},neg:{type:'geojson',data:L.neg},fix:{type:'geojson',data:L.fix}},
+      tape:{type:'geojson',data:L.tape},sel:{type:'geojson',data:{type:'FeatureCollection',features:[]}},ais:{type:'geojson',data:AIS.fc},likely:{type:'geojson',data:{type:'FeatureCollection',features:[]}},bal:{type:'geojson',data:L.bal},neg:{type:'geojson',data:L.neg},fix:{type:'geojson',data:L.fix}},
     layers:[{id:'sea',type:'background',paint:{'background-color':C.sea}},
       {id:'land',type:'fill',source:'land',maxzoom:5,paint:{'fill-color':C.land}},
       {id:'land-hi',type:'fill',source:'detail',minzoom:4.6,paint:{'fill-color':C.land}},
@@ -898,7 +956,10 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
       {id:'borders',type:'line',source:'borders',paint:{'line-color':C.border,'line-width':['interpolate',['linear'],['zoom'],1,.4,6,1.1],'line-dasharray':[3,2]}},
       {id:'tape',type:'line',source:'tape',paint:{'line-color':C.tape,'line-width':['interpolate',['linear'],['zoom'],1,1,7,2.2],'line-opacity':.7,'line-dasharray':[1,2]}},
       {id:'ais-hi',type:'circle',source:'ais',filter:['==',['get','mmsi'],-1],paint:{'circle-radius':['interpolate',['linear'],['zoom'],2,7,9,14],'circle-color':'rgba(0,0,0,0)','circle-stroke-color':C.sel,'circle-stroke-width':3}},
-      {id:'ais-dot',type:'circle',source:'ais',paint:{'circle-radius':['interpolate',['linear'],['zoom'],2,1.6,5,3.2,9,6],'circle-color':C.case,'circle-opacity':.55,'circle-stroke-color':C.tape,'circle-stroke-width':['interpolate',['linear'],['zoom'],2,1,7,2]}},
+      {id:'likely-ln',type:'line',source:'likely',layout:{'line-cap':'round'},paint:{'line-color':C.sel,'line-width':1.6,'line-opacity':.75,'line-dasharray':[2,2]}},
+      {id:'ais-dot',type:'symbol',source:'ais',layout:{'icon-image':'aisship','icon-rotate':['get','rot'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['interpolate',['linear'],['zoom'],2,.45,4,.65,6,.85,9,1.1,12,1.3]},
+        paint:{'icon-color':['match',['get','st'],'move',C.aisMv,'anchor',C.aisAn,C.aisSt],'icon-halo-color':C.case,'icon-halo-width':1.2}},
+      {id:'ais-likely',type:'circle',source:'ais',filter:['in',['get','mmsi'],['literal',[]]],paint:{'circle-radius':['interpolate',['linear'],['zoom'],2,6,6,11,10,16],'circle-color':'rgba(0,0,0,0)','circle-stroke-color':C.sel,'circle-stroke-width':2.5}},
       {id:'bal',type:'line',source:'bal',layout:{'line-cap':'round'},paint:{'line-color':C.neg,'line-width':['interpolate',['linear'],['zoom'],1,1.2,7,2.6],'line-dasharray':[1,2.5]}},
       {id:'neg-case',type:'line',source:'neg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.case,'line-width':['interpolate',['linear'],['zoom'],1,3.5,7,8]}},
       {id:'neg',type:'line',source:'neg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.neg,'line-width':['interpolate',['linear'],['zoom'],1,2,7,5]}},
@@ -910,13 +971,15 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
   const cam=MAPCAM||{center:[0,25],zoom:narrow()?.6:1.1,pitch:0,bearing:0};
   let map;try{map=new maplibregl.Map({container:el,style,center:cam.center,zoom:cam.zoom,pitch:cam.pitch,bearing:cam.bearing,attributionControl:false,maxPitch:70,renderWorldCopies:false,fadeDuration:0})}
   catch(e){el.innerHTML='<div class="mload">This browser can’t show the 3D map (WebGL is off).</div>';return}
+  const shipImg=()=>{const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.moveTo(20,3);x.quadraticCurveTo(29,12,29,22);x.lineTo(29,35);x.quadraticCurveTo(20,38,11,35);x.lineTo(11,22);x.quadraticCurveTo(11,12,20,3);x.fill();const d=x.getImageData(0,0,40,40);return{width:40,height:40,data:d.data}};
+  map.on('styleimagemissing',e=>{if(e.id==='aisship'&&!map.hasImage('aisship'))map.addImage('aisship',shipImg(),{sdf:true,pixelRatio:2})});
   MAP=map;for(const sc of[el,$('#gmap')])sc.addEventListener('scroll',()=>{sc.scrollTop=0;sc.scrollLeft=0});
   const md=mapData(),g=$('#gmap');
   const mk=(lnglat,cls,html,key,lab,onclick,rot)=>{const e=document.createElement('button');e.className='pin '+cls;e.innerHTML=html;e.setAttribute('aria-label',lab);e.title=lab;
     e.addEventListener('click',ev=>{ev.stopPropagation();onclick()});if(key)MK[key]=e;MKP.push([e,lnglat]);new maplibregl.Marker({element:e,rotation:rot||0,rotationAlignment:rot!=null?'map':'viewport'}).setLngLat(lnglat).addTo(map);return e};
   const lab=(lnglat,cls,text,onclick)=>{const e=document.createElement(onclick?'button':'div');e.className='mlab '+cls;e.textContent=text;if(onclick)e.addEventListener('click',ev=>{ev.stopPropagation();onclick()});MKP.push([e,lnglat]);new maplibregl.Marker({element:e,anchor:cls==='port'?'left':'center',offset:cls==='port'?[10,0]:[0,0]}).setLngLat(lnglat).addTo(map)};
   for(const[n,p]of SEAS)lab(p,'sea',n);
-  for(const p of Object.keys(P))lab(ll(p),'port',p,()=>pick({k:'port',id:p}));
+  for(const p of Object.keys(P))lab(ll(p),'port',p,()=>pick({k:'port',id:p}));for(const e of el.parentNode.querySelectorAll('.mlab.port'))PLAB[e.textContent]=e;
   const byPort={};const at=(port,o)=>{(byPort[port]=byPort[port]||[]).push(o)};md.ships.forEach(s=>at(s.port,['ship',s]));md.cargoes.forEach(c=>at(c.load,['cargo',c]));
   for(const[port,arr]of Object.entries(byPort))arr.forEach(([k,o],i)=>{const base=ll(port);const n=arr.length,ang=(i/n)*2*Math.PI,off=n>1?.18:0;const p=[base[0]+Math.cos(ang)*off/Math.cos(base[1]*R2),base[1]+Math.sin(ang)*off];
     if(k==='ship')mk(p,'s',ICON.ship,'ship:'+o.id,o.name+', open at '+port,()=>pick({k:'ship',id:o.id}));
@@ -932,8 +995,8 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
     for(const id of['neg','fix','bal','tape']){map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')}
     applyLayers();if(MAPSEL)setSel(MAPSEL);
     loadDetail().then(d=>{if(MAP===map&&map.getSource('detail'))map.getSource('detail').setData(d)}).catch(()=>{});
-    if(first&&!MAPSEL&&!reduced())setTimeout(()=>{if(MAP===map)map.flyTo({center:[12,50],zoom:narrow()?2.4:3.1,duration:2600,essential:true})},350);
-    else if(first&&!MAPSEL)map.jumpTo({center:[12,50],zoom:narrow()?2.4:3.1})});
+    if(first&&!MAPSEL&&!reduced())setTimeout(()=>{if(MAP===map)map.flyTo({center:[20,59.6],zoom:narrow()?3.7:4.6,duration:2600,essential:true})},350);
+    else if(first&&!MAPSEL)map.jumpTo({center:[20,59.6],zoom:narrow()?3.7:4.6})});
   if(MAPSEL)for(const[k,e2]of Object.entries(MK))e2.classList.toggle('sel',k===MAPSEL.k+':'+MAPSEL.id);
   applyLayers()}
 function mapSearch(q){const box=$('#mres');if(!box)return;q=q.trim().toLowerCase();if(!q){box.hidden=true;box.innerHTML='';return}
@@ -1842,6 +1905,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='reject'){const c=co(t.dataset.co);c.status='rejected';c.reason='documents could not be matched to the company register';S.audit.unshift({at:now(),t:`Rejected ${c.name}`});log(`${c.name}'s verification was rejected`,[c.id,'admin']);render();toast(c.name+' rejected')}
   if(a==='mapclear')unpick();
   if(a==='ml'){ML[t.dataset.k]=!ML[t.dataset.k];applyLayers();aisChip()}
+  if(a==='aisinvall'){const g=cargo(t.dataset.id),L=g?likelyFor(g):[];toast(`Invitations queued for ${L.length} ship owners. Naupact makes each contact.`)}
   if(a==='aisinv'){const v=AIS.by[+t.dataset.id];toast(v?`Invitation queued for the owner of ${v.name}. Naupact makes the contact.`:'Invitation queued.')}
   if(a==='mpick'){const k=t.dataset.k,id=t.dataset.id;const r=$('#mres');if(r)r.hidden=true;const q=$('#msq');if(q)q.blur();pick({k,id})}
   if(a==='msclear'){const q=$('#msq');if(q){q.value='';q.focus()}mapSearch('')}
