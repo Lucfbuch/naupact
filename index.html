@@ -1734,7 +1734,7 @@ let DOUBT=null;
 function killDoubt(){if(DOUBT){cancelAnimationFrame(DOUBT.raf);DOUBT.io&&DOUBT.io.disconnect();DOUBT.ro&&DOUBT.ro.disconnect();DOUBT=null}}
 function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||!cv)return;const x=cv.getContext('2d');if(!x)return;
   const cap=$('#dcap'),btn=$('#dpause'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LOOP=25,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
+  const LOOP=28,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
   const my=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;
   const LAND=BALTIC.land.map(r=>{const p=new Path2D();r.forEach(([a,b],i)=>i?p.lineTo(a,-b):p.moveTo(a,-b));p.closePath();return p});
   const NETC={A:[23.4,57.6],B:[18.6,55.3],C:[11.6,56.9],D:[20.4,63.2]};
@@ -1761,12 +1761,12 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
   function glow(a,b,col,al,w){x.save();x.strokeStyle=col;x.lineCap='round';x.globalAlpha=al*.18;x.lineWidth=w*4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.globalAlpha=al;x.lineWidth=w;x.stroke();x.restore()}
   function caption(s){if(cap&&s!==lastCap){lastCap=s;cap.style.opacity=0;setTimeout(()=>{cap.textContent=s;cap.style.opacity=1},220)}}
   function frame(t){const d=DOUBT.d,dk=dark(),INK=DOUBT.ink,BG=DOUBT.bg,LANDC=dk?'#262626':'#e6e4de',COAST=dk?'rgba(255,255,255,.12)':'rgba(14,14,14,.13)';
-    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);C=cam(t);const fade=1-seg(t,23.2,24.6),inA=seg(t,0,1.4)*fade;if(inA<=0)return;
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);C=cam(t);const fade=1-seg(t,26.2,27.6),inA=seg(t,0,1.4)*fade;if(inA<=0)return;
     x.save();x.beginPath();x.roundRect(R.x,R.y,R.w,R.h,18);x.clip();x.globalAlpha=inA;
     // sea and land
     x.fillStyle=dk?'#1c1f24':'#eef2f4';x.fillRect(R.x,R.y,R.w,R.h);
     x.save();x.translate(R.x+R.w/2-C.cx*C.k,R.y+R.h/2+C.cy*C.k);x.scale(C.k,C.k);x.fillStyle=LANDC;x.strokeStyle=COAST;x.lineWidth=1/C.k;for(const p of LAND){x.fill(p);x.stroke(p)}x.restore();
-    const terr=seg(t,3.5,6)*(1-seg(t,16.5,18.4)),zoomA=seg(t,7,8.6)*(1-seg(t,11,12.6)),sweep=(t-16.5)/2.4;
+    const om=seg(t,16.8,17.4)*(1-seg(t,19.4,20.2)),terr=seg(t,3.5,6)*(1-seg(t,19.5,21.4)),zoomA=seg(t,7,8.6)*(1-seg(t,11,12.6)),sweep=(t-19.5)/2.4;
     // broker territories
     for(const[n,[lon,lat]]of Object.entries(NETC)){const[px,py]=S(lon,lat),r=2.3*C.k;let a=terr;if(sweep>0&&sweep<1.3){const sx=R.x-R.w*.2+sweep*R.w*1.4;if(px<sx)a*=0}
       if(a<=0)continue;const g=x.createRadialGradient(px,py,r*.2,px,py,r);g.addColorStop(0,dk?'rgba(255,255,255,.07)':'rgba(14,14,14,.06)');g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a*inA*(n==='A'?1:1-.5*zoomA);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();
@@ -1782,10 +1782,13 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
       const px=lerp(a[0],b[0],f),py=lerp(a[1],b[1],f)-Math.sin(Math.PI*f)*Math.hypot(b[0]-a[0],b[1]-a[1])*.25;x.save();x.globalAlpha=.55*mail*Math.sin(Math.PI*f)*inA;x.strokeStyle=INK;x.fillStyle=BG;x.lineWidth=1;x.beginPath();x.rect(px-5,py-3.5,10,7);x.fill();x.stroke();x.beginPath();x.moveTo(px-5,py-3.5);x.lineTo(px,py+.5);x.lineTo(px+5,py-3.5);x.stroke();x.restore()}}
     // the missed ship
     const miss=seg(t,14,14.6)*(1-seg(t,16.4,17.2)),cp=pos(CHEAP),PB=[pA,...RB.map(p=>S(...p)),cp],PR=[pos(OWN),...RR.map(p=>S(...p)),S(...PORT.B)];if(miss>0){x.save();x.globalAlpha=miss*inA;x.strokeStyle=RED;x.lineWidth=1.8;x.beginPath();x.arc(cp[0],cp[1],s*2.1+Math.sin(t*6)*1.5,0,7);x.stroke();x.restore();glowP(cut(PB,seg(t,14.2,15.4)),RED,.6*miss*inA,1.3,[4,5])}
+    // shipowners lose too: your ship only hears of its broker's cargo; a better-paying one sat elsewhere
+    if(om>0){const o=pos(OWN),gc=S(...PORT.C),bc=S(...PORT.B);glow(o,gc,RED,.55*om*inA,1.2);x.save();x.globalAlpha=om*inA;x.strokeStyle=RED;x.lineWidth=1.8;x.beginPath();x.arc(bc[0],bc[1],s*2+Math.sin(t*6)*1.5,0,7);x.stroke();x.restore();
+      glowP(cut(PR,seg(t,17.2,18.6)),RED,.6*om*inA,1.3,[4,5]);x.save();x.globalAlpha=om*inA;x.font='600 10.5px Inter,system-ui,sans-serif';const tg='Your ship',tw=x.measureText(tg).width;x.fillStyle=RED;x.beginPath();x.roundRect(o[0]+s+4,o[1]-8,tw+12,16,8);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(tg,o[0]+s+10,o[1]+3.5);x.restore()}
     // open market web
-    const web=seg(t,17.2,19)*(1-.65*seg(t,19.5,20.5));if(web>0){x.save();x.strokeStyle=INK;x.lineWidth=.6;x.globalAlpha=.16*web*inA;x.beginPath();for(const n of Object.keys(PORT)){const a=S(...PORT[n]);SH.forEach(v=>{if(v.bg&&((v.lon*7)|0)%2)return;const b=pos(v);x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1])})}x.stroke();x.restore()}
+    const web=seg(t,20.2,22)*(1-.65*seg(t,22.5,23.5));if(web>0){x.save();x.strokeStyle=INK;x.lineWidth=.6;x.globalAlpha=.16*web*inA;x.beginPath();for(const n of Object.keys(PORT)){const a=S(...PORT[n]);SH.forEach(v=>{if(v.bg&&((v.lon*7)|0)%2)return;const b=pos(v);x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1])})}x.stroke();x.restore()}
     // ships with wakes
-    SH.forEach(v=>{const[px,py]=pos(v);let a=v.bg?.32:.6,col=INK;if(zoomA>0&&v.n!=='A')a*=1-.6*zoomA;if(v===OWN&&t>3.5){col=RED;a=.95}if(v===CHEAP&&(miss>0||t>19))a=.95;
+    SH.forEach(v=>{const[px,py]=pos(v);let a=v.bg?.32:.6,col=INK;if(zoomA>0&&v.n!=='A')a*=1-.6*zoomA;if(v===OWN&&t>3.5){col=RED;a=.95}if(v===CHEAP&&(miss>0||t>22))a=.95;
       wake(px,py,s,v.rot,col,a*.32*inA);hull(px,py,s,v.rot,col,a*inA)});
     // cargoes at ports
     for(const[n,[lon,lat]]of Object.entries(PORT)){const[px,py]=S(lon,lat),q=s*.95;x.save();x.globalAlpha=inA*(n==='A'?1:.75);x.fillStyle=n==='A'?BLUE:INK;x.beginPath();x.roundRect(px-q,py-q,2*q,2*q,q*.35);x.fill();x.restore()}
@@ -1793,26 +1796,35 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
     const BN={A:'Riga',B:'Gdańsk',C:'Gothenburg',D:'Luleå'};for(const[n,[lon,lat]]of Object.entries(NETC)){let a=terr;if(sweep>0&&sweep<1.3){const sx=R.x-R.w*.2+sweep*R.w*1.4;if(S(lon,lat)[0]<sx)a*=0}if(a<=0)continue;if(zoomA>0&&n!=='A')a*=1-.7*zoomA;
       const[px,py]=S(lon,lat),u=Math.max(5,Math.min(9,s*.9)),col=n==='A'?BLUE:INK;x.save();x.globalAlpha=a*inA;x.fillStyle=BG;x.beginPath();x.arc(px,py-u*.3,u*1.75,0,7);x.fill();x.fillStyle=col;
       x.beginPath();x.arc(px,py-u*.95,u*.55,0,7);x.fill();x.beginPath();x.moveTo(px-u,py+u*.75);x.quadraticCurveTo(px-u,py-u*.15,px,py-u*.15);x.quadraticCurveTo(px+u,py-u*.15,px+u,py+u*.75);x.closePath();x.fill();
-      const tag='Broker, '+BN[n];x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(tag).width;x.fillStyle=BG;x.beginPath();x.roundRect(px-tw/2-6,py+u*1.2,tw+12,16,8);x.fill();x.strokeStyle=col;x.globalAlpha=a*inA*.5;x.lineWidth=1;x.stroke();x.globalAlpha=a*inA;x.fillStyle=col;x.textAlign='center';x.fillText(tag,px,py+u*1.2+11.5);x.restore()}
+      const tag='Broker, '+BN[n],ta=a*inA*(1-om*(n==='C'||n==='B'?1:0)),ty=(n==='A'||n==='B')?py-u*1.75-20:py+u*1.2;x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(tag).width;x.globalAlpha=ta;x.fillStyle=BG;x.beginPath();x.roundRect(px-tw/2-6,ty,tw+12,16,8);x.fill();x.strokeStyle=col;x.globalAlpha=ta*.5;x.lineWidth=1;x.stroke();x.globalAlpha=ta;x.fillStyle=col;x.textAlign='center';x.fillText(tag,px,ty+11.5);x.restore()}
     // label your cargo
     const yc=seg(t,7.6,8.6)*(1-seg(t,10.8,11.4));if(yc>0){const[px,py]=pA,tag='Your cargo';x.save();x.globalAlpha=yc*inA;x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(tag).width;x.fillStyle=BLUE;x.beginPath();x.roundRect(px+s+4,py-8,tw+12,16,8);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(tag,px+s+10,py+3.5);x.restore()}
+    // first seconds: name one ship and one cargo
+    const intro=seg(t,.8,1.6)*(1-seg(t,3.6,4.4));if(intro>0){const tagAt=(px,py,txt,col)=>{x.font='600 10.5px Inter,system-ui,sans-serif';const tw=x.measureText(txt).width;x.fillStyle=BG;x.beginPath();x.roundRect(px,py-8,tw+12,16,8);x.fill();x.strokeStyle=col;x.lineWidth=1;x.globalAlpha=intro*inA*.5;x.stroke();x.globalAlpha=intro*inA;x.fillStyle=col;x.textAlign='left';x.fillText(txt,px+6,py+3.5)};
+      x.save();x.globalAlpha=intro*inA;const sp=pos(CHEAP);tagAt(sp[0]+s+3,sp[1],'Ship \u00b7 shipowner',INK);const cg=S(...PORT.B);tagAt(cg[0]+s+3,cg[1]+2,'Cargo \u00b7 cargo owner',INK);x.restore()}
     // light sweep
     if(sweep>0&&sweep<1.3){const sx=R.x-R.w*.2+sweep*R.w*1.4;const g=x.createLinearGradient(sx-60,0,sx+20,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.75,dk?'rgba(255,255,255,.10)':'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(sx-60,R.y,80,R.h)}
     // the fair matches
-    const best=seg(t,19.6,21.2);if(best>0){glowP(cut(PB,best),BLUE,.95*inA,2.4);glowP(cut(PR,best),RED,.95*inA,2.4);
-      const cnt=seg(t,20.6,22.4);if(cnt>0){const m=S(...RB[1]);const txt='$'+Math.round(15000*cnt).toLocaleString('en-US')+' saved';x.font='600 12px Inter,system-ui,sans-serif';const tw=x.measureText(txt).width;
-        x.globalAlpha=inA*seg(t,20.4,20.8);x.fillStyle=dk?'#0e0e0e':'#ffffff';x.beginPath();x.roundRect(m[0]-tw/2-7,m[1]-24,tw+14,20,10);x.fill();x.fillStyle=BLUE;x.textAlign='center';x.fillText(txt,m[0],m[1]-10)}}
+    const best=seg(t,22.6,24.2);if(best>0){glowP(cut(PB,best),BLUE,.95*inA,2.4);glowP(cut(PR,best),RED,.95*inA,2.4);
+      const cnt=seg(t,23.6,25.4);if(cnt>0){const m=S(...RB[1]);const txt='$'+Math.round(15000*cnt).toLocaleString('en-US')+' saved';x.font='600 12px Inter,system-ui,sans-serif';const tw=x.measureText(txt).width;
+        x.globalAlpha=inA*seg(t,23.4,23.8);x.fillStyle=dk?'#0e0e0e':'#ffffff';x.beginPath();x.roundRect(m[0]-tw/2-7,m[1]-24,tw+14,20,10);x.fill();x.fillStyle=BLUE;x.textAlign='center';x.fillText(txt,m[0],m[1]-10);
+        const m2=(p=>[p[0],p[1]-44])(S(...RR[3])),t2='+$'+Math.round(15000*cnt).toLocaleString('en-US')+' for the ship',tw2=x.measureText(t2).width;x.fillStyle=dk?'#0e0e0e':'#ffffff';x.beginPath();x.roundRect(m2[0]-tw2/2-7,m2[1]+6,tw2+14,20,10);x.fill();x.fillStyle=RED;x.fillText(t2,m2[0],m2[1]+20)}}
+    // key, bottom left of the map
+    {const lg=seg(t,1,2)*fade;if(lg>0){x.save();x.globalAlpha=lg*inA;const ly=R.y+R.h-16,lx=R.x+12;x.font='500 10.5px Inter,system-ui,sans-serif';const items=[['s','Ship'],['c','Cargo'],['b','Broker']];let w=10;items.forEach(([,l])=>w+=x.measureText(l).width+26);
+      x.fillStyle=BG;x.globalAlpha=lg*inA*.92;x.beginPath();x.roundRect(lx-4,ly-11,w,22,11);x.fill();x.globalAlpha=lg*inA;let cx=lx+8;
+      items.forEach(([k,l])=>{if(k==='s')hull(cx,ly,5.5,0,INK,lg*inA);else if(k==='c'){x.fillStyle=INK;x.beginPath();x.roundRect(cx-4.5,ly-4.5,9,9,3);x.fill()}else{x.fillStyle=INK;x.beginPath();x.arc(cx,ly-3.2,2.4,0,7);x.fill();x.beginPath();x.moveTo(cx-4.5,ly+5);x.quadraticCurveTo(cx-4.5,ly,cx,ly);x.quadraticCurveTo(cx+4.5,ly,cx+4.5,ly+5);x.closePath();x.fill()}
+        x.globalAlpha=lg*inA;x.fillStyle=INK;x.textAlign='left';x.fillText(l,cx+9,ly+3.8);cx+=x.measureText(l).width+26});x.restore()}}
     x.restore();
     // soft edges into the page
     x.save();x.globalCompositeOperation='destination-out';const e=26;
     [[R.x,0,e,0,R.x,R.y,e,R.h],[R.x+R.w,0,-e,0,R.x+R.w-e,R.y,e,R.h],[0,R.y,0,e,R.x,R.y,R.w,e],[0,R.y+R.h,0,-e,R.x,R.y+R.h-e,R.w,e]].forEach(([gx,gy,dx,dy,rx,ry,rw,rh])=>{const g=x.createLinearGradient(gx||rx,gy||ry,(gx||rx)+dx,(gy||ry)+dy);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(rx,ry,rw,rh)});x.restore();
-    caption(t<3.5?'Every day, dozens of ships look for cargo in the Baltic.':t<7?'Each one sits in some broker’s private network.':t<11?'Your broker shows you their own ships, and nothing else.':t<14?'Lists travel by email, one contact at a time. Nobody sees all of it.':t<16.6?'The cheapest ship was in another network. You never heard of it.':t<19.6?'Naupact puts every verified ship and cargo in one market.':'Sealed bids find the fair price, for cargo owners and shipowners.')}
+    caption(t<3.5?'Every day, dozens of ships look for cargo in the Baltic.':t<7?'Each one sits in some broker’s private network.':t<11?'Your broker shows you their own ships, and nothing else.':t<14?'Lists travel by email, one contact at a time. Nobody sees all of it.':t<16.6?'The cheapest ship was in another network. You never heard of it.':t<19.6?'Shipowners lose too: a better-paying cargo sat in another network.':t<22.6?'Naupact puts every verified ship and cargo in one market.':'Sealed bids find the fair price: cheaper ships for cargo, better cargoes for ships.')}
   function loop(now){DOUBT.raf=requestAnimationFrame(loop);if(!document.body.contains(cv)){killDoubt();return}if(paused||!vis){t0=now-tp*1000;return}tp=((now-t0)/1000)%LOOP;frame(tp)}
   DOUBT={raf:0,d:1};const probe=document.createElement('i');probe.style.cssText='position:absolute;color:var(--rink);background:var(--rtint)';sec.appendChild(probe);const pc=getComputedStyle(probe);DOUBT.ink=pc.color||'#0e0e0e';DOUBT.bg=pc.backgroundColor||'#f5f5f3';probe.remove();size();
-  DOUBT.ro=new ResizeObserver(()=>{size();frame(red?21.5:tp)});DOUBT.ro.observe(sec);
+  DOUBT.ro=new ResizeObserver(()=>{size();frame(red?25:tp)});DOUBT.ro.observe(sec);
   DOUBT.io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.05});DOUBT.io.observe(sec);
   if(btn){btn.hidden=red;btn.onclick=()=>{paused=!paused;btn.setAttribute('aria-pressed',paused);btn.setAttribute('aria-label',paused?'Play the animation':'Pause the animation');btn.innerHTML=paused?'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>'}}
-  if(red){tp=21.5;frame(21.5)}DOUBT.raf=requestAnimationFrame(loop)}
+  if(red){tp=25;frame(25)}DOUBT.raf=requestAnimationFrame(loop)}
 
 function killHero(){if(HERO){cancelAnimationFrame(HERO.raf);HERO.io&&HERO.io.disconnect();removeEventListener('resize',HERO.rs);HERO=null}}
 function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-hero');
