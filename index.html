@@ -820,8 +820,8 @@ function likelyFor(g){if(!g||AIS.st!=='ok'||!P[g.load])return[];const key=g.id+'
     if(v.dk&&v.etaMs&&v.etaMs>now-864e5){const L=LOC[v.dk];pos=[L[1],L[2]];where=L[0];at=Math.max(now,v.etaMs)+2.5*864e5;how=`discharging at ${where}, ETA ${dShort(v.etaMs)}`}
     else if(v.st==='moored'||v.st==='anchor'){const k=nearLoc(v.ll[1],v.ll[0]);if(!k)continue;pos=[v.ll[1],v.ll[0]];where=LOC[k][0];at=now+2*864e5;how=`${v.st==='moored'?'moored':'at anchor'} at ${where}`}
     else continue;
-    const bal=Math.round(nmBetween(pos,lp)*1.2/10)*10;if(bal>1100)continue;const arr=at+bal/(12*24)*864e5;if(arr<l0-2*864e5||arr>l1+864e5)continue;
-    out.push({v,bal,free:at,where,how,sc:Math.abs(arr-mid)/864e5+bal/300})}
+    const bal=Math.round(nmBetween(pos,lp)*1.2/10)*10;if(bal>1100)continue;const arr=at+bal/(12*24)*864e5;if(arr>l1+864e5||arr<l0-14*864e5)continue;const early=Math.max(0,Math.round((l0-arr)/864e5));
+    out.push({v,bal,free:at,where,how,early,sc:(early?early*.6:Math.abs(arr-mid)/864e5)+bal/300})}
   return LIK[key]=out.sort((a,b)=>a.sc-b.sc).slice(0,8)}
 function arrivals(k,days=7){const now=Date.now();return Object.values(AIS.by).filter(v=>v.dk===k&&v.etaMs&&v.etaMs>now-12*36e5&&v.etaMs<now+days*864e5).sort((a,b)=>a.etaMs-b.etaMs)}
 function inPort(k){const L=LOC[k];return Object.values(AIS.by).filter(v=>(v.st==='moored'||v.st==='anchor')&&nmBetween([v.ll[1],v.ll[0]],[L[1],L[2]])<12)}
@@ -830,8 +830,8 @@ function liveHtml(k,place){if(AIS.st!=='ok')return`<div class="demo" style="marg
   return`<h3 style="margin-top:14px">Arriving at ${esc(place)}, next 7 days (${ar.length})</h3>${ar.length?`<ul class="feed">${ar.map(v=>row(v,0)).join('')}</ul>`:'<div class="empty">None reported.</div>'}
 <h3 style="margin-top:12px">In port or at anchor now (${ip.length})</h3>${ip.length?`<ul class="feed">${ip.map(v=>row(v,1)).join('')}</ul>`:'<div class="empty">None right now.</div>'}<div class="demo" style="margin-top:8px">From destinations the ships report themselves; not every ship fills this in.</div>`}
 function likelyHtml(g){if(AIS.st!=='ok')return`<div class="demo" style="margin-top:12px">Live AIS ${AIS.st==='off'?'is not available in this preview':'is loading'}.</div>`;const L=likelyFor(g);
-  return`<h3 style="margin-top:14px">Likely open near ${esc(g.load)} (live AIS)</h3>${L.length?`<ul class="feed lk">${L.map(x=>`<li><a href="#" data-act="mpick" data-k="ais" data-id="${x.v.mmsi}">${esc(x.v.name)}</a><time>Free about ${esc(dShort(x.free))} · ${esc(x.how)} · ${n0(x.bal)} nm ballast</time></li>`).join('')}</ul>
-<div class="pact" style="margin-top:8px"><button class="btn sm sea" data-act="aisinvall" data-id="${g.id}">Invite all ${L.length} to tender</button></div><div class="demo" style="margin-top:6px">Not Naupact members: estimates from live position, reported destination and ETA. Naupact contacts each owner; none is offered until they verify and bid.</div>`
+  return`<h3 style="margin-top:14px">Likely open near ${esc(g.load)} (live AIS)</h3>${L.length?`<ul class="feed lk">${L.map(x=>`<li><a href="#" data-act="mpick" data-k="ais" data-id="${x.v.mmsi}">${esc(x.v.name)}</a><time>Free about ${esc(dShort(x.free))}${x.early>2?`, ${x.early} days before your laycan`:', fits your laycan'} · ${esc(x.how)} · ${n0(x.bal)} nm ballast</time></li>`).join('')}</ul>
+<div class="pact" style="margin-top:8px"><button class="btn sm sea" data-act="aisinvall" data-id="${g.id}">Invite all ${L.length} to tender</button></div><div class="demo" style="margin-top:6px">Not Naupact members: estimates from live position, reported destination and ETA. Ships free well before the laycan may take another cargo first. Naupact contacts each owner; none is offered until they verify and bid.</div>`
   :`<div class="empty">No ship in live coverage looks free near ${esc(g.load)} for this laycan. Coverage today is Finnish and nearby Baltic waters.</div>`}`}
 const ago=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const MREG={world:['Whole world',[-20,30],1.3],europe:['Europe',[12,50],3.2],baltic:['Baltic',[19,59.5],4.6],north:['North Sea and Channel',[3,53.5],5],med:['Mediterranean',[17,37],4],red:['Suez and Red Sea',[34,25],4.6],atlantic:['Atlantic',[-45,38],2.4],gulf:['Gulf of Mexico',[-89,26],4.4]};
