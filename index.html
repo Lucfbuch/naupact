@@ -1734,7 +1734,7 @@ let DOUBT=null;
 function killDoubt(){if(DOUBT){cancelAnimationFrame(DOUBT.raf);DOUBT.io&&DOUBT.io.disconnect();DOUBT.ro&&DOUBT.ro.disconnect();DOUBT=null}}
 function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||!cv)return;const x=cv.getContext('2d');if(!x)return;
   const cap=$('#dcap'),btn=$('#dpause'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LOOP=28,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
+  const LOOP=28,SPD=.7,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
   const my=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;
   const LAND=BALTIC.land.map(r=>{const p=new Path2D();r.forEach(([a,b],i)=>i?p.lineTo(a,-b):p.moveTo(a,-b));p.closePath();return p});
   const NETC={A:[23.4,57.6],B:[18.6,55.3],C:[11.6,56.9],D:[20.4,63.2]};
@@ -1819,7 +1819,7 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
     x.save();x.globalCompositeOperation='destination-out';const e=26;
     [[R.x,0,e,0,R.x,R.y,e,R.h],[R.x+R.w,0,-e,0,R.x+R.w-e,R.y,e,R.h],[0,R.y,0,e,R.x,R.y,R.w,e],[0,R.y+R.h,0,-e,R.x,R.y+R.h-e,R.w,e]].forEach(([gx,gy,dx,dy,rx,ry,rw,rh])=>{const g=x.createLinearGradient(gx||rx,gy||ry,(gx||rx)+dx,(gy||ry)+dy);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(rx,ry,rw,rh)});x.restore();
     caption(t<3.5?'Every day, dozens of ships look for cargo in the Baltic.':t<7?'Each one sits in some broker’s private network.':t<11?'Your broker shows you their own ships, and nothing else.':t<14?'Lists travel by email, one contact at a time. Nobody sees all of it.':t<16.6?'The cheapest ship was in another network. You never heard of it.':t<19.6?'Shipowners lose too: a better-paying cargo sat in another network.':t<22.6?'Naupact puts every verified ship and cargo in one market.':'Sealed bids find the fair price: cheaper ships for cargo, better cargoes for ships.')}
-  function loop(now){DOUBT.raf=requestAnimationFrame(loop);if(!document.body.contains(cv)){killDoubt();return}if(paused||!vis){t0=now-tp*1000;return}tp=((now-t0)/1000)%LOOP;frame(tp)}
+  function loop(now){DOUBT.raf=requestAnimationFrame(loop);if(!document.body.contains(cv)){killDoubt();return}if(paused||!vis){t0=now-tp*1000/SPD;return}tp=((now-t0)/1000*SPD)%LOOP;frame(tp)}
   DOUBT={raf:0,d:1};const probe=document.createElement('i');probe.style.cssText='position:absolute;color:var(--rink);background:var(--rtint)';sec.appendChild(probe);const pc=getComputedStyle(probe);DOUBT.ink=pc.color||'#0e0e0e';DOUBT.bg=pc.backgroundColor||'#f5f5f3';probe.remove();size();
   DOUBT.ro=new ResizeObserver(()=>{size();frame(red?25:tp)});DOUBT.ro.observe(sec);
   DOUBT.io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.05});DOUBT.io.observe(sec);
