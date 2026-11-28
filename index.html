@@ -1740,7 +1740,7 @@ const BALTIC={"land":[[[3.96,60.48],[3.7,60.57],[3.69,60.64],[3.94,60.67],[4.1,6
 let DOUBT=null;
 function killDoubt(){if(DOUBT){cancelAnimationFrame(DOUBT.raf);DOUBT.io&&DOUBT.io.disconnect();DOUBT.ro&&DOUBT.ro.disconnect();DOUBT=null}}
 function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||!cv)return;const x=cv.getContext('2d');if(!x)return;
-  const cap=$('#dcap'),btn=$('#dpause'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cap=$('#dcap'),btn=$('#dpause'),red=false;
   const LOOP=28,SPD=.7,BLUE='#1f86bb',RED='#d0313f';let W=0,H=0,R={},paused=red,vis=true,t0=performance.now(),tp=0,lastCap='';
   const my=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;
   const LAND=BALTIC.land.map(r=>{const p=new Path2D();r.forEach(([a,b],i)=>i?p.lineTo(a,-b):p.moveTo(a,-b));p.closePath();return p});
@@ -1837,8 +1837,8 @@ function drawDoubt(){killDoubt();const sec=$('#rp-doubt'),cv=$('#dcv');if(!sec||
 
 function killHero(){if(HERO){cancelAnimationFrame(HERO.raf);HERO.io&&HERO.io.disconnect();removeEventListener('resize',HERO.rs);HERO=null}}
 function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-hero');
-  if(box&&!cv){const pb=$('#nxpause'),vd=$('#nxvid'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(vd){vd.src=innerWidth<760?'hero-960.mp4':'hero-1600.mp4';vd.muted=true;if(!still){const pr=vd.play();pr&&pr.catch(()=>{})}}
+  if(box&&!cv){const pb=$('#nxpause'),vd=$('#nxvid'),still=false;
+    if(vd){vd.src=innerWidth<760?'hero-960.mp4':'hero-1600.mp4';vd.muted=true;vd.defaultMuted=true;const go=()=>{const pr=vd.play();pr&&pr.catch(()=>{const kick=()=>{if(!box.classList.contains('paused'))vd.play().catch(()=>{})};for(const ev of['pointerdown','touchstart','scroll','keydown'])addEventListener(ev,kick,{once:true,passive:true})})};go();vd.addEventListener('canplay',()=>{if(vd.paused&&!box.classList.contains('paused'))go()},{once:true})}
     if(pb){pb.setAttribute('aria-pressed',String(still));if(still){pb.innerHTML='▶';pb.setAttribute('aria-label','Play the background film')}
       pb.onclick=()=>{const p=vd?!vd.paused:!box.classList.contains('paused');if(vd){p?vd.pause():vd.play().catch(()=>{})}box.classList.toggle('paused',p);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the background film':'Pause the background film');pb.innerHTML=p?'▶':'❚❚'}}
     return}
@@ -1848,7 +1848,7 @@ function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-her
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){box.classList.add('nogl');return}gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   const U=k=>gl.getUniformLocation(pr,k),uR=U('R'),uT=U('T'),uC=U('C'),uA=U('A'),uL=U('L');
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=false;
   HERO={raf:0,run:!still,vis:true,t0:performance.now(),tp:0,paused:still};
   let W=0,Hh=0,dpr=1;const size=()=>{const r=box.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.5);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);gl.viewport(0,0,cv.width,cv.height)};
   HERO.rs=()=>{size();frame(HERO.tp)};addEventListener('resize',HERO.rs);size();
@@ -1865,7 +1865,7 @@ document.addEventListener('visibilitychange',()=>{if(HERO)HERO.vis=!document.hid
 function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why tenders</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
 <div class="nx-right"><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
-<section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
+<section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
 <div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
 <div class="nx-pills nx-link"><button class="nx-pill nx-blue" data-act="lpas" data-co="c3" data-go="tenders">I own cargo</button><button class="nx-pill nx-red" data-act="lpas" data-co="c2" data-go="home">I own a ship</button></div></div>
 <button class="nx-pause" id="nxpause" type="button" aria-label="Pause the background film">❚❚</button><small class="nx-credit">Film: Adobe Stock #652253109</small></section>`}
