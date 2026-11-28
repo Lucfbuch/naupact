@@ -467,6 +467,24 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 .agtips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
 .agform{display:flex;gap:10px;padding:0 16px 16px;align-items:end}.agform textarea{min-height:48px;max-height:160px;font:16px Inter,sans-serif;resize:none;border-radius:12px}.agform .btn{min-height:48px}
 .addr{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 8px 8px 12px}.addr code{flex:1;font-size:14px;overflow-wrap:anywhere}
+.lockfx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(6px);animation:lkfade .25s ease-out both;cursor:pointer}
+.lockfx.out{animation:lkfadeout .3s ease-in both}
+.lockbox{display:grid;justify-items:center;gap:18px;text-align:center;padding:24px}
+.lockmark{width:min(300px,70vw);height:auto;overflow:visible}
+.lk1{animation:lkl .7s cubic-bezier(.2,.8,.2,1) both}.lk2{animation:lkr .7s cubic-bezier(.2,.8,.2,1) both}
+.lockarc{stroke-dasharray:1;stroke-dashoffset:1;animation:lkarc .28s .62s ease-out forwards}
+.lockmark{animation:lksnap .32s .88s ease-out both;transform-origin:50% 50%}
+.lockring{fill:none;stroke:var(--go);stroke-width:1.2;opacity:0;transform-origin:20px 12px;animation:lkring .7s .9s ease-out forwards}
+.locktxt{display:grid;gap:4px;opacity:0;animation:lktxt .4s 1.05s ease-out forwards}.locktxt b{font:800 clamp(34px,6vw,48px)/1 Archivo,sans-serif;font-stretch:115%;color:var(--ink)}.locktxt span{font-size:17px}
+.lockok{opacity:0;animation:lktxt .3s 1.3s ease-out forwards}
+@keyframes lkl{from{transform:translateX(-16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lkr{from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lkarc{to{stroke-dashoffset:0}}
+@keyframes lksnap{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes lkring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes lktxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lkfade{from{opacity:0}}@keyframes lkfadeout{to{opacity:0}}
+.lockfx.still *,.lockfx.still{animation:none!important}.lockfx.still .lockarc{stroke-dashoffset:0}.lockfx.still .locktxt,.lockfx.still .lockok{opacity:1}.lockfx.still .lockring{display:none}
 /* binding confirm */
 .bind{display:grid;gap:14px}.bindkv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}.bindkv dt{color:var(--mute)}.bindkv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .bindwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:15px}
@@ -2154,6 +2172,14 @@ ${A.msgs.length<3?`<div class="agtips">${tips.map(q=>`<button type="button" clas
 <form class="agform" id="agentf"><label class="sr" for="agentq">Message the assistant</label><textarea id="agentq" name="q" rows="1" placeholder="${own?'e.g. Nordhavn Wind open Rotterdam 10–15 Dec':'Write or paste a cargo order'}" required></textarea><button class="btn" aria-label="Send">Send</button></form></section>
 <aside class="stack"><section class="card"><h2 class="cardh">Your Naupact address</h2><p class="demo" style="margin:6px 0 10px">Send or CC ${own?'position lists':'cargo orders'} here, just as you email your brokers. The assistant reads them and replies with a draft to check.</p><div class="addr"><code>${esc(addr)}</code><button class="btn ghost sm" data-act="agcopy" data-a="${esc(addr)}">Copy</button></div></section>
 <section class="card"><h2 class="cardh">How it stays safe</h2><ul class="feed" style="margin-top:6px"><li>A reply in words never counts as yes. Accepting always opens a confirm screen.</li><li>Only people named in your company passport can accept, with their PIN or Face ID.</li><li>Payments and bank details are never handled by email.</li></ul></section></aside></div>`}
+// ---- every fixture ends with the logo locking: two links slide together and interlock
+function dealLock(d){const sh=ship(d.ship),cg=cargo(d.cargo),o=last(d);const old=$('#lockfx');if(old)old.remove();
+  const el=document.createElement('div');el.id='lockfx';el.className='lockfx'+(reduced()?' still':'');el.setAttribute('role','status');el.setAttribute('aria-live','assertive');
+  el.innerHTML=`<div class="lockbox"><svg class="lockmark" viewBox="-2 -2 44 28" aria-hidden="true"><circle class="lockring" cx="20" cy="12" r="10"/><g class="lk1"><rect x="2" y="5" width="22" height="14" rx="7" fill="none" stroke="var(--sea)" stroke-width="3.5"/></g><g class="lk2"><rect x="16" y="5" width="22" height="14" rx="7" fill="none" stroke="var(--red)" stroke-width="3.5"/></g><path class="lockarc" d="M24 12A7 7 0 0 1 17 19" fill="none" stroke="var(--sea)" stroke-width="3.5" pathLength="1"/></svg>
+<div class="locktxt"><b>Fixed</b><span>${esc(sh.name)} × ${n0(cg.qty)} t ${esc(cg.what.toLowerCase())}</span><span class="demo">$${o.rate.toFixed(2)}/t · ${esc(co(d.owner).name)} and ${esc(co(d.chrt).name)}</span></div>
+<button type="button" class="btn ghost sm lockok">Continue</button></div>`;
+  document.body.appendChild(el);const done=()=>{el.classList.add('out');setTimeout(()=>el.remove(),reduced()?0:300);document.removeEventListener('keydown',esc1)};const esc1=e=>{if(e.key==='Escape')done()};
+  el.addEventListener('click',done);document.addEventListener('keydown',esc1);el.querySelector('.lockok').focus({preventScroll:true});setTimeout(done,4200)}
 // ---- binding steps: one confirm screen, personal PIN or Face ID
 const DEMOPIN='246810';let BIND=null;
 function bind(o){BIND=o;modal(`<div class="bind"><h2>${esc(o.title)}</h2><dl class="bindkv">${o.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -2243,7 +2269,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='accept'){close();d.status='subs';d.subs={};if(d.sim){d.subs[d.owner]=1;const A=S.ag&&S.ag[S.me];if(A)A.msgs.push({by:'ai',t:`Main terms agreed at $${last(d).rate.toFixed(2)}/t. ${co(d.owner).name} has lifted their subjects. Lift yours to fix the deal.`,card:{k:'deal',id:d.id},at:now()})}const sh=ship(d.ship),cg=cargo(d.cargo);log(`${co(S.me).name} accepted main terms on ${sh.name} / ${cg.what} at $${last(d).rate.toFixed(2)}/t. On subjects.`,[d.owner,d.chrt]);render();toast('Main terms agreed. Now lift subjects.')}
   if(a==='decline'){d.status='declined';log(`${co(S.me).name} declined on ${ship(d.ship).name} / ${cargo(d.cargo).what}`,[d.owner,d.chrt]);render();toast('Declined')}
   if(a==='lift'&&!t.dataset.bound){const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo);bind({title:'Lift subjects',cta:'Lift subjects',rows:[['With',other(d).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}`],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg.qty)}`],['Subjects',o.subj||'None']],note:'When both sides have lifted subjects, the fixture is final.',run:()=>{const b=document.createElement('button');b.dataset.act='lift';b.dataset.deal=d.id;b.dataset.bound='1';document.body.appendChild(b);b.click();b.remove()}});return}
-  if(a==='lift'){close();d.subs[S.me]=1;if(d.subs[d.owner]&&d.subs[d.chrt]){d.status='fixed';d.stage=0;d.fixed=today();ship(d.ship).st='fixed';cargo(d.cargo).st='fixed';for(const id of[d.owner,d.chrt])co(id).fx++;
+  if(a==='lift'){close();d.subs[S.me]=1;if(d.subs[d.owner]&&d.subs[d.chrt]){d.status='fixed';d.stage=0;d.fixed=today();ship(d.ship).st='fixed';cargo(d.cargo).st='fixed';for(const id of[d.owner,d.chrt])co(id).fx++;setTimeout(()=>dealLock(d),60);
       const sh=ship(d.ship),cg=cargo(d.cargo);S.tape.unshift({at:today(),cls:sh.cls,route:cg.load+' → '+cg.disch,what:cg.what,qty:cg.qty,rate:last(d).rate});log(`Clean fixed: ${sh.name} / ${n0(cg.qty)} t ${cg.what} at $${last(d).rate.toFixed(2)}/t`,[d.owner,d.chrt,'admin']);toast('Clean fixed. Recap and C/P draft are ready.')}
     else{log(`${co(S.me).name} lifted subjects on ${ship(d.ship).name}`,[d.owner,d.chrt]);toast('Subjects lifted. Waiting for the other side.')}
     if(d.sim&&d.status==='fixed'){const A=S.ag&&S.ag[S.me];if(A)A.msgs.push({by:'ai',t:`Fixed. ${ship(d.ship).name} loads your ${cargo(d.cargo).what.toLowerCase()} at ${cargo(d.cargo).load}. The recap and charter party draft are in the deal room.`,card:{k:'deal',id:d.id},at:now()})}render()}
