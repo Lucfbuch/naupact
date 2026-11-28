@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f5f6,#0b1317);--paper:light-dark(#fff,#121e24);--ink:light-dark(#0f2530,#e3ecef);
 --mute:light-dark(#5a6d76,#93a7b0);--line:light-dark(#dae2e5,#23353e);--sea:light-dark(#11638a,#5cb5de);
---seabg:light-dark(#e3f1f8,#11303e);--red:light-dark(#b8232f,#ff6b72);--redbg:light-dark(#fbe9ea,#3a1a1d);
+--seabg:light-dark(#e3f1f8,#11303e);--pri:light-dark(#1d3b5c,#a9c7e8);--onpri:light-dark(#fff,#0b1520);--prihov:light-dark(#0f243b,#c7dcf2);--pribg:light-dark(#e8eef5,#16263a);--go:light-dark(#1e7f55,#5fd39a);--ongo:light-dark(#fff,#04170e);--red:light-dark(#b8232f,#ff6b72);--redbg:light-dark(#fbe9ea,#3a1a1d);
 --seaw:light-dark(#cfe2eb,#0a1c25);--land:light-dark(#fbfaf6,#1b2a30);--coast:light-dark(#9fb5be,#34505b);--warn:light-dark(#8a5a00,#f0c062);--warnbg:light-dark(#fdf3dc,#33290f);--hi:light-dark(#fff4c2,#4a3d0c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -36,7 +36,7 @@ textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,monospa
 :focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 nav{max-width:1140px;margin:auto;display:flex;gap:2px;overflow-x:auto;padding:0 10px;scrollbar-width:none}
 nav a{flex:none;padding:11px 11px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--red)}
+nav a.on{color:var(--ink);border-color:var(--pri)}
 .aboutlink{font-size:14px;font-weight:600;color:var(--sea);text-decoration:none;padding:10px 4px;white-space:nowrap}.aboutlink:hover{text-decoration:underline}
 .n{display:inline-block;background:var(--red);color:#fff;border-radius:9px;font-size:12px;padding:0 6px;margin-inline-start:4px;line-height:18px}
 main{max-width:1140px;margin:auto;padding:20px 16px 60px;display:grid;gap:18px}
@@ -63,7 +63,7 @@ main{max-width:1140px;margin:auto;padding:20px 16px 60px;display:grid;gap:18px}
 @media(max-width:600px){.dc-list li{grid-template-columns:24px 1fr}.dc-list li .btn{grid-column:2;justify-self:start}.dc-addr{grid-template-columns:1fr}}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;margin:10px 0}
 .kv dt{color:var(--mute)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
-.btn{font:600 15px Inter,sans-serif;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{font:600 15px Inter,sans-serif;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--pri);color:var(--onpri);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.sea{background:var(--sea);color:light-dark(#fff,#04141c)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
@@ -229,7 +229,7 @@ label.ck.tck{align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--
 .tax{position:absolute;bottom:-20px;font-size:12px;color:var(--mute)}.tax.l{left:0}.tax.r{right:0}
 .tlad tr.lead td{background:var(--seabg)}.tlad tr.you td:nth-child(2){color:var(--red)}
 #tform .two{align-items:start}.tbidrow{gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tbidrow .form{align-content:start}.tbid{display:flex;gap:8px;align-items:end}.tbid label{flex:1}
-.deskk{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.deskk{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--go);margin-bottom:6px}
 body[data-desk=Charterer] .deskk{color:var(--sea)}body[data-desk=Broker] .deskk{color:var(--warn)}
 body[data-desk=Charterer] nav a.on{border-color:var(--sea)}body[data-desk=Broker] nav a.on{border-color:var(--warn)}body[data-desk=admin] nav a.on{border-color:var(--ink)}
 .who{flex-wrap:wrap}.who select{flex:1 1 170px;min-width:150px}@media(max-width:600px){.desksw{width:100%}.desksw button{flex:1}}.desksw{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;background:var(--bg)}.desksw[hidden]{display:none}
@@ -441,19 +441,82 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 @media(prefers-reduced-motion:reduce){.nx-herotext>*{animation:none}.nx-pill{transition:none}}
 .rp{--rr:light-dark(#1f3fbf,#86a6ff)}.rp h2,.rp h3{font-stretch:100%;font-weight:500;letter-spacing:-.02em}.rp h2{font-weight:400;letter-spacing:-.03em}.rp-btn{border-radius:999px;font-weight:500;padding:0 24px}.rp-steps li::before{font-weight:400}
 .nx-markrow{display:flex;align-items:center;gap:12px}.nx-markrow svg{flex:none;display:block}@media(max-width:900px){.nx-markrow{gap:9px}.nx-markrow svg{width:38px;height:22px}}
+/* demo room shell: side menu on wide screens, calm palette */
+.cardh{font-size:18px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.todocard{display:grid;gap:4px}.tdk{font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:12px 0 2px;display:flex;align-items:center;gap:8px}.tdk.hot{color:var(--red)}.dot{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.todos{list-style:none;margin:0;padding:0}.todo{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.todos .todo:first-child{border-top:0}
+.todo-t{display:grid;gap:2px}.todo-t b{font-weight:600}.when{font-size:14px;color:var(--mute);white-space:nowrap}.when.hot{color:var(--red);font-weight:600}
+@media(max-width:640px){.todo{grid-template-columns:minmax(0,1fr) auto}.todo .when{grid-column:1;grid-row:2}.todo .btn{grid-row:1/3;grid-column:2}}
+.fcard{display:grid;gap:12px}.fbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.fbar>label{flex:1 1 170px;display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.fbar select{min-height:44px}
+.fchk{display:flex!important;align-items:center;gap:8px!important;min-height:44px;flex:0 0 auto!important;font-size:15px!important;color:var(--ink)!important;font-weight:500!important;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer}.fchk input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--pri)}
+.views{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vchip{font:500 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}.vchip[aria-pressed=true]{background:var(--pribg);border-color:var(--pri);color:var(--pri);font-weight:600}.vchip.add{border-style:dashed;color:var(--mute)}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--sea);text-decoration:underline;cursor:pointer}
+.lirow{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);cursor:pointer;border-radius:0}.list .lirow:first-child{border-top:0}.lirow:hover{background:var(--bg)}.lirow .li-val{display:grid;justify-items:end;gap:0}.chev{font-size:26px;color:var(--mute);line-height:1;justify-self:end}
+.fits{display:flex;flex-wrap:wrap;gap:6px}.fit{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}.fit.ok{background:light-dark(#e6f3ec,#123326);color:light-dark(#14573a,#7fe0ad)}.fit.no{background:var(--warnbg);color:var(--warn)}
+.bigfig{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bigfig>div{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid}.bigfig b{font-size:22px;font-variant-numeric:tabular-nums}
+.fitlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.fitlist li{display:grid;grid-template-columns:22px 80px 1fr;gap:8px;align-items:baseline;font-size:15px}.fitlist li.ok>span:first-child{color:var(--go);font-weight:700}.fitlist li.no>span:first-child{color:var(--warn);font-weight:700}.fitlist li>span:last-child{color:var(--mute)}
+.agwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}@media(max-width:900px){.agwrap{grid-template-columns:1fr}}
+.agchat{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;padding:0;overflow:hidden;width:100%}.agcard.mini{padding:8px 12px;font-size:14px;color:var(--mute)}
+.chatlog{max-height:min(62vh,620px);min-height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{display:grid;gap:6px;max-width:88%}.msg.me{align-self:flex-end;justify-items:end}.msg.ai{align-self:flex-start}
+.bub{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-wrap}.msg.ai .bub{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}.msg.me .bub{background:var(--pri);color:var(--onpri);border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;align-items:center}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes tp{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+.agcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;width:min(420px,100%)}
+.agbtns{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.agbtns .btn{min-height:44px}
+.aglist{list-style:none;margin:0;padding:0;display:grid;gap:0}.aglist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.aglist li:first-child{border-top:0}.aglist li>div{display:grid;gap:4px}.agv{justify-items:end;text-align:right}
+.agtips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.agform{display:flex;gap:10px;padding:0 16px 16px;align-items:end}.agform textarea{min-height:48px;max-height:160px;font:16px Inter,sans-serif;resize:none;border-radius:12px}.agform .btn{min-height:48px}
+.addr{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 8px 8px 12px}.addr code{flex:1;font-size:14px;overflow-wrap:anywhere}
+/* binding confirm */
+.bind{display:grid;gap:14px}.bindkv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}.bindkv dt{color:var(--mute)}.bindkv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.bindwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:15px}
+.pinin{font:600 28px/1 ui-monospace,Menlo,monospace;letter-spacing:.5em;text-align:center;min-height:56px;max-width:300px}
+.bindact{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bindact>span{display:flex;gap:10px;flex-wrap:wrap}
+.binderr{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.fid{display:grid;justify-items:center;gap:10px;padding:18px 0}.fid svg{width:64px;height:64px}
+
+.btn:hover{background:var(--prihov)}.btn.ghost:hover,.btn.sea:hover{filter:none}
+.btn.go{background:var(--go);color:var(--ongo)}.btn.go:hover{background:var(--go);filter:brightness(.92)}
+.n.q{background:var(--line);color:var(--ink)}
+.ngk{display:none}.ng{display:contents}
+.demobox{max-width:1140px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 16px 8px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line)}
+.demok{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:2px 8px;background:var(--paper);color:var(--mute);cursor:pointer;min-height:28px}.demok::after{content:' ▾'}.demok[aria-expanded=true]::after{content:' ▴'}
+.demobody{display:none;flex-wrap:wrap;gap:6px 14px;align-items:center;width:100%}.demobox.open .demobody{display:flex}
+.demobox .who{margin:0;font-size:13px}.demobox .who select{flex:none;height:auto}.demobox .who select{min-height:36px;font-size:14px;padding:4px 8px}.demorow{display:flex;gap:8px;align-items:center;margin-inline-start:auto}.demorow .aboutlink{font-size:13px;padding:6px 4px}
+@media(min-width:1100px){
+body:not(.lp){padding-left:240px}
+body:not(.lp) .top{position:fixed;inset:0 auto 0 0;width:240px;border-bottom:0;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:18px 12px 14px;gap:22px;z-index:6}
+body:not(.lp) .top .bar{display:block;padding:0 8px;margin:0;max-width:none}
+body:not(.lp) .logo{flex-wrap:wrap;row-gap:2px}body:not(.lp) .logo small{flex-basis:100%;padding-left:53px;margin-top:-4px}
+body:not(.lp) nav{display:flex;flex-direction:column;overflow:visible;padding:0;margin:0;gap:0;max-width:none}
+body:not(.lp) .ng{display:flex;flex-direction:column;gap:2px}body:not(.lp) .ng+.ng{margin-top:18px}
+body:not(.lp) .ngk{display:block;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 12px 6px}
+body:not(.lp) nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:10px;border:0;color:var(--ink);font-weight:500}
+body:not(.lp) nav a:hover{background:var(--bg)}
+body:not(.lp) nav a.on{background:var(--pri);color:var(--onpri);font-weight:600}
+body:not(.lp) .ng.tools a{min-height:40px;font-size:14px;color:var(--mute)}body:not(.lp) .ng.tools a.on{color:var(--onpri)}
+body:not(.lp) .demobody{display:flex;flex-direction:column;align-items:stretch;gap:8px}body:not(.lp) .demok{pointer-events:none;align-self:flex-start;min-height:0}body:not(.lp) .demok::after{content:''}
+body:not(.lp) .demobox{margin:auto 0 0;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);flex-direction:column;align-items:stretch;gap:8px;max-width:none}
+body:not(.lp) .demobox .who{flex-direction:column;align-items:stretch;gap:4px}body:not(.lp) .demobox .who select{max-width:none;width:100%}
+body:not(.lp) .demorow{margin:0;justify-content:space-between}body:not(.lp) .demorow .btn{white-space:nowrap;padding:0 10px;font-size:13px;min-height:36px}body:not(.lp) .demobox .desksw{display:flex;width:100%}body:not(.lp) .demobox .desksw button{flex:1;padding:6px 4px}
+body:not(.lp) .gmap{height:100vh}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.st td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <a class="logo" href="#welcome" aria-label="Naupact, about">
+    <a class="logo" href="#home" aria-label="Naupact, your desk">
       <svg width="44" height="26" viewBox="0 0 40 24" aria-hidden="true"><rect x="2" y="5" width="22" height="14" rx="7" fill="none" stroke="var(--sea)" stroke-width="3.5"/><rect x="16" y="5" width="22" height="14" rx="7" fill="none" stroke="var(--red)" stroke-width="3.5"/><path d="M24 12A7 7 0 0 1 17 19" fill="none" stroke="var(--sea)" stroke-width="3.5"/></svg>
       <b>Naupact</b><small id="desklab">Verified chartering</small></a>
-    <a class="aboutlink" href="#welcome">← About Naupact</a>
-    <div class="who"><span>Signed in as</span><select id="me" aria-label="Switch account"></select><div class="desksw" id="desk" role="group" aria-label="Switch desk" hidden></div></div>
   </div>
-  <nav id="nav"></nav>
+  <nav id="nav" aria-label="Main menu"></nav>
+  <div class="demobox" role="group" aria-label="Demo controls">
+    <button type="button" class="demok" data-act="demotog" aria-expanded="false" aria-controls="demobody">Demo</button><div class="demobody" id="demobody">
+    <div class="who"><label for="me">Signed in as</label><select id="me"></select><div class="desksw" id="desk" role="group" aria-label="Switch desk" hidden></div></div>
+    <div class="demorow"><a class="aboutlink" href="#welcome">About Naupact</a><button type="button" class="btn ghost sm" data-act="reset">Reset demo</button></div></div>
+  </div>
 </header>
 <main id="app"></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mbody"></div></div>
@@ -627,7 +690,7 @@ function estimate(o){const bal=route(o.open,o.load),lad=route(o.load,o.disch);
   return{bal,lad,bd,ld,pd,days,fuel,ports,canal,suez,fr,b:res(BROKER),f:res(FEE)}}
 function defaultsFrom(sh,cg){return{ship:sh?sh.id:'',open:sh?sh.port:'Aarhus',dwt:sh?sh.dwt:33500,load:cg?cg.load:'Szczecin',disch:cg?cg.disch:'Alexandria',qty:cg?cg.qty:30000,rate:cg?cg.idea:27,lr:cg?cg.lr:8000,dr:cg?cg.dr:5000,spd:12.5,cb:21,cl:23,cp:3.5,bunker:560,pl:55000,pdis:65000,canal:180000}}
 // views
-const VIEWS=[['home','Home'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['members','Members'],['admin','Admin']];
+const VIEWS=[['home','Home'],['agent','Assistant'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['members','Members'],['admin','Admin']];
 const ADMINV=['home','map','market','members','admin'];
 function gate(){const m=me();if(!m||m.status==='verified')return'';
   return`<div class="note warn">${esc(m.name)} is ${m.status==='pending'?'waiting for verification':'not verified'}. You can browse, but only verified members can post, make offers or see matches. <a href="#passport">${m.status==='pending'?'See status':'Get verified'}</a></div>`}
@@ -1012,7 +1075,7 @@ function mapColors(){const t=document.documentElement.dataset.theme;const dark=t
   return dark?{np:'#3cc98a',npRing:'rgba(60,201,138,.16)',aisMv:'#9fb0c0',aisAn:'#6c7e90',aisSt:'#6c7e90',sea:'#17263c',land:'#253244',coast:'#3a4b60',border:'#4a5a6e',lab:'#8fa6bf',neg:'#f0c062',fix:'#6cc3ec',sel:'#8ab4f8',tape:'#7a8ea3',case:'#0f1b2a',space:'#060d14',hor:'#2a4a6a'}
     :{np:'#1e9e64',npRing:'rgba(30,158,100,.14)',aisMv:'#62778a',aisAn:'#a7b4c0',aisSt:'#a7b4c0',sea:'#a9d3ec',land:'#f5f4ef',coast:'#b9cbd4',border:'#c9c3b8',lab:'#4a7a99',neg:'#c98a00',fix:'#11638a',sel:'#1a73e8',tape:'#6f8794',case:'#ffffff',space:'#0b1a26',hor:'#bfe0f2'}}
 function killMap(){MKP=[];if(MAP){try{const c=MAP.getCenter();MAPCAM={center:[c.lng,c.lat],zoom:MAP.getZoom(),pitch:MAP.getPitch(),bearing:MAP.getBearing()}}catch(e){}try{MAP.remove()}catch(e){}MAP=null;MK={}}}
-function sizeMap(){const g=$('#gmap');if(g)g.style.height=Math.max(420,innerHeight-$('.top').offsetHeight)+'px';if(MAP)MAP.resize()}
+function sizeMap(){const g=$('#gmap'),side=innerWidth>=1100&&!document.body.classList.contains('lp');if(g)g.style.height=Math.max(420,innerHeight-(side?0:$('.top').offsetHeight))+'px';if(MAP)MAP.resize()}
 function lineFC(items){return{type:'FeatureCollection',features:items.map(([line,props])=>({type:'Feature',properties:props,geometry:{type:'LineString',coordinates:dense(line)}}))}}
 function mapLayers(){const md=mapData();
   return{tape:lineFC(md.tape.map(t=>[pts(t.a,t.b),{i:t.i}])),
@@ -1072,7 +1135,7 @@ async function drawMap(){const el=$('#map');if(!el)return;sizeMap();
     if(k==='ship')mk(p,'s hull'+own,ICON.hull,'ship:'+o.id,(own===' mine'?'Your ship ':'')+o.name+', open at '+port,()=>pick({k:'ship',id:o.id}));
     else mk(p,'c'+own,ICON.cargo,'cargo:'+o.id,(own===' mine'?'Your cargo: ':'')+n0(o.qty)+' t '+o.what+' from '+port,()=>pick({k:'cargo',id:o.id}))});
   md.deals.filter(d=>d.status==='fixed'&&myDeal(d)).forEach(d=>{const v=vesselAt(d),sh=ship(d.ship),cg=cargo(d.cargo);
-    const e=document.createElement('button');e.className='mlab voy';e.textContent=`${sh.name} · ${cg.load} → ${cg.disch}`;e.addEventListener('click',ev=>{ev.stopPropagation();pick({k:'deal',id:d.id})});MKP.push([e,v.p]);new maplibregl.Marker({element:e,anchor:'left',offset:[16,0]}).setLngLat(v.p).addTo(map)});
+    const e=document.createElement('button');e.className='mlab voy';e.textContent=`${sh.name} · ${cg.load} → ${cg.disch}`;e.addEventListener('click',ev=>{ev.stopPropagation();pick({k:'deal',id:d.id,rate:last(d).rate})});MKP.push([e,v.p]);new maplibregl.Marker({element:e,anchor:'left',offset:[16,0]}).setLngLat(v.p).addTo(map)});
   const zoomCls=()=>{const z=map.getZoom();g.classList.toggle('zp',z>=4.2);g.classList.toggle('zs',z>=1.6&&z<6.2);g.classList.toggle('zl',z>=6.4);const b=map.getBearing(),pt=map.getPitch();const c=$('#mcomp');if(c)c.style.transform=`rotate(${-b}deg)`;const t=$('#m3d');if(t)t.setAttribute('aria-pressed',pt>10)};
   let occT=0;const occ=()=>{occT=0;const tr=map.transform;if(!tr||!tr.isLocationOccluded)return;for(const[e,p]of MKP){let hid=false;try{hid=tr.isLocationOccluded(new maplibregl.LngLat(p[0],p[1]))}catch(err){}e.classList.toggle('occ',hid)}};
   map.on('move',()=>{zoomCls();if(!occT)occT=requestAnimationFrame(occ)});zoomCls();map.once('idle',occ);
@@ -1401,6 +1464,8 @@ function vTender(id){const t=tnd(id),m=me();if(!t||!m)return'<div class="empty">
   return`${head}<div id="ttop" class="stack">${tLive(t,'top')}</div>${!isC&&t.status==='live'&&t.side==='owner'&&t.mine?tBidForm(t):''}<div id="tbody">${tLive(t,'body')}</div>`}
 // Desks: each type of member gets its own workspace and menu
 const DESK={Owner:'Fleet desk',Charterer:'Cargo desk',Broker:'Client desk'},PIPE=['Posted','Tender','Terms','Fixed','Delivered'],SHARE=.4;
+const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['savings','Savings'],['passport','Passport']]]],
+  Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','Ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport']]]]};
 const NAVS={Charterer:[['home','Home'],['cargoes','Cargoes'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['ships','Ships'],['savings','Savings'],['map','Map'],['passport','Passport']],
   Owner:[['home','Home'],['fleet','Fleet'],['tenders','Invitations'],['cargoes','Cargoes'],['deals','Deals'],['messages','Messages'],['autopilot','Autopilot'],['estimator','Estimator'],['map','Map'],['passport','Passport']],
   Broker:[['home','Home'],['clients','Clients'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['map','Map'],['passport','Passport']],
@@ -1417,7 +1482,8 @@ function renderNav(){const ad=S.me==='admin',m=me(),c=co(S.me);const need=myDeal
   const v0=S.view.split('-')[0],base=v0==='deal'?'deals':v0==='member'?(ad?'members':''):v0==='tender'?'tenders':v0==='msg'?'messages':S.view;
   const list=ad?NAVS.admin:NAVS[m?m.type:'Owner']||NAVS.Owner;
   const badge=k=>k==='deals'?need:k==='tenders'?tBadgeN():k==='admin'?pending().length:k==='clients'?bNeed():k==='messages'?ibUnread():0;
-  $('#nav').innerHTML=list.map(([k,l])=>{const n=badge(k);return`<a href="#${k}" class="${base===k?'on':''}"${base===k?' aria-current="page"':''}>${l}${n?`<span class="n">${n}</span>`:''}</a>`}).join('');
+  const grp=ad||!m||m.type==='Broker'?[['Work',list]]:GROUPS[m.type];
+  $('#nav').innerHTML=grp.map(([g,items])=>`<div class="ng ${g==='Tools'?'tools':''}"><span class="ngk" aria-hidden="true">${g}</span>${items.map(([k,l])=>{const n=badge(k),q=k==='messages';return`<a href="#${k}" class="${base===k?'on':''}"${base===k?' aria-current="page"':''}>${l}${n?`<span class="n${q?' q':''}" aria-label="${n} ${q?'unread':'need you'}">${n}</span>`:''}</a>`}).join('')}</div>`).join('');
   $('#me').innerHTML=S.companies.map(x=>`<option value="${x.id}" ${S.me===x.id?'selected':''}>${esc(x.name)} (${x.roles&&x.roles.length>1?'Owner and charterer':x.type})</option>`).join('')+`<option value="admin" ${ad?'selected':''}>Naupact admin (verification team)</option>`;
   const ds=$('#desk'),roles=c&&c.roles||[];if(ds){ds.hidden=roles.length<2||S.view==='welcome';ds.innerHTML=roles.length<2?'':roles.map(r=>`<button type="button" data-act="desk" data-r="${r}" aria-pressed="${m&&m.type===r}">${DESK[r]}</button>`).join('')}
   const lab=$('#desklab');if(lab)lab.textContent=ad?'Compliance desk':m?DESK[m.type]||'':'';document.body.dataset.desk=ad?'admin':m?m.type:''}
@@ -1448,14 +1514,9 @@ function cpsOf(m){const ids=new Set();for(const d of S.deals)if(d.status!=='decl
 function complianceCard(m,cps){const bad=cps.filter(c=>c.status!=='verified');
   return`<div class="card"><h3>Compliance</h3><p class="demo" style="margin:4px 0 0">Everyone you deal with on Naupact has passed KYC and is screened against EU, UK, US and UN sanctions lists every night.</p>
 <dl class="kv"><dt>Counterparties</dt><dd>${cps.length}${bad.length?`, <span class="bad">${bad.length} not verified</span>`:', all verified'}</dd><dt>Last screening</dt><dd>Today, 02:00 · no hits</dd><dt>Your passport</dt><dd>${m.status==='verified'?'Verified':'Not verified yet'} · <a href="#passport">view</a></dd></dl></div>`}
-function vHomeC(m){const cgs=S.cargoes.filter(x=>x.co===m.id),act=cgs.filter(x=>cStage(x).i<4),ts=(S.tenders||[]).filter(t=>t.chrt===m.id);
-  const open=ts.filter(t=>['live','scheduled','closed'].includes(t.status)).length,saved=ts.filter(t=>t.award).reduce((s,t)=>s+(t.idx-t.award.rate)*tCargo(t).qty,0),cps=cpsOf(m),ok=m.status==='verified';
-  return`${gate()}${deskHead(m)}
-<div class="kpis"><div class="kpi"><span>Cargoes in progress</span><b>${act.length}</b></div><div class="kpi"><span>Tenders open</span><b>${open}</b></div><div class="kpi"><span>Saved against the index</span><b class="ok">${usd(saved)}</b></div><div class="kpi"><span>Counterparties verified</span><b>${cps.filter(c=>c.status==='verified').length} of ${cps.length}</b></div></div>
-<div class="cols"><div class="stack"><div class="card"><div class="row sp"><h3>Your cargoes</h3><a class="demo" href="#cargoes">Cargo book</a></div><div class="list">${act.map(x=>cRow(x)).join('')||'<div class="empty">Nothing in progress. Post a cargo to get started.</div>'}</div>
-${ok?`<div class="row" style="margin-top:12px"><button class="btn" data-act="post">Post cargo</button><button class="btn ghost" data-act="parse">Paste an email</button></div>`:''}</div>
-${needCard(myDeals().filter(needsMe))}</div>
-<div class="stack">${complianceCard(m,cps)}${feedCard()}${tapeCard()}</div></div>`}
+function vHomeC(m){const cgs=S.cargoes.filter(x=>x.co===m.id),act=cgs.filter(x=>cStage(x).i<4),ok=m.status==='verified';
+  return`${gate()}${todayHead(m,ok?'<a class="btn ghost" href="#agent">Send a cargo order</a>':'')}${todoCard(m)}
+<section class="card" aria-labelledby="ycg"><div class="row sp"><h2 id="ycg" class="cardh">Your cargoes</h2><a class="demo" href="#cargoes">All cargoes</a></div><div class="list">${act.map(x=>cRow(x)).join('')||'<div class="empty">Nothing in progress. Send a cargo order to get started.</div>'}</div></section>`}
 function vCargoesC(m){const all=S.cargoes.filter(x=>x.co===m.id),ok=m.status==='verified',fl={all:()=>true,open:x=>cStage(x).i<3,fixed:x=>cStage(x).i>=3}[CF]||(()=>true),list=all.filter(fl);
   const chip=(k,l)=>`<button class="fchip" data-act="cf" data-f="${k}" aria-pressed="${CF===k}">${l} (${all.filter({all:()=>true,open:x=>cStage(x).i<3,fixed:x=>cStage(x).i>=3}[k]).length})</button>`;
   return`${gate()}<div class="row sp"><div><h1>Cargo book</h1><div class="demo">Every cargo you’ve posted, from posting to delivery.</div></div>${ok?`<div class="row"><button class="btn ghost" data-act="parse">Paste an email</button><button class="btn" data-act="post">Post cargo</button></div>`:''}</div>
@@ -1464,13 +1525,15 @@ function vCargoesC(m){const all=S.cargoes.filter(x=>x.co===m.id),ok=m.status==='
 <dl class="kv"><dt>Route</dt><dd>${esc(cg.load)} → ${esc(cg.disch)}</dd><dt>Laycan</dt><dd>${range(cg.from,cg.to)}</dd><dt>Laytime</dt><dd>${n0(cg.lr)} / ${n0(cg.dr)} t a day SHINC</dd><dt>Rate idea</dt><dd>$${(+cg.idea).toFixed(2)}/t</dd><dt>Naupact index</dt><dd>$${tIndex(cg).toFixed(2)}/t</dd>${s.d?`<dt>${s.d.status==='neg'?'Last offer':'Agreed'}</dt><dd>$${last(s.d).rate.toFixed(2)}/t with ${esc(co(s.d.owner).name)}</dd>`:''}</dl>
 <div class="row">${cAction(cg,s,{})}${cg.st==='open'&&!s.d&&!s.t?`<button class="btn sm ghost" data-act="shipsfor" data-cargo="${cg.id}">Ships that fit</button>`:''}</div></div>`}).join('')||'<div class="empty">No cargoes here.</div>'}</div>`}
 function vShips(){const m=me();if(!m)return'';if(m.type!=='Charterer')return roleNote('Ships','Charterer');
-  const cgs=S.cargoes.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id)),ok=m.status==='verified';
-  const head=`<div><h1>Approved ships</h1><div class="demo" style="max-width:46em">Open ships from verified owners, checked against your cargo for size, dates, age, AIS record and ballast. Naupact shows what it left out and why.</div></div>`;
-  if(!cgs.length)return`${gate()}${head}<div class="empty">Post a cargo to see which verified ships fit it.</div>`;
-  if(!SV||!cgs.some(c=>c.id===SV))SV=cgs[0].id;const cg=cargo(SV),el=tEligible(cg,{minTrust:75,maxAge:25,maxBallast:2500}),t=(S.tenders||[]).find(x=>x.cargo===cg.id&&['live','scheduled','closed'].includes(x.status));
-  return`${gate()}${head}<div class="card"><div class="row sp" style="align-items:end"><label style="flex:1;min-width:min(100%,260px)">For cargo<select id="shipsCg">${cgs.map(x=>`<option value="${x.id}" ${x.id===cg.id?'selected':''}>${n0(x.qty)} t ${esc(x.what)} · ${esc(x.load)} → ${esc(x.disch)} · ${range(x.from,x.to)}</option>`).join('')}</select></label>${t?`<a class="btn ghost" href="#tender-${t.id}">Open tender ${tNo(t)}</a>`:el.ok.length>=2&&ok?`<button class="btn" data-act="tfor" data-cargo="${cg.id}">Tender to these ${el.ok.length} ships</button>`:''}</div>
-<div class="list" style="margin-top:8px">${el.ok.map(x=>{const r=match(x.sh,cg);return`<div class="li"><div class="li-main"><b>${esc(x.sh.name)} ${riskChip(x.sh)}</b><span class="demo"><a href="#member-${x.c.id}" class="co">${esc(x.c.name)}</a> · trust ${score(x.c)} · ${n0(x.sh.dwt)} dwt · built ${x.sh.built} · ${esc(x.sh.flag)}</span></div><div class="li-mid"><span class="demo">Open ${esc(x.sh.port)} ${range(x.sh.from,x.sh.to)} · ${n0(x.bal)} nm ballast</span></div><div class="li-val"><span class="demo">Fit</span><b>${r?r.sc:0}%</b></div><div class="li-act">${!t&&ok?`<button class="btn sm ghost" data-act="offer" data-ship="${x.sh.id}" data-cargo="${cg.id}">Make offer</button>`:''}</div></div>`}).join('')||'<div class="empty">No verified ship fits this cargo right now.</div>'}</div>
-${el.out.length?`<details class="tnot" open><summary>Left out by Naupact’s checks (${el.out.length})</summary><ul class="tout">${el.out.map(x=>`<li><b>${esc(x.sh.name)}</b> · ${esc(x.c.name)}<small>${esc(x.why)}</small></li>`).join('')}</ul></details>`:''}</div>`}
+  const cgs=S.cargoes.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id)),ok=m.status==='verified',f=fState('sh');
+  const head=`<div><h1>Ships for your cargo</h1><p class="demo" style="max-width:46em;margin:4px 0 0">Open ships from verified owners, checked against your cargo. Naupact shows what it left out and why.</p></div>`;
+  if(!cgs.length)return`${gate()}${head}<div class="empty">Send a cargo order to see which verified ships fit it.</div>`;
+  if(!SV||!cgs.some(c=>c.id===SV))SV=cgs[0].id;const cg=cargo(SV),el=tEligible(cg,{minTrust:f.vet?75:0,maxAge:f.age==='any'?99:+f.age,maxBallast:1e9}),t=(S.tenders||[]).find(x=>x.cargo===cg.id&&['live','scheduled','closed'].includes(x.status));
+  const okl=[],out=[...el.out];for(const x of el.ok){const fc=fitCheck(x.sh,cg);if(f.lay&&!fc[1].ok){out.push({...x,why:fc[1].t});continue}if(f.gear==='yes'&&!fc[2].ok){out.push({...x,why:'Gearless'});continue}okl.push({...x,fc})}
+  return`${gate()}${head}<div class="card fcard"><div class="fbar" role="group" aria-label="Filters"><label style="flex:2 1 260px">For cargo<select id="shipsCg">${cgs.map(x=>`<option value="${x.id}" ${x.id===cg.id?'selected':''}>${n0(x.qty)} t ${esc(x.what)} · ${esc(x.load)} → ${esc(x.disch)} · ${range(x.from,x.to)}</option>`).join('')}</select></label>${fchk('sh','lay','Can make laycan')}${fsel('sh','gear','Gear',[['any','Any'],['yes','Geared only']])}${fsel('sh','age','Max age',[['any','Any'],['10','10 years'],['15','15 years'],['20','20 years']])}${fchk('sh','vet','Vetting OK')}</div>${viewsBar('sh')}</div>
+<div class="card"><div class="row sp"><h2 class="cardh">${okl.length} ship${okl.length===1?'':'s'} fit</h2>${t?`<a class="btn ghost" href="#tender-${t.id}">Open tender ${tNo(t)}</a>`:okl.length>=2&&ok?`<button class="btn ghost" data-act="tfor" data-cargo="${cg.id}">Run a tender</button>`:''}</div>
+<div class="list" style="margin-top:8px">${okl.map(x=>`<button type="button" class="li lirow" data-act="cdet" data-ship="${x.sh.id}" data-cargo="${cg.id}"><span class="li-main"><b>${esc(x.sh.name)}</b><span class="demo">${esc(x.c.name)} · trust ${score(x.c)} · ${n0(x.sh.dwt)} dwt · built ${x.sh.built}</span></span><span class="li-mid">${fitChips(x.fc)}</span><span class="li-val"><b>${x.fc[1].t.replace('Can be there ','Arrives ')}</b><span class="demo">${n0(x.bal)} nm ballast</span></span><span class="li-act chev" aria-hidden="true">›</span></button>`).join('')||'<div class="empty">No verified ship fits with these filters.</div>'}</div>
+${out.length?`<details class="tnot"><summary>Left out (${out.length})</summary><ul class="tout">${out.map(x=>`<li><b>${esc(x.sh.name)}</b> · ${esc(x.c.name)}<small>${esc(x.why)}</small></li>`).join('')}</ul></details>`:''}</div>`}
 function savRows(m){return(S.tenders||[]).filter(t=>t.chrt===m.id&&t.award).map(t=>{const cg=tCargo(t);return{t,cg,sv:(t.idx-t.award.rate)*cg.qty,pct:(t.award.rate-t.idx)/t.idx*100,fr:t.award.rate*cg.qty,own:new Set(t.bids.map(b=>b.ship)).size}})}
 function vSavings(){const m=me();if(!m)return'';if(m.type!=='Charterer')return roleNote('Savings','Charterer');
   const rows=savRows(m),tot=rows.reduce((s,r)=>s+r.sv,0),fr=rows.reduce((s,r)=>s+r.fr,0),bids=rows.reduce((s,r)=>s+r.t.bids.length,0),avg=rows.length?rows.reduce((s,r)=>s+r.pct,0)/rows.length:0,mx=Math.max(1,...rows.map(r=>Math.abs(r.pct))),cps=cpsOf(m);
@@ -1497,32 +1560,66 @@ function fleetRow(sh,o){o=o||{};const s=shipStage(sh),b=sh.st==='open'&&!s.d?bes
 <div class="li-mid"><span class="badge ${s.c}">${esc(s.l)}</span>${!ver?'<span class="demo">Hidden from charterers until verified</span>':''}</div>
 <div class="li-val">${cg?`<span class="demo">${s.d.status==='neg'?'At last offer':s.d.status==='subs'?'At agreed rate':'Earning'}</span><b>${usd(toTce({sh,cg},last(s.d).rate))}/day</b>`:b?`<span class="demo">Best cargo now</span><b>${usd(b.tce)}/day</b>`:'<span class="demo">No cargo fits yet</span>'}</div>
 <div class="li-act">${o.client?'':s.d?`<a class="btn sm ghost" href="#deal-${s.d.id}">Deal room</a>`:s.t?`<a class="btn sm" href="#tender-${s.t.id}">${s.t.status==='live'?'Bid now':'See invitation'}</a>`:b?'<a class="btn sm ghost" href="#fleet">See cargoes</a>':''}</div></div>`}
-function vHomeO(m){const ships=S.ships.filter(x=>x.co===m.id),open=ships.filter(x=>x.st==='open'&&!busyDeal(x.id)),inv=(S.tenders||[]).filter(t=>['scheduled','live'].includes(t.status)&&t.invited.some(id=>ship(id)&&ship(id).co===m.id));
-  const top=open.map(sh=>bestCargoes(sh,1)[0]).filter(Boolean).sort((a,b)=>b.tce-a.tce)[0],ok=m.status==='verified';
-  return`${gate()}${deskHead(m)}
-<div class="kpis"><div class="kpi"><span>Ships open</span><b>${open.length} of ${ships.length}</b></div><div class="kpi"><span>Tender invitations</span><b class="${inv.length?'bad':''}">${inv.length}</b></div><div class="kpi"><span>Best earnings on offer</span><b>${top?usd(top.tce)+'/day':'–'}</b></div><div class="kpi"><span>Trust score</span><b>${score(m)!==null?score(m)+'/100':'–'}</b></div></div>
-<div class="cols"><div class="stack"><div class="card"><div class="row sp"><h3>Your fleet</h3><a class="demo" href="#fleet">Fleet and cargoes</a></div><div class="list">${ships.map(x=>fleetRow(x)).join('')||'<div class="empty">No ships yet. Post an open position to get started.</div>'}</div>
-${ok?`<div class="row" style="margin-top:12px"><button class="btn" data-act="post">Post open ship</button><button class="btn ghost" data-act="parse">Paste an email</button></div>`:''}</div>
-${needCard(myDeals().filter(needsMe))}</div>
-<div class="stack">${tHomeCard(m)}${ok?`<a class="card aphero" href="#autopilot" style="text-decoration:none;color:inherit"><h3>Try Autopilot</h3><span class="demo">Tell Naupact what a ship must earn per day. AI agents negotiate with verified charterers in parallel, and you approve the best deal.</span><span class="btn" style="justify-self:start">Start Autopilot</span></a>`:''}${feedCard()}</div></div>`}
+// ---- demo room: Today queue, fit check, filters, saved views
+const addD=(d,n)=>{const x=new Date(d.slice(0,10)+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const balDays=(sh,cg)=>route(sh.port,cg.load).nm/(12.5*24);
+function fitCheck(sh,cg){const bd=balDays(sh,cg),eta=addD(sh.from>today()?sh.from:today(),Math.ceil(bd)),size=cg.qty<=sh.dwt*.97,lay=eta<=cg.to,gear=/crane/i.test(sh.gear||''),age=2026-sh.built;
+  return[{k:'Size',ok:size,t:size?`${n0(cg.qty)} t fits ${n0(sh.dwt)} dwt`:`Too small at ${n0(sh.dwt)} dwt`},{k:'Laycan',ok:lay,t:lay?`Can be there ${dd(eta)}`:`Earliest ${dd(eta)}, laycan ends ${dd(cg.to)}`},{k:'Gear',ok:gear,t:gear?sh.gear:'Gearless'},{k:'Age',ok:age<=20,t:`${age} years old`}]}
+const fitChips=f=>`<span class="fits">${f.map(x=>`<span class="fit ${x.ok?'ok':'no'}" title="${esc(x.t)}"><span aria-hidden="true">${x.ok?'✓':'✕'}</span> ${x.k}<span class="sr"> ${x.ok?'fits':'does not fit'}: ${esc(x.t)}</span></span>`).join('')}</span>`;
+function todoItems(m){const out=[],ts=S.tenders||[];
+  for(const t of ts){const cg=tCargo(t);if(!cg)continue;
+    if(m.type==='Owner'&&['scheduled','live'].includes(t.status)){const sid=t.invited.find(id=>ship(id)&&ship(id).co===m.id);if(sid)out.push({now:1,t:`Bid for ${ship(sid).name}`,sub:`${co(t.chrt).name} · ${cg.what}, ${cg.load} → ${cg.disch}`,when:t.status==='live'?'Bidding open now':`Tender, ${t.mins} min to bid`,href:`#tender-${t.id}`,cta:t.status==='live'?'Bid now':'Open tender'})}
+    if(m.type==='Charterer'&&t.chrt===m.id&&t.status==='closed'&&!t.award)out.push({now:1,t:`Award tender ${tNo(t)}`,sub:`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`,when:'Bids are in',href:`#tender-${t.id}`,cta:'Review bids'});
+    if(m.type==='Charterer'&&t.chrt===m.id&&t.status==='live')out.push({now:1,t:`Tender ${tNo(t)} is live`,sub:`${n0(cg.qty)} t ${cg.what}`,when:'Bidding now',href:`#tender-${t.id}`,cta:'Watch'})}
+  const ACT={'Vessel nominated':'Nominate the vessel','Loaded, B/L issued':'Confirm loading','Freight paid into escrow':'Pay freight into escrow','Discharged':'Confirm discharge','Freight released':'Release freight to the owner'};
+  for(const d of myDeals().filter(needsMe)){const o=last(d),nl=nextLabel(d);out.push({now:d.status!=='fixed'||d.stage<5?1:0,t:ACT[nl]||nl,sub:`${ship(d.ship).name} × ${cargo(d.cargo).what} · ${other(d).name}`,when:d.status==='neg'&&o.firm?`Firm until ${dd(o.firm)} ${o.firm.slice(11,16)}`:d.status==='subs'?'On subjects':'',href:`#deal-${d.id}`,cta:'Open'})}
+  if(m.type==='Owner')for(const sh of S.ships.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id))){if(shipStage(sh).t)continue;const b=bestCargoes(sh,1)[0];out.push({now:0,t:`Find a cargo for ${sh.name}`,sub:b?`Best now ${usd(b.tce)}/day · ${b.cg.what}, ${b.cg.load} → ${b.cg.disch}`:'No cargo fits yet',when:`Open ${dd(sh.from)}`,href:'#cargoes',cta:'Cargo market'})}
+  if(m.type==='Charterer')for(const cg of S.cargoes.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id))){if(cgTender(cg.id))continue;out.push({now:0,t:`Get offers for ${n0(cg.qty)} t ${cg.what}`,sub:`${cg.load} → ${cg.disch}`,when:`Laycan ${range(cg.from,cg.to)}`,act:'shipsfor',id:cg.id,cta:'See ships'})}
+  return out}
+function todoCard(m){const it=todoItems(m),nw=it.filter(x=>x.now),wk=it.filter(x=>!x.now);
+  const row=x=>`<li class="todo"><div class="todo-t"><b>${esc(x.t)}</b><span class="demo">${esc(x.sub)}</span></div><span class="when${x.now?' hot':''}">${esc(x.when||'')}</span>${x.act?`<button class="btn sm${x.now?'':' ghost'}" data-act="${x.act}" data-cargo="${x.id}">${x.cta}</button>`:`<a class="btn sm${x.now?'':' ghost'}" href="${x.href}">${x.cta}</a>`}</li>`;
+  return`<section class="card todocard" aria-labelledby="todoh"><h2 id="todoh" class="cardh">To do</h2>${nw.length?`<h3 class="tdk hot"><span class="dot" aria-hidden="true"></span>Needs you now</h3><ul class="todos">${nw.map(row).join('')}</ul>`:'<p class="empty" style="margin:8px 0">Nothing needs you right now.</p>'}${wk.length?`<h3 class="tdk">This week</h3><ul class="todos">${wk.map(row).join('')}</ul>`:''}</section>`}
+const todayHead=(m,btn)=>`<div class="row sp"><div><span class="deskk">${DESK[m.type]} · ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span><h1>Today</h1></div>${btn||''}</div>`;
+// saved views and filters
+const FDEF={cm:{ship:'any',lay:true,bal:'any',area:'any',sort:'day'},sh:{lay:true,gear:'any',age:'any',vet:true}};
+function fState(k){S.f=S.f||{};S.views=S.views||{cm:[{n:'All cargoes',f:{...FDEF.cm}},{n:'Close by, Baltic',f:{...FDEF.cm,bal:'4',area:'Baltic'}}],sh:[{n:'Best fits',f:{...FDEF.sh}},{n:'Geared, under 15 years',f:{...FDEF.sh,gear:'yes',age:'15'}}]};return S.f[k]=S.f[k]||{...FDEF[k]}}
+function viewsBar(k){const f=fState(k),vs=S.views[k],on=vs.findIndex(v=>JSON.stringify(v.f)===JSON.stringify(f));
+  return`<div class="views" role="group" aria-label="Saved views"><span class="demo">Saved views</span>${vs.map((v,i)=>`<button type="button" class="vchip" data-act="vuse" data-k="${k}" data-i="${i}" aria-pressed="${i===on}">${esc(v.n)}</button>`).join('')}${on<0?`<button type="button" class="vchip add" data-act="vsave" data-k="${k}">+ Save this view</button>`:''}</div>`}
+const fsel=(k,key,label,opts)=>{const f=fState(k);return`<label>${label}<select data-fk="${k}" data-f="${key}">${opts.map(([v,l])=>`<option value="${v}" ${String(f[key])===v?'selected':''}>${l}</option>`).join('')}</select></label>`};
+const fchk=(k,key,label)=>{const f=fState(k);return`<label class="fchk"><input type="checkbox" data-fk="${k}" data-f="${key}" ${f[key]?'checked':''}> ${label}</label>`};
+function cdetModal(sh,cg){const m=me(),ownerSide=m&&m.type==='Owner',c=co(ownerSide?cg.co:sh.co),tce=toTce({sh,cg},cg.idea),t=(S.tenders||[]).find(x=>x.cargo===cg.id&&['live','scheduled'].includes(x.status)),fc=fitCheck(sh,cg),ok=m&&m.status==='verified';
+  const inv=t&&t.invited.includes(sh.id);
+  modal(`<div class="row sp"><span class="deskk">${ownerSide?'Cargo':'Ship'} · ${esc(c.name)} ${c.status==='verified'?'(verified)':''}</span><button class="btn ghost sm" data-act="close">Close</button></div>
+<h2 style="margin-top:6px">${ownerSide?`${n0(cg.qty)} t ${esc(cg.what)}, ${esc(cg.load)} → ${esc(cg.disch)}`:esc(sh.name)}</h2>
+<p class="demo" style="margin:4px 0 14px">${ownerSide?`Laycan ${range(cg.from,cg.to)} · for ${esc(sh.name)}`:`${esc(sh.cls)} · ${n0(sh.dwt)} dwt · built ${sh.built} · ${esc(sh.flag||'')} · open ${esc(sh.port)} ${range(sh.from,sh.to)}`}</p>
+<div class="bigfig"><div><span class="demo">${ownerSide?'You earn, after voyage costs':'Charterer’s rate idea'}</span><b>${ownerSide?usd(tce)+'/day':'$'+cg.idea.toFixed(2)+'/t'}</b></div><div><span class="demo">${ownerSide?'At the rate idea':'Ballast to '+esc(cg.load)}</span><b>${ownerSide?'$'+cg.idea.toFixed(2)+'/t':n0(route(sh.port,cg.load).nm)+' nm'}</b></div></div>
+<h3 class="sub">Fit check</h3><ul class="fitlist">${fc.map(x=>`<li class="${x.ok?'ok':'no'}"><span aria-hidden="true">${x.ok?'✓':'✕'}</span><b>${x.k}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>
+<div class="row sp" style="margin-top:18px;gap:24px">${ownerSide?`<button class="btn ghost" data-act="estimate" data-ship="${sh.id}" data-cargo="${cg.id}">Open in estimator</button>`:'<span></span>'}
+${t?(inv?`<a class="btn" href="#tender-${t.id}">Go to tender</a>`:t.status==='scheduled'&&ownerSide&&ok?`<button class="btn" data-act="tjoin" data-t="${t.id}" data-ship="${sh.id}">Join the tender</button>`:'<span class="demo">Tender already bidding</span>'):ok?`<button class="btn" data-act="offer" data-ship="${sh.id}" data-cargo="${cg.id}">Make offer…</button>`:''}</div>
+${t&&!inv&&ownerSide?'<p class="demo" style="margin:10px 0 0">Tenders are open to every verified owner with a ship that fits. The best matches are told first.</p>':''}`)}
+function vHomeO(m){const ships=S.ships.filter(x=>x.co===m.id),ok=m.status==='verified';
+  return`${gate()}${todayHead(m,ok?'<button class="btn ghost" data-act="post">Post open ship</button>':'')}${todoCard(m)}
+<section class="card" aria-labelledby="ysh"><div class="row sp"><h2 id="ysh" class="cardh">Your ships</h2><a class="demo" href="#fleet">All ships</a></div><div class="list">${ships.map(x=>fleetRow(x)).join('')||'<div class="empty">No ships yet. Post an open position to get started.</div>'}</div></section>`}
 function vFleet(){const m=me();if(!m)return'';if(m.type!=='Owner')return roleNote('Fleet','Owner');const ships=S.ships.filter(x=>x.co===m.id),ok=m.status==='verified';
-  return`${gate()}<div class="row sp"><div><h1>Fleet</h1><div class="demo" style="max-width:46em">Earnings per day at each charterer’s rate idea, after ballast, bunkers and port costs.</div></div>${ok?`<div class="row"><button class="btn ghost" data-act="parse">Paste an email</button><button class="btn" data-act="post">Post open ship</button></div>`:''}</div>
+  return`${gate()}<div class="row sp"><div><h1>Your ships</h1><div class="demo" style="max-width:46em">Earnings per day at each charterer’s rate idea, after ballast, bunkers and port costs.</div></div>${ok?`<button class="btn ghost" data-act="post">Post open ship</button>`:''}</div>
 <div class="stack">${ships.map(sh=>{const s=shipStage(sh),bc=sh.st==='open'&&!s.d?bestCargoes(sh,3):[],cg=s.d&&cargo(s.d.cargo);
   return`<div class="card"><div class="row sp"><div><h3>${esc(sh.name)}</h3><div class="demo">${esc(sh.cls)} · ${n0(sh.dwt)} dwt · built ${sh.built} · ${esc(sh.flag||'')} · ${esc(sh.gear||'')}</div></div><div class="row">${riskChip(sh)}<span class="badge ${s.c}">${esc(s.l)}</span></div></div>
 <dl class="kv"><dt>${cg?'Voyage':'Open'}</dt><dd>${cg?`${n0(cg.qty)} t ${esc(cg.what)}, ${esc(cg.load)} → ${esc(cg.disch)} at $${last(s.d).rate.toFixed(2)}/t`:`${esc(sh.port)}, ${range(sh.from,sh.to)}`}</dd></dl>
 ${s.t?`<div class="note info">${esc(co(s.t.chrt).name)} invited this ship to tender ${tNo(s.t)}. <a href="#tender-${s.t.id}">${s.t.status==='live'?'Bid now':'See the invitation'}</a></div>`:''}
-${s.d?`<a class="btn sm ghost" href="#deal-${s.d.id}">Open the deal room</a>`:bc.length?`<h4 class="sub">Best cargoes for this ship</h4><div class="list">${bc.map(x=>`<div class="li"><div class="li-main"><b>${n0(x.cg.qty)} t ${esc(x.cg.what)}</b><span class="demo">${esc(x.c.name)} · ${esc(x.cg.load)} → ${esc(x.cg.disch)} · laycan ${range(x.cg.from,x.cg.to)}</span></div><div class="li-mid"><span class="demo">${n0(x.bal)} nm ballast · idea $${x.cg.idea.toFixed(2)}/t</span></div><div class="li-val"><b class="${x.tce>0?'':'bad'}">${usd(x.tce)}/day</b></div><div class="li-act row">${x.t?`<a class="btn sm ghost" href="#tender-${x.t.id}">In a tender</a>`:ok?`<button class="btn sm" data-act="offer" data-ship="${sh.id}" data-cargo="${x.cg.id}">Offer</button><button class="btn sm ghost" data-act="estimate" data-ship="${sh.id}" data-cargo="${x.cg.id}">Estimate</button>`:''}</div></div>`).join('')}</div>`:'<div class="empty">No open cargo fits this ship right now.</div>'}</div>`}).join('')||'<div class="empty">No ships yet. Post an open position to get started.</div>'}</div>`}
-function vCargoesO(m){const mine=S.ships.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id)),ok=m.status==='verified',rows=[];
+${s.d?`<a class="btn sm ghost" href="#deal-${s.d.id}">Open the deal room</a>`:bc.length?`<h4 class="sub">Best cargoes for this ship</h4><div class="list">${bc.map(x=>`<div class="li"><div class="li-main"><b>${n0(x.cg.qty)} t ${esc(x.cg.what)}</b><span class="demo">${esc(x.c.name)} · ${esc(x.cg.load)} → ${esc(x.cg.disch)} · laycan ${range(x.cg.from,x.cg.to)}</span></div><div class="li-mid"><span class="demo">${n0(x.bal)} nm ballast · idea $${x.cg.idea.toFixed(2)}/t</span></div><div class="li-val"><b class="${x.tce>0?'':'bad'}">${usd(x.tce)}/day</b></div><div class="li-act row">${x.t?`<a class="btn sm ghost" href="#tender-${x.t.id}">In a tender</a>`:`<button class="btn sm ghost" data-act="cdet" data-ship="${sh.id}" data-cargo="${x.cg.id}">View</button>`}</div></div>`).join('')}</div>`:'<div class="empty">No open cargo fits this ship right now.</div>'}</div>`}).join('')||'<div class="empty">No ships yet. Post an open position to get started.</div>'}</div>`}
+function vCargoesO(m){const mine=S.ships.filter(x=>x.co===m.id&&x.st==='open'&&!busyDeal(x.id)),ok=m.status==='verified',f=fState('cm'),rows=[];
+  const use=f.ship==='any'?mine:mine.filter(x=>x.id===f.ship);
   for(const cg of S.cargoes){if(cg.st!=='open'||cg.co===m.id||busyDeal(cg.id))continue;const c=co(cg.co);if(!c||c.status!=='verified')continue;
+    if(f.area!=='any'&&reg(cg.load)!==f.area)continue;
     const t=(S.tenders||[]).find(x=>x.cargo===cg.id&&['live','scheduled'].includes(x.status));let best=null;
-    for(const sh of mine){if(t&&!t.invited.includes(sh.id))continue;const r=match(sh,cg);if(!r)continue;const tce=toTce({sh,cg},cg.idea);if(!best||tce>best.tce)best={sh,tce,bal:route(sh.port,cg.load).nm}}
-    rows.push({cg,c,t,best})}
-  rows.sort((a,b)=>(b.best?b.best.tce:-1e9)-(a.best?a.best.tce:-1e9));
-  return`${gate()}<div><h1>Cargoes</h1><div class="demo" style="max-width:46em">Open cargoes from verified charterers, ranked by what your best-placed ship would earn per day at the charterer’s rate idea.</div></div>
-<div class="card"><div class="list">${rows.map(x=>`<div class="li"><div class="li-main"><b>${n0(x.cg.qty)} t ${esc(x.cg.what)}</b><span class="demo"><a href="#member-${x.c.id}" class="co">${esc(x.c.name)}</a> · ${esc(x.cg.load)} → ${esc(x.cg.disch)} · laycan ${range(x.cg.from,x.cg.to)} · idea $${x.cg.idea.toFixed(2)}/t</span></div>
-<div class="li-mid">${x.t?`<span class="badge b-pend">${x.best?'Tender: you’re invited':'Tender: invited owners only'}</span>`:x.best?`<span class="demo">Best fit: ${esc(x.best.sh.name)}, ${n0(x.best.bal)} nm ballast</span>`:'<span class="demo">None of your open ships fit</span>'}</div>
-<div class="li-val">${x.best?`<b class="${x.best.tce>0?'':'bad'}">${usd(x.best.tce)}/day</b>`:''}</div>
-<div class="li-act row">${x.t?(x.best?`<a class="btn sm" href="#tender-${x.t.id}">Go to tender</a>`:''):x.best&&ok?`<button class="btn sm" data-act="offer" data-ship="${x.best.sh.id}" data-cargo="${x.cg.id}">Offer</button><button class="btn sm ghost" data-act="estimate" data-ship="${x.best.sh.id}" data-cargo="${x.cg.id}">Estimate</button>`:''}</div></div>`).join('')||'<div class="empty">No open cargoes right now.</div>'}</div></div>`}
+    for(const sh of use){const r=match(sh,cg);if(!r)continue;const fc=fitCheck(sh,cg),bd=balDays(sh,cg);if(f.lay&&!fc[1].ok)continue;if(f.bal!=='any'&&bd>+f.bal)continue;const tce=toTce({sh,cg},cg.idea);if(!best||tce>best.tce)best={sh,tce,bd,fc}}
+    if(best)rows.push({cg,c,t,best})}
+  rows.sort(f.sort==='rate'?(a,b)=>b.cg.idea-a.cg.idea:f.sort==='lay'?(a,b)=>a.cg.from.localeCompare(b.cg.from):(a,b)=>b.best.tce-a.best.tce);
+  return`${gate()}<div><h1>Cargo market</h1><p class="demo" style="max-width:46em;margin:4px 0 0">Open cargoes from verified charterers that fit your ships, ranked by what you would earn per day.</p></div>
+<div class="card fcard"><div class="fbar" role="group" aria-label="Filters">${fsel('cm','ship','Ship',[['any','Any of my open ships'],...mine.map(x=>[x.id,x.name])])}${fchk('cm','lay','Laycan fits')}${fsel('cm','bal','Ballast',[['any','Any distance'],['2','Up to 2 days'],['4','Up to 4 days'],['7','Up to 7 days']])}${fsel('cm','area','Load area',[['any','Anywhere'],['Baltic','Baltic'],['North Sea','North Sea'],['Continent','Continent'],['Mediterranean','Mediterranean']])}${fsel('cm','sort','Sort by',[['day','Earnings per day'],['rate','Freight, $/t'],['lay','Laycan, soonest']])}</div>${viewsBar('cm')}</div>
+<div class="card"><div class="list">${rows.map(x=>`<button type="button" class="li lirow" data-act="cdet" data-ship="${x.best.sh.id}" data-cargo="${x.cg.id}" aria-label="${esc(`${n0(x.cg.qty)} t ${x.cg.what}, ${x.cg.load} to ${x.cg.disch}: details`)}"><span class="li-main"><b>${n0(x.cg.qty)} t ${esc(x.cg.what)}</b><span class="demo">${esc(x.cg.load)} → ${esc(x.cg.disch)} · ${range(x.cg.from,x.cg.to)}</span></span>
+<span class="li-mid">${x.t?`<span class="badge b-pend">${x.t.invited.includes(x.best.sh.id)?'Tender: you’re invited':'Tender: open to you'}</span>`:''}<span class="demo">${esc(x.best.sh.name)} · ${x.best.bd<1?'under a day':x.best.bd.toFixed(1)+' days'} ballast</span></span>
+<span class="li-val"><b>${usd(x.best.tce)}/day</b><span class="demo">$${x.cg.idea.toFixed(2)}/t</span></span><span class="li-act chev" aria-hidden="true">›</span></button>`).join('')||'<div class="empty">No cargo matches these filters. Try <button type="button" class="linkbtn" data-act="vuse" data-k="cm" data-i="0">All cargoes</button>.</div>'}</div></div>`}
 function vCargoes(){const m=me();if(!m)return'';if(m.type==='Charterer')return vCargoesC(m);if(m.type==='Owner')return vCargoesO(m);return roleNote('Cargoes','Charterer')}
 // broker: clients, their work, and the broker's share of the fee
 function bNeed(){const m=me();if(!m||m.type!=='Broker')return 0;const ids=m.clients||[];return S.deals.filter(d=>ids.some(id=>(d.owner===id||d.chrt===id)&&needsFor(d,id))).length}
@@ -1981,11 +2078,90 @@ function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.vie
   if(S.me!=='admin'&&S.view==='admin')S.view='home';
   {const[v0,i0]=S.view.split('-');if((v0==='deal'||v0==='msg')&&i0)markSeen(deal(i0))}
   renderNav();const[v,id]=S.view.split('-');killMap();killHero();document.body.classList.toggle('lp',v==='welcome');$('#app').classList.toggle('full',v==='map'||v==='welcome');
-  const V={welcome:vWelcome,home:vHome,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin}[v];
-  $('#app').innerHTML=(v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'?'':`<div class="row sp demo" style="margin-top:20px"><span>Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</span><button class="btn ghost sm" data-act="reset">Reset demo</button></div>`);
-  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}save()}
+  const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin}[v];
+  $('#app').innerHTML=(v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
+  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}save()}
 function go(v){S.view=v;if(location.hash.slice(1)!==v){location.hash=v}else{render();window.scrollTo(0,0)}}
 // modals
+// ---- assistant: send or forward orders like to a broker; nothing binding without the PIN
+let AGFOCUS=false,AGTYPING=false;
+const agSlug=c=>c.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\b(a\/s|aps|ab|oy|s\.a\.|ltd|gmbh|as)\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const agAddr=m=>`${agSlug(m)}@in.naupact.com`;
+function agState(){S.ag=S.ag||{};const m=me();if(!S.ag[S.me]){const own=m.type==='Owner';S.ag[S.me]={msgs:[{by:'ai',t:own?`Hi. Tell me where a ship opens, the way you would tell a broker, and I'll find the cargoes that pay best. You can also forward position emails to ${agAddr(m)}.`:`Hi. Send me a cargo order the way you would send it to a broker, or forward it to ${agAddr(m)}. I'll ask about anything missing, bring you offers, and you confirm anything binding with your PIN.`}],draft:{},ask:null,mode:null}}return S.ag[S.me]}
+const agSay=(t,card)=>{agState().msgs.push({by:'ai',t,card,at:now()})};
+function agNorm(t){return t.replace(/(\d+(?:[.,]\d+)?)\s*k\b/gi,(_,n)=>Math.round(parseFloat(n.replace(',','.'))*1000)+' mt ').replace(/\b(\d{4,6})\s*(?:tons?|tonnes?)\b/gi,'$1 mt')}
+const AGNEED=[['what','What is the cargo?'],['qty','How many tonnes?'],['load','Which load port?'],['disch','And the discharge port?'],['from','Which laycan? For example "7–12 Dec".']];
+const portIn=t=>{const st=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase(),U=st(t);return Object.keys(P).find(p=>U.includes(st(p)))};
+function agReply(text){const A=agState(),m=me(),own=m.type==='Owner';
+  if(own)return agOwner(text);
+  // counter-offer in plain words: "try 25.20"
+  const num=text.match(/(\d{1,3}(?:[.,]\d{1,2})?)/);
+  if(A.mode==='counter'&&A.deal&&num){const d=deal(A.deal),r=r2(parseFloat(num[1].replace(',','.')));A.mode=null;
+    if(!d||d.status!=='neg'||d.turn!==S.me){agSay('That offer is no longer open.');return}
+    agSay(`Counter at $${r.toFixed(2)}/t. Check it and confirm with your PIN.`);render();agCounter(d,r);return}
+  const D=A.draft;
+  if(A.ask){const k=A.ask;if(k==='qty'){const q=agNorm(text).match(/([\d][\d,\.]*)/);if(q)D.qty=+q[1].replace(/[,\s]/g,'')}
+    else if(k==='load'||k==='disch'){const p=portIn(text);if(p)D[k]=p;else{agSay(`I don't know that port yet. Ports on Naupact: ${Object.keys(P).join(', ')}.`);return}}
+    else if(k==='from'){const r=rxParse(agNorm(text),'cargo');if(r.from){D.from=r.from;D.to=r.to}}
+    else if(k==='what'){D.what=text.trim().replace(/^\w/,c=>c.toUpperCase()).slice(0,30)}}
+  const r=rxParse(agNorm(text),'cargo');for(const[k,v]of Object.entries(r))if(v!==undefined&&v!==''&&D[k]===undefined)D[k]=v;
+  if(!D.what&&/\b(soya|soybeans?|rapeseed|potash|cement|clinker|scrap|salt|wood pellets|grain)\b/i.test(text))D.what=text.match(/\b(soya|soybeans?|rapeseed|potash|cement|clinker|scrap|salt|wood pellets|grain)\b/i)[0].replace(/^\w/,c=>c.toUpperCase());
+  const miss=AGNEED.find(([k])=>!D[k]);
+  if(miss){A.ask=miss[0];const got=[D.qty&&n0(D.qty)+' t',D.what,D.load&&D.disch?D.load+' → '+D.disch:D.load,D.from&&range(D.from,D.to)].filter(Boolean).join(', ');agSay((got?`Got it: ${got}. `:'')+miss[1]);return}
+  A.ask=null;D.lr=D.lr||7000;D.dr=D.dr||5000;if(!D.idea){try{D.idea=r2(tIndex({...D,co:S.me}))}catch(e){}if(!(D.idea>0))D.idea=25}
+  const n=tEligible({...D,co:S.me,id:'x'},{minTrust:0,maxAge:99,maxBallast:1e9}).ok.length;
+  agSay(`Here is the order. ${n} verified ship${n===1?'':'s'} fit it today. Publishing it is not binding: owners can only send offers.`,{k:'draft',d:{...D},n})}
+function agOwner(text){const A=agState(),m=me(),mine=S.ships.filter(x=>x.co===m.id);const U=text.toUpperCase();
+  let sh=mine.find(x=>U.includes(x.name.replace(/^MV\s+/i,'').toUpperCase()));
+  if(!sh){agSay(`Which ship? Yours on Naupact: ${mine.map(x=>x.name).join(', ')}.`);return}
+  const r=rxParse(text,'ship');const upd=[];if(r.port&&r.port!==sh.port){sh.port=r.port;upd.push('open port '+r.port)}if(r.from){sh.from=r.from;sh.to=r.to;upd.push('dates '+range(r.from,r.to))}if(upd.length&&sh.st!=='fixed')sh.st='open';
+  const bc=bestCargoes(sh,3);
+  agSay(`${upd.length?`Updated ${sh.name}: ${upd.join(', ')}. `:''}${bc.length?`Best cargoes for ${sh.name} right now, by what you would earn per day:`:`No open cargo fits ${sh.name} right now. I'll tell you when one does.`}`,bc.length?{k:'cargoes',ship:sh.id,ids:bc.map(x=>x.cg.id)}:null)}
+function agPublish(){const A=agState(),m=me(),D=A.draft;if(!D.what||!D.qty)return;
+  const cg={id:nid('k'),co:m.id,what:D.what,qty:+D.qty,load:D.load,disch:D.disch,lr:+D.lr,dr:+D.dr,from:D.from,to:D.to,idea:+D.idea,st:'open',via:'assistant'};S.cargoes.push(cg);A.draft={};A.cargo=cg.id;
+  log(`${m.name} posted ${n0(cg.qty)} t ${cg.what} through the assistant`,[m.id]);
+  const el=tEligible(cg,{minTrust:0,maxAge:99,maxBallast:1e9}).ok;
+  agSay(`Published. ${el.length} verified owner${el.length===1?' has':'s have'} a ship that fits; I've told the ${Math.min(3,el.length)} best first. Anyone else with a fitting ship can still offer. I'll show you offers here as they come in.`);
+  render();if(el.length)setTimeout(()=>agIncoming(cg,el[0]),reduced()?200:2600)}
+function agIncoming(cg,x){if(busyCargo(cg.id))return;const firm=new Date(Date.now()+4*36e5);firm.setMinutes(firm.getMinutes()-firm.getTimezoneOffset());
+  const o={by:x.sh.co,rate:r2(cg.idea+.35),dem:12000,lr:cg.lr,dr:cg.dr,pay:'100% into Naupact escrow on signing B/L',subj:'Sub owners’ approval of charterers',firm:firm.toISOString().slice(0,16),at:now()};
+  const d={id:nid('d'),ship:x.sh.id,cargo:cg.id,owner:x.sh.co,chrt:cg.co,status:'neg',turn:cg.co,stage:0,subs:{},rated:{},offers:[o],msgs:[],sim:1};S.deals.push(d);
+  log(`${co(x.sh.co).name} sent a firm offer on ${x.sh.name} / ${cg.what} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);
+  const A=S.ag&&S.ag[cg.co];if(A){A.deal=d.id;A.msgs.push({by:'ai',t:'First offer is in.',card:{k:'deal',id:d.id,rate:o.rate},at:now()})}save();if(S.me===cg.co){render();renderNav()}}
+function agCounter(d,rate){const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo),firm=new Date(Date.now()+4*36e5);firm.setMinutes(firm.getMinutes()-firm.getTimezoneOffset());
+  bind({title:'Send counter-offer',cta:'Send counter-offer',rows:[['To',other(d).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`],['Freight',`$${rate.toFixed(2)}/t · ${usd(rate*cg.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Firm for','4 hours']],note:'If they accept before it expires, the main terms are agreed.',
+    run:()=>{close();d.offers.push({...o,by:S.me,rate,firm:firm.toISOString().slice(0,16),at:now()});d.turn=d.owner;log(`${co(S.me).name} countered on ${sh.name} at $${rate.toFixed(2)}/t`,[d.owner,d.chrt]);agSay(`Counter sent at $${rate.toFixed(2)}/t. I'll tell you when they answer.`);render();
+      setTimeout(()=>{if(d.status!=='neg'||d.turn!==d.owner)return;const theirs=[...d.offers].reverse().find(x=>x.by===d.owner).rate,gap=theirs-rate;
+        if(gap<=.3){d.status='subs';d.subs={};d.subs[d.owner]=1;log(`${co(d.owner).name} accepted main terms at $${rate.toFixed(2)}/t`,[d.owner,d.chrt]);agSay(`${co(d.owner).name} accepted $${rate.toFixed(2)}/t, and they have lifted their subjects. Lift yours to fix the deal.`,{k:'deal',id:d.id,rate:last(d).rate})}
+        else{const mid=r2(rate+gap/2);d.offers.push({...last(d),by:d.owner,rate:mid,at:now()});d.turn=d.chrt;log(`${co(d.owner).name} countered at $${mid.toFixed(2)}/t`,[d.owner,d.chrt]);agSay(`They came back at $${mid.toFixed(2)}/t, meeting you halfway.`,{k:'deal',id:d.id,rate:last(d).rate})}
+        save();if(S.me===d.chrt)render()},reduced()?200:2600)}})}
+function agCard(c,old){const A=agState();
+  if(c.k==='deal'&&old){const d=deal(c.id);return d?`<div class="agcard mini">${esc(ship(d.ship).name)} · $${(c.rate||last(d).rate).toFixed(2)}/t</div>`:''}
+  if(c.k==='draft'){const D=c.d,live=A.draft&&A.draft.qty===D.qty&&A.draft.what===D.what;return`<div class="agcard"><dl class="bindkv"><dt>Cargo</dt><dd>${n0(D.qty)} t ${esc(D.what)}</dd><dt>Route</dt><dd>${esc(D.load)} → ${esc(D.disch)}</dd><dt>Laycan</dt><dd>${range(D.from,D.to)}</dd><dt>Load / disch</dt><dd>${n0(D.lr)} / ${n0(D.dr)} t/day</dd><dt>Rate idea</dt><dd>$${(+D.idea).toFixed(2)}/t</dd></dl>${live?`<div class="agbtns"><button class="btn ghost sm" data-act="agedit">Change something</button><button class="btn sm" data-act="agpub">Publish to the market</button></div>`:''}</div>`}
+  if(c.k==='cargoes'){const sh=ship(c.ship);return`<div class="agcard"><ul class="aglist">${c.ids.map(id=>{const cg=cargo(id);if(!cg||cg.st!=='open')return'';const tce=toTce({sh,cg},cg.idea);return`<li><div><b>${n0(cg.qty)} t ${esc(cg.what)}</b><span class="demo">${esc(cg.load)} → ${esc(cg.disch)} · ${range(cg.from,cg.to)}</span>${fitChips(fitCheck(sh,cg))}</div><div class="agv"><b>${usd(tce)}/day</b><span class="demo">$${cg.idea.toFixed(2)}/t</span><button class="btn sm ghost" data-act="cdet" data-ship="${sh.id}" data-cargo="${cg.id}">View</button></div></li>`}).join('')}</ul></div>`}
+  if(c.k==='deal'){const d=deal(c.id);if(!d)return'';const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo),own=co(d.owner),mineTurn=d.status==='neg'&&d.turn===S.me,cur=A.deal===d.id&&d.offers[d.offers.length-1]===o;
+    const st=d.status==='fixed'?'<span class="fit ok">✓ Fixed</span>':d.status==='subs'?(d.subs[S.me]?'<span class="badge b-pend">Waiting for their subjects</span>':'<span class="badge b-pend">Main terms agreed</span>'):d.status==='declined'?'<span class="badge">Declined</span>':mineTurn?`<span class="when hot">Firm until ${o.firm.slice(11,16)}</span>`:'<span class="demo">Waiting for their answer</span>';
+    return`<div class="agcard"><div class="row sp"><b>${esc(sh.name)}</b>${st}</div><span class="demo">${esc(own.name)} (verified, trust ${score(own)??'new'}) · ${n0(sh.dwt)} dwt · built ${sh.built}</span>${fitChips(fitCheck(sh,cg))}
+<div class="bigfig" style="margin-top:4px"><div><span class="demo">Their offer</span><b>$${o.rate.toFixed(2)}/t</b></div><div><span class="demo">Freight</span><b>${usd(o.rate*cg.qty)}</b></div></div>
+${cur&&mineTurn?`<div class="agbtns"><button class="btn ghost sm" data-act="agcounter" data-deal="${d.id}">Counter</button><button class="btn sm" data-act="accept" data-deal="${d.id}">Accept…</button></div>`:cur&&d.status==='subs'&&!d.subs[S.me]?`<div class="agbtns"><a class="btn ghost sm" href="#deal-${d.id}">Deal room</a><button class="btn sm" data-act="lift" data-deal="${d.id}">Lift subjects…</button></div>`:d.status==='fixed'?`<div class="agbtns"><a class="btn sm ghost" href="#deal-${d.id}">Open the deal room</a></div>`:''}</div>`}
+  return''}
+function agSend(q){const A=agState();A.msgs.push({by:'me',t:q.slice(0,600),at:now()});AGTYPING=true;AGFOCUS=true;render();setTimeout(()=>{AGTYPING=false;try{agReply(q)}catch(e){agSay('Sorry, I could not read that. Try again in one line.')}AGFOCUS=true;save();if(S.view==='agent')render()},reduced()?0:700)}
+function vAgent(){const m=me();if(!m)return'';if(m.type==='Broker')return roleNote('Assistant','Charterer');const A=agState(),own=m.type==='Owner',addr=agAddr(m);
+  const tips=own?S.ships.filter(x=>x.co===m.id).slice(0,2).map(x=>`What pays best for ${x.name}?`):['28k urea Gdynia–Casablanca 7–12 Dec','Paste a full broker email'];
+  return`${gate()}<div><h1>Assistant</h1><p class="demo" style="max-width:46em;margin:4px 0 0">Works like talking to a broker, from your phone or your inbox. It prepares everything; you confirm anything binding with your PIN.</p></div>
+<div class="agwrap"><section class="card agchat" aria-label="Chat with the Naupact assistant"><div class="chatlog" id="chatlog" role="log" aria-live="polite">${(()=>{const lastI={};A.msgs.forEach((x,i)=>{if(x.card&&x.card.k==='deal')lastI[x.card.id]=i});return A.msgs.map((x,i)=>`<div class="msg ${x.by==='me'?'me':'ai'}"><div class="bub">${esc(x.t)}</div>${x.card?agCard(x.card,x.card.k==='deal'&&lastI[x.card.id]!==i):''}</div>`).join('')})()}${AGTYPING?'<div class="msg ai"><div class="bub typing" aria-label="Assistant is typing"><i></i><i></i><i></i></div></div>':''}</div>
+${A.msgs.length<3?`<div class="agtips">${tips.map(q=>`<button type="button" class="vchip" data-act="agtip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
+<form class="agform" id="agentf"><label class="sr" for="agentq">Message the assistant</label><textarea id="agentq" name="q" rows="1" placeholder="${own?'e.g. Nordhavn Wind open Rotterdam 10–15 Dec':'Write or paste a cargo order'}" required></textarea><button class="btn" aria-label="Send">Send</button></form></section>
+<aside class="stack"><section class="card"><h2 class="cardh">Your Naupact address</h2><p class="demo" style="margin:6px 0 10px">Send or CC ${own?'position lists':'cargo orders'} here, just as you email your brokers. The assistant reads them and replies with a draft to check.</p><div class="addr"><code>${esc(addr)}</code><button class="btn ghost sm" data-act="agcopy" data-a="${esc(addr)}">Copy</button></div></section>
+<section class="card"><h2 class="cardh">How it stays safe</h2><ul class="feed" style="margin-top:6px"><li>A reply in words never counts as yes. Accepting always opens a confirm screen.</li><li>Only people named in your company passport can accept, with their PIN or Face ID.</li><li>Payments and bank details are never handled by email.</li></ul></section></aside></div>`}
+// ---- binding steps: one confirm screen, personal PIN or Face ID
+const DEMOPIN='246810';let BIND=null;
+function bind(o){BIND=o;modal(`<div class="bind"><h2>${esc(o.title)}</h2><dl class="bindkv">${o.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<div class="bindwarn" role="note"><b>Binding once you confirm.</b> ${esc(o.note||'')}</div>
+<form class="form" id="bindf"><label>Your 6-digit PIN<input class="pinin" name="pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="binderr bindh"></label>
+<p class="binderr" id="binderr" role="alert"></p><p class="demo" id="bindh" style="margin:-6px 0 0">Demo PIN: ${DEMOPIN}. On a phone, Face ID or a fingerprint does the same.</p>
+<div class="bindact"><button type="button" class="btn ghost" data-act="close">Back</button><span><button type="button" class="btn ghost" data-act="bindfid">Use Face ID</button><button class="btn go">${esc(o.cta)}</button></span></div></form></div>`)}
+function bindDone(){const o=BIND;BIND=null;if(!o)return;S.audit=S.audit||[];S.audit.unshift({at:now(),t:`${co(S.me)?co(S.me).name:'User'} confirmed with PIN: ${o.title}`});o.run()}
 function offerForm(title,o,attrs){modal(`<h2>${title}</h2><form class="form" id="oform" style="margin-top:12px" ${attrs}><div class="two">
 <label>Freight, $/t<input name="rate" type="number" step="0.05" min="1" required value="${o.rate}"></label><label>Demurrage, $/day<input name="dem" type="number" step="500" min="0" required value="${o.dem}"></label>
 <label>Load rate, t/day SHINC<input name="lr" type="number" step="500" min="500" required value="${o.lr}"></label><label>Disch rate, t/day SHINC<input name="dr" type="number" step="500" min="500" required value="${o.dr}"></label>
@@ -2056,18 +2232,24 @@ function suggest(d){const l=last(d),sh=ship(d.ship),cg=cargo(d.cargo),b=bench(sh
 // events
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;const d=t.dataset.deal&&deal(t.dataset.deal);
   if(a!=='fp')e.preventDefault();
-  if(a==='close'){close();render()}
+  if(a==='close'){close();BIND=null;render()}
+  if(a==='demotog'){const b=t.closest('.demobox'),o=!b.classList.contains('open');b.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
+  if(a==='bindfid'){const box=$('#bindf');if(box){box.innerHTML='<div class="fid" role="status"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20V12a4 4 0 0 1 4-4h8M44 8h8a4 4 0 0 1 4 4v8M56 44v8a4 4 0 0 1-4 4h-8M20 56h-8a4 4 0 0 1-4-4v-8M24 24v4M40 24v4M32 26v10h-3M25 43c4 3 10 3 14 0"/></svg><b>Face ID</b><span class="demo">Simulated in the demo</span></div>'}setTimeout(bindDone,reduced()?0:900)}
   if(a==='post')postForm();
   if(a==='parse')parseForm();
   if(a==='offer'){const cg=cargo(t.dataset.cargo);offerForm('Send firm offer',{rate:cg.idea.toFixed(2),dem:12000,lr:cg.lr,dr:cg.dr,pay:'95% within 3 banking days of signing B/L',subj:'Sub shippers approval'},`data-ship="${t.dataset.ship}" data-cargo="${t.dataset.cargo}"`)}
   if(a==='counter'){const l=last(d);offerForm('Counter-offer',{...l,rate:(t.dataset.rate||l.rate.toFixed(2)),dem:t.dataset.dem||l.dem},`data-deal="${d.id}"`)}
-  if(a==='accept'){d.status='subs';d.subs={};const sh=ship(d.ship),cg=cargo(d.cargo);log(`${co(S.me).name} accepted main terms on ${sh.name} / ${cg.what} at $${last(d).rate.toFixed(2)}/t. On subjects.`,[d.owner,d.chrt]);render();toast('Main terms agreed. Now lift subjects.')}
+  if(a==='accept'&&!t.dataset.bound){const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo);bind({title:'Accept main terms',cta:'Accept main terms',rows:[['With',other(d).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`],['Laycan',range(cg.from,cg.to)],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Subjects',o.subj||'None']],note:'The deal is fixed once both sides lift subjects.',run:()=>{const b=document.createElement('button');b.dataset.act='accept';b.dataset.deal=d.id;b.dataset.bound='1';document.body.appendChild(b);b.click();b.remove()}});return}
+  if(a==='accept'){close();d.status='subs';d.subs={};if(d.sim){d.subs[d.owner]=1;const A=S.ag&&S.ag[S.me];if(A)A.msgs.push({by:'ai',t:`Main terms agreed at $${last(d).rate.toFixed(2)}/t. ${co(d.owner).name} has lifted their subjects. Lift yours to fix the deal.`,card:{k:'deal',id:d.id},at:now()})}const sh=ship(d.ship),cg=cargo(d.cargo);log(`${co(S.me).name} accepted main terms on ${sh.name} / ${cg.what} at $${last(d).rate.toFixed(2)}/t. On subjects.`,[d.owner,d.chrt]);render();toast('Main terms agreed. Now lift subjects.')}
   if(a==='decline'){d.status='declined';log(`${co(S.me).name} declined on ${ship(d.ship).name} / ${cargo(d.cargo).what}`,[d.owner,d.chrt]);render();toast('Declined')}
-  if(a==='lift'){d.subs[S.me]=1;if(d.subs[d.owner]&&d.subs[d.chrt]){d.status='fixed';d.stage=0;d.fixed=today();ship(d.ship).st='fixed';cargo(d.cargo).st='fixed';for(const id of[d.owner,d.chrt])co(id).fx++;
+  if(a==='lift'&&!t.dataset.bound){const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo);bind({title:'Lift subjects',cta:'Lift subjects',rows:[['With',other(d).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}`],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg.qty)}`],['Subjects',o.subj||'None']],note:'When both sides have lifted subjects, the fixture is final.',run:()=>{const b=document.createElement('button');b.dataset.act='lift';b.dataset.deal=d.id;b.dataset.bound='1';document.body.appendChild(b);b.click();b.remove()}});return}
+  if(a==='lift'){close();d.subs[S.me]=1;if(d.subs[d.owner]&&d.subs[d.chrt]){d.status='fixed';d.stage=0;d.fixed=today();ship(d.ship).st='fixed';cargo(d.cargo).st='fixed';for(const id of[d.owner,d.chrt])co(id).fx++;
       const sh=ship(d.ship),cg=cargo(d.cargo);S.tape.unshift({at:today(),cls:sh.cls,route:cg.load+' → '+cg.disch,what:cg.what,qty:cg.qty,rate:last(d).rate});log(`Clean fixed: ${sh.name} / ${n0(cg.qty)} t ${cg.what} at $${last(d).rate.toFixed(2)}/t`,[d.owner,d.chrt,'admin']);toast('Clean fixed. Recap and C/P draft are ready.')}
-    else{log(`${co(S.me).name} lifted subjects on ${ship(d.ship).name}`,[d.owner,d.chrt]);toast('Subjects lifted. Waiting for the other side.')}render()}
+    else{log(`${co(S.me).name} lifted subjects on ${ship(d.ship).name}`,[d.owner,d.chrt]);toast('Subjects lifted. Waiting for the other side.')}
+    if(d.sim&&d.status==='fixed'){const A=S.ag&&S.ag[S.me];if(A)A.msgs.push({by:'ai',t:`Fixed. ${ship(d.ship).name} loads your ${cargo(d.cargo).what.toLowerCase()} at ${cargo(d.cargo).load}. The recap and charter party draft are in the deal room.`,card:{k:'deal',id:d.id},at:now()})}render()}
   if(a==='fail'){d.status='declined';log(`${co(S.me).name} failed subjects on ${ship(d.ship).name}`,[d.owner,d.chrt]);render();toast('Subjects failed. Deal closed.')}
-  if(a==='advance'){d.stage++;(d.st=d.st||{})[d.stage]=new Date().toISOString().slice(0,16);log(`${ship(d.ship).name}: ${STAGES[d.stage][0]}`,[d.owner,d.chrt]);if(d.stage===5)log(`Escrow released ${usd(cargo(d.cargo).qty*last(d).rate)} to ${co(d.owner).name}`,[d.owner,d.chrt,'admin']);render();toast(STAGES[d.stage][0])}
+  if(a==='advance'&&!t.dataset.bound&&STAGES[d.stage+1]&&STAGES[d.stage+1][2]==='chrt'){const cg=cargo(d.cargo),amt=usd(cg.qty*last(d).rate),pay=d.stage+1===3;bind({title:pay?'Pay freight into escrow':'Release freight to the owner',cta:pay?'Pay '+amt:'Release '+amt,rows:[['Deal',`${ship(d.ship).name} × ${cg.what}`],['Amount',amt],[pay?'To':'Release to',pay?'Naupact escrow':co(d.owner).name]],note:pay?'Naupact holds the money until the cargo is discharged. Payment details are never changed by email.':'The money leaves escrow and goes to the owner.',run:()=>{const b=document.createElement('button');Object.assign(b.dataset,{act:'advance',deal:d.id,bound:'1'});document.body.appendChild(b);b.click();b.remove()}});return}
+  if(a==='advance'){close();d.stage++;(d.st=d.st||{})[d.stage]=new Date().toISOString().slice(0,16);log(`${ship(d.ship).name}: ${STAGES[d.stage][0]}`,[d.owner,d.chrt]);if(d.stage===5)log(`Escrow released ${usd(cargo(d.cargo).qty*last(d).rate)} to ${co(d.owner).name}`,[d.owner,d.chrt,'admin']);render();toast(STAGES[d.stage][0])}
   if(a==='vsend')vcSend(t);
   if(a==='vcheck')vcCheck(t);
   if(a==='ibf'){IBF=t.dataset.f;render()}
@@ -2114,28 +2296,46 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='tnew'&&TF)tNew(TF);
   if(a==='tenter'){const T=tnd(t.dataset.t),mn=T&&T.invited.find(id=>ship(id)&&ship(id).co===S.me);if(T&&T.status==='scheduled'&&mn){Object.assign(T,{side:'owner',mine:mn,status:'live',tick:0,ext:0,end:T.mins});T.idx=tIndex(tCargo(T));T.ceil=T.ceil||r2(T.idx*1.01);tPrep(T);log(`${co(S.me).name} entered tender ${tNo(T)} with ${ship(mn).name}`,[S.me,T.chrt]);save();render();tRun(T.id)}}
   if(a==='tfast')tFast(t.dataset.t);
-  if(a==='taward'){const T=tnd(t.dataset.t);if(T&&T.status==='closed'&&T.side==='chrt'){tAward(T,t.dataset.s);render();toast('Awarded. The owner lifts subjects in the deal room.')}}
+  if(a==='taward'&&!t.dataset.bound){const T=tnd(t.dataset.t);if(T&&T.status==='closed'&&T.side==='chrt'){const sh=ship(t.dataset.s),cg=tCargo(T),b=tBest(T,t.dataset.s);bind({title:'Award the tender',cta:'Award',rows:[['Tender',tNo(T)],['Ship',sh.name],['Owner',co(sh.co).name],['Cargo',`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`],['Freight',b?`$${b.rate.toFixed(2)}/t · ${usd(b.rate*cg.qty)}`:'–']],note:'The owner then lifts subjects in the deal room.',run:()=>{const x=document.createElement('button');Object.assign(x.dataset,{act:'taward',t:T.id,s:t.dataset.s,bound:'1'});document.body.appendChild(x);x.click();x.remove()}})}return}
+  if(a==='taward'){close();const T=tnd(t.dataset.t);if(T&&T.status==='closed'&&T.side==='chrt'){tAward(T,t.dataset.s);render();toast('Awarded. The owner lifts subjects in the deal room.')}}
   if(a==='tautooff'){const T=tnd(t.dataset.t);if(T){T.auto=null;save();render()}}
   if(a==='lpas'){if(co(t.dataset.co))S.me=t.dataset.co;if(t.dataset.desk){S.desk=S.desk||{};S.desk[S.me]=t.dataset.desk}TF=null;go(t.dataset.go||'home')}
   if(a==='desk'){S.desk=S.desk||{};S.desk[S.me]=t.dataset.r;TF=null;SV=null;save();go('home');toast('Switched to the '+DESK[t.dataset.r].toLowerCase())}
   if(a==='tfor'){const m=me(),id=t.dataset.cargo;TF=m?tfDefaults(m):null;if(TF&&tCgs(m).some(x=>x.id===id)){TF.cargo=id;TF.ceil=tIndex(cargo(id));TF.skip=[]}go('tenders')}
   if(a==='shipsfor'){SV=t.dataset.cargo;go('ships')}
+  if(a==='agpub')agPublish();
+  if(a==='agedit'){const A=agState();A.draft={};A.ask=null;agSay('No problem. Send the order again with the change, and I will rebuild it.');AGFOCUS=true;render()}
+  if(a==='agcounter'){const A=agState();A.mode='counter';A.deal=t.dataset.deal;agSay('What rate should I counter with? For example "try 25.20".');AGFOCUS=true;render()}
+  if(a==='agtip'){const q=t.dataset.q==='Paste a full broker email'?'Cargo order: 28,000 mt 10% MOLCHOPT urea in bulk, SF 47. Gdynia / Casablanca. Laycan 7-12 DEC. 6,000 MT SHINC / 4,000 MT SHEX. Gencon 94. 3.75% total. Ideas USD 25.50 PMT.':t.dataset.q;agSend(q)}
+  if(a==='agcopy'){const ad=t.dataset.a;try{navigator.clipboard.writeText(ad).then(()=>toast('Address copied'),()=>toast(ad))}catch(err){toast(ad)}}
+  if(a==='cdet')cdetModal(ship(t.dataset.ship),cargo(t.dataset.cargo));
+  if(a==='tjoin'){const T=tnd(t.dataset.t);if(T&&T.status==='scheduled'&&!T.invited.includes(t.dataset.ship)){T.invited.push(t.dataset.ship);log(`${co(S.me).name} joined tender ${tNo(T)} with ${ship(t.dataset.ship).name}`,[S.me,T.chrt]);close();go('tender-'+T.id);toast('You are in the tender')}}
+  if(a==='vuse'){const k=t.dataset.k,v=S.views[k][+t.dataset.i];S.f[k]={...v.f};render()}
+  if(a==='vsave'){const k=t.dataset.k;modal(`<h2>Save this view</h2><form class="form" id="vform" data-k="${k}" style="margin-top:12px"><label>Name<input name="n" required maxlength="32" placeholder="e.g. My Handysize, Baltic"></label><div class="row"><button class="btn">Save view</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div></form>`)}
   if(a==='cf'){CF=t.dataset.f;render()}
   if(a==='invcl')toast('In the live product the client gets a sign-up link with your referral. Nothing is sent in the demo.');
   if(a==='copysav'){const txt=savText(me());try{navigator.clipboard.writeText(txt).then(()=>toast('Summary copied'),()=>toast('Copy blocked by the browser'))}catch(err){toast('Copy blocked by the browser')}}
   if(a==='apstart')apStart();
-  if(a==='apapprove')apApprove(t.dataset.i);
+  if(a==='apapprove'){const r=AP.runs[+t.dataset.i];if(r&&r.deal&&!t.dataset.bound){bind({title:'Approve the Autopilot deal',cta:'Approve deal',rows:[['With',r.other.name],['Ship',r.sh.name],['Cargo',`${n0(r.cg.qty)} t ${r.cg.what}, ${r.cg.load} → ${r.cg.disch}`],['Freight',`$${r.deal.rate.toFixed(2)}/t · ${usd(r.deal.rate*r.cg.qty)}`]],note:'Autopilot agreed these terms within your rules. Nothing is sent until you approve.',run:()=>{close();apApprove(t.dataset.i)}})}else apApprove(t.dataset.i)}
   if(a==='apex'){const q=$('#apq');if(q)q.value=t.dataset.q;apCommand(t.dataset.q)}
   if(a==='reset'){clearInterval(AP.timer);for(const k in TS)clearInterval(TS[k]);TS={};TF=null;AP={me:null,state:'idle',runs:[]};MAPSEL=null;MAPCAM=null;S=seed();F.region='';F.q='';F.kind='all';go('home');toast('Demo reset')}
 });
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(e.target.id==='agentq'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
+document.addEventListener('change',e=>{const el=e.target,k=el.dataset&&el.dataset.fk;if(!k)return;const f=fState(k);f[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();const r=$('#mres');if(r&&!r.hidden){r.hidden=true;return}if(MAPSEL)unpick()}});
 window.addEventListener('resize',()=>{clearTimeout(sizeMap.t);sizeMap.t=setTimeout(sizeMap,120)});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));const m=me();
   if(f.id==='ltstopf'){const d=deal(f.dataset.deal);if(lts(v.to)<=lts(v.from)){toast('The stoppage must end after it starts');return}ltOf(d)[d.lt.tab].stops.push({from:v.from,to:v.to,why:v.why.slice(0,40),ex:+v.ex});ltOf(d)[d.lt.tab].stops.sort((a,b)=>lts(a.from)-lts(b.from));ltReset(d);ltRepaint(d);toast('Stoppage added');return}
   if(f.id==='ltform')return;
+  if(f.id==='bindf'){if(v.pin!==DEMOPIN){$('#binderr').textContent='That PIN is not right. Try again.';const i=f.querySelector('input');i.value='';i.focus();return}bindDone();return}
   if(f.id==='oform'){const firm=new Date(Date.now()+(+v.hrs)*36e5);firm.setMinutes(firm.getMinutes()-firm.getTimezoneOffset());
     const o={by:S.me,rate:+v.rate,dem:+v.dem,lr:+v.lr,dr:+v.dr,pay:v.pay,subj:v.subj,firm:firm.toISOString().slice(0,16),at:now()};
+    const dd0=f.dataset.deal&&deal(f.dataset.deal),sh0=dd0?ship(dd0.ship):ship(f.dataset.ship),cg0=dd0?cargo(dd0.cargo):cargo(f.dataset.cargo);
+    if(!f.dataset.bound){const fd=f.dataset;bind({title:dd0?'Send counter-offer':'Send firm offer',cta:dd0?'Send counter-offer':'Send firm offer',
+      rows:[['To',dd0?other(dd0).name:co(S.me===sh0.co?cg0.co:sh0.co).name],['Ship',sh0.name],['Cargo',`${n0(cg0.qty)} t ${cg0.what}, ${cg0.load} → ${cg0.disch}`],['Laycan',range(cg0.from,cg0.to)],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg0.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Firm until',`${dd(o.firm)} ${o.firm.slice(11,16)}`]],
+      note:'If they accept before it expires, the main terms are agreed. You can withdraw it until then.',
+      run:()=>{const g=document.createElement('form');g.id='oform';Object.assign(g.dataset,fd,{bound:'1'});for(const[k,val]of Object.entries(v)){const i=document.createElement('input');i.name=k;i.value=val;g.appendChild(i)}document.body.appendChild(g);g.requestSubmit();g.remove()}});return}
     if(f.dataset.deal){const d=deal(f.dataset.deal);d.offers.push(o);d.turn=S.me===d.owner?d.chrt:d.owner;log(`${m.name} countered on ${ship(d.ship).name} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);close();render();toast('Counter-offer sent')}
     else{const sh=ship(f.dataset.ship),cg=cargo(f.dataset.cargo);const d={id:nid('d'),ship:sh.id,cargo:cg.id,owner:sh.co,chrt:cg.co,status:'neg',turn:S.me===sh.co?cg.co:sh.co,stage:0,subs:{},rated:{},offers:[o],msgs:[]};S.deals.push(d);log(`${m.name} sent a firm offer on ${sh.name} / ${cg.what} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);close();go('deal-'+d.id);toast('Firm offer sent')}}
   if(f.id==='pform'){const perr=t=>{const p=$('#perr');if(p)p.textContent=t;else toast(t)};if(v.to<v.from){perr('The end date is before the start date.');return}
@@ -2147,10 +2347,14 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     if(!Object.keys(r).length)r=rxParse(v.t,kind);
     for(const k of['dwt','built','qty','lr','dr','idea'])if(r[k]!==undefined)r[k]=+r[k]||undefined;
     postForm(r);toast('Check the fields, then post')}
+  if(f.id==='agentf'){const q=(v.q||'').trim();if(q)agSend(q);return}
+  if(f.id==='vform'){const k=f.dataset.k;S.views[k].push({n:v.n.trim().slice(0,32),f:{...fState(k)}});close();render();toast('View saved');return}
   if(f.id==='rform'){const d=deal(f.dataset.deal),o=other(d),nr=[+v.r0,+v.r1,+v.r2];
     if(!o.r)o.r=nr;else{const k=Math.max(o.fx-1,1);o.r=o.r.map((x,i)=>(x*k+nr[i])/(k+1))}
     if(v.text.trim())S.reviews.unshift({co:o.id,by:S.me,stars:Math.round((nr[0]+nr[1]+nr[2])/3),text:v.text.trim().slice(0,400),at:today()});
     d.rated[S.me]=true;log(`${m.name} rated ${o.name}`,[o.id,S.me]);close();render();toast('Rating added to '+o.name+"'s track record")}
+  if(f.id==='tbid'&&!f.dataset.bound){const T=tnd(f.dataset.t);if(T&&T.status==='live'&&T.mine&&!T.pinok&&+v.rate>0){const cg=tCargo(T),sh=ship(T.mine);bind({title:'Bid in this tender',cta:'Confirm and bid',rows:[['Tender',tNo(T)],['Charterer',co(T.chrt).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`],['First bid',`$${r2(+v.rate).toFixed(2)}/t · ${usd(r2(+v.rate)*cg.qty)}`]],note:'Every bid you place in this tender is binding if you win. You confirm once per tender.',
+      run:()=>{close();T.pinok=1;const g=document.createElement('form');g.id='tbid';g.dataset.t=T.id;g.dataset.bound='1';const i=document.createElement('input');i.name='rate';i.value=v.rate;g.appendChild(i);document.body.appendChild(g);render();g.requestSubmit();g.remove()}});return}}
   if(f.id==='tbid'){const T=tnd(f.dataset.t);if(!T||T.status!=='live'||!T.mine)return;const r=r2(+v.rate),mb=tBest(T,T.mine);
     if(!(r>0)){toast('Enter a freight rate');return}if(mb&&r>=mb.rate){toast(`Bid below your last bid of $${mb.rate.toFixed(2)}`);return}if(r<T.idx*.6){toast('That is far below the market. Check the rate.');return}
     tPlace(T,T.mine,r);save();tPaint(T);const L=tLead(T);toast(L.ship===T.mine?`You lead at $${r.toFixed(2)}/t`:`Bid placed. The leading bid is $${L.rate.toFixed(2)}/t`);
