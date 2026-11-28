@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const OUT = process.argv[2] || 'out';
 const KEY = process.env.AISSTREAM_KEY;
 if (!KEY) { console.log('No AISSTREAM_KEY secret yet, nothing to do.'); process.exit(0); }
-const LISTEN_MS = 170_000, KEEP_MS = 6 * 3600_000;
+const LISTEN_MS = +(process.env.LISTEN_MS || 170_000), KEEP_MS = 6 * 3600_000;
 const BOXES = [[[48.5, -6.0], [66.6, 31.0]]]; // [lat, lon] corners: Channel to Gulf of Bothnia
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(`${OUT}/${f}`, 'utf8')); } catch { return d; } };
 const meta = read('meta.json', {});            // mmsi -> static data, kept between runs

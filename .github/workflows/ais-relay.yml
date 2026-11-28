@@ -1,39 +1,51 @@
 name: AIS relay
+# GitHub's own 10-minute schedule turned out not to fire, so each run keeps the
+# feed going for about 50 minutes (a fresh snapshot every 10 minutes) and then
+# starts the next run itself. The hourly schedule only restarts the chain if it stops.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: ais-relay
   cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Load the previous snapshot
+      - name: Collect and publish a snapshot every 10 minutes
+        env:
+          AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LISTEN_MS: '570000'
         run: |
           mkdir -p out
           if git fetch -q origin ais-data 2>/dev/null; then
-            git show FETCH_HEAD:ais.json > out/ais.json || true
-            git show FETCH_HEAD:meta.json > out/meta.json || true
-            git show FETCH_HEAD:pos.json > out/pos.json || true
+            for f in ais meta pos; do git show FETCH_HEAD:$f.json > out/$f.json || true; done
           fi
-      - name: Listen to AISStream
-        run: node relay/collect.mjs out
+          publish() {
+            [ -s out/ais.json ] || return 0
+            rm -rf pub && mkdir pub && cp out/ais.json out/meta.json out/pos.json pub/
+            ( cd pub && git init -q && git checkout -q -b ais-data \
+              && git add . \
+              && git -c user.name="AIS relay" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "AIS snapshot" \
+              && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" ais-data ) || echo "push failed"
+          }
+          for i in 1 2 3 4 5; do
+            node relay/collect.mjs out
+            publish
+          done
+      - name: Start the next run
+        if: success()
         env:
-          AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
-      - name: Publish to the ais-data branch
-        run: |
-          cd out
-          [ -s ais.json ] || exit 0
-          git init -q && git checkout -q -b ais-data
-          git config user.name "AIS relay" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ais.json meta.json pos.json && git commit -qm "AIS snapshot"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ais-data
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ais-relay.yml -R "${{ github.repository }}" --ref main
