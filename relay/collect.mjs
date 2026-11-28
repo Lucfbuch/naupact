@@ -39,6 +39,8 @@ setTimeout(() => {
   for (const [id, p] of Object.entries(pos)) {
     const s = meta[id];
     if (!s || s.len < 120 || s.len > 200) continue;
+    // inland barges (Rhine, Dutch canals) are up to 135 m but draw only 2-4 m: a sea-going Handysize draws 5 m or more
+    if (s.draught ? s.draught < 4.5 : s.len < 136) continue;
     ships.push({ ...p, name: s.name, imo: s.imo, len: s.len, draught: s.draught, dest: s.dest, eta: s.eta });
   }
   for (const [id, s] of Object.entries(meta)) if (Date.now() - s.seen > 30 * 86400_000) delete meta[id];

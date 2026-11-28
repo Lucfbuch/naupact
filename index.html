@@ -796,7 +796,8 @@ const aisHandy=m=>m&&m.shipType>=70&&m.shipType<=79&&aisLen(m)>=120&&aisLen(m)<=
 function aisEta(v){if(!v)return'';const mo=(v>>16)&15,d=(v>>11)&31,h=(v>>6)&31,mi=v&63;if(!mo||!d||mo>12||h>23||mi>59)return'';return`${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo-1]} ${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')} UTC`}
 const NAV=['Under way','At anchor','Not under command','Restricted manoeuvrability','Constrained by draught','Moored','Aground','Fishing','Under way, sailing'];
 const RELAY='https://raw.githubusercontent.com/Lucfbuch/naupact/ais-data/ais.json';
-function aisAdd(o,hd){o.dk=resolveDest(o.dest);o.st=o.nav===1?'anchor':o.nav===5?'moored':(o.sog!=null&&o.sog>.5&&o.sog<102?'move':'still');AIS.by[o.mmsi]=o;AIS.hd[o.mmsi]=hd}
+function aisAdd(o,hd){if(o.draught?o.draught<4.5:o.len<136)return;// skip inland barges: up to 135 m long but only 2-4 m draught
+  o.dk=resolveDest(o.dest);o.st=o.nav===1?'anchor':o.nav===5?'moored':(o.sog!=null&&o.sog>.5&&o.sog<102?'move':'still');AIS.by[o.mmsi]=o;AIS.hd[o.mmsi]=hd}
 async function loadAIS(){if(AIS.st==='loading')return;AIS.st='loading';aisChip();AIS.by={};AIS.hd={};const src=[];
   // 1. the Naupact relay: AISStream snapshot of the North Sea and Baltic, refreshed every 10 minutes
   try{const r=await fetch(RELAY+'?t='+Math.floor(Date.now()/12e4),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.ships&&Date.now()-j.at<3*3600e3){src.push('relay');
