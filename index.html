@@ -454,7 +454,7 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 .lirow{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);cursor:pointer;border-radius:0}.list .lirow:first-child{border-top:0}.lirow:hover{background:var(--bg)}.lirow .li-val{display:grid;justify-items:end;gap:0}.chev{font-size:26px;color:var(--mute);line-height:1;justify-self:end}
 .fits{display:flex;flex-wrap:wrap;gap:6px}.fit{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}.fit.ok{background:light-dark(#e6f3ec,#123326);color:light-dark(#14573a,#7fe0ad)}.fit.no{background:var(--warnbg);color:var(--warn)}
 .bigfig{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bigfig>div{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid}.bigfig b{font-size:22px;font-variant-numeric:tabular-nums}
-.fitlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.fitlist li{display:grid;grid-template-columns:22px 80px 1fr;gap:8px;align-items:baseline;font-size:15px}.fitlist li.ok>span:first-child{color:var(--go);font-weight:700}.fitlist li.no>span:first-child{color:var(--warn);font-weight:700}.fitlist li>span:last-child{color:var(--mute)}
+.fitlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.fitlist li{display:grid;grid-template-columns:22px 64px 1fr;gap:8px;align-items:baseline;font-size:15px}.fitlist li.ok>span:first-child{color:var(--go);font-weight:700}.fitlist li.no>span:first-child{color:var(--warn);font-weight:700}.fitlist li>span:last-child{color:var(--mute)}
 .agwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}@media(max-width:900px){.agwrap{grid-template-columns:1fr}}
 .agchat{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;padding:0;overflow:hidden;width:100%}.agcard.mini{padding:8px 12px;font-size:14px;color:var(--mute)}
 .chatlog{max-height:min(62vh,620px);min-height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
@@ -485,6 +485,9 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 @keyframes lktxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes lkfade{from{opacity:0}}@keyframes lkfadeout{to{opacity:0}}
 .lockfx.still *,.lockfx.still{animation:none!important}.lockfx.still .lockarc{stroke-dashoffset:0}.lockfx.still .locktxt,.lockfx.still .lockok{opacity:1}.lockfx.still .lockring{display:none}
+.shipviz{display:grid;gap:8px;margin:4px 0 14px}.shipviz canvas{width:100%;height:clamp(200px,34vw,280px);display:block;border-radius:14px;background:linear-gradient(var(--paper),var(--bg));touch-action:none;cursor:grab}.shipviz canvas:active{cursor:grabbing}
+.vizbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.vizfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}.vizfacts div{background:var(--bg);border-radius:10px;padding:8px 10px}.vizfacts dt{font-size:12px;color:var(--mute)}.vizfacts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#mbody:has(.shipviz){max-width:640px;width:min(640px,calc(100vw - 24px))}
 /* binding confirm */
 .bind{display:grid;gap:14px}.bindkv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}.bindkv dt{color:var(--mute)}.bindkv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .bindwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:15px}
@@ -1578,11 +1581,87 @@ function fleetRow(sh,o){o=o||{};const s=shipStage(sh),b=sh.st==='open'&&!s.d?bes
 <div class="li-mid"><span class="badge ${s.c}">${esc(s.l)}</span>${!ver?'<span class="demo">Hidden from charterers until verified</span>':''}</div>
 <div class="li-val">${cg?`<span class="demo">${s.d.status==='neg'?'At last offer':s.d.status==='subs'?'At agreed rate':'Earning'}</span><b>${usd(toTce({sh,cg},last(s.d).rate))}/day</b>`:b?`<span class="demo">Best cargo now</span><b>${usd(b.tce)}/day</b>`:'<span class="demo">No cargo fits yet</span>'}</div>
 <div class="li-act">${o.client?'':s.d?`<a class="btn sm ghost" href="#deal-${s.d.id}">Deal room</a>`:s.t?`<a class="btn sm" href="#tender-${s.t.id}">${s.t.status==='live'?'Bid now':'See invitation'}</a>`:b?'<a class="btn sm ghost" href="#fleet">See cargoes</a>':''}</div></div>`}
+// ---- ship particulars, cubic and draft (approximate demo figures; real values come from each owner's Baltic 99 questionnaire)
+const SFM={wheat:1.33,barley:1.47,urea:1.36,'ammonium nitrate':1.05,'steel coils':.35,'steel plate':.3,steel:.33,'iron ore pellets':.5,pellets:.5,maize:1.38,corn:1.38,coal:1.25,fertiliser:1.1,fertilizer:1.1,sugar:1.25,timber:2.2};
+const sfOf=cg=>SFM[(cg.what||'').toLowerCase()]||1.3;
+const PDR={'Luleå':13,'Riga':12.5,'Gdańsk':15,'Gdynia':12.5,'Szczecin':9.15,'Aarhus':13,'Hamburg':13.5,'Immingham':13,'Rotterdam':20,'Antwerp':14.5,'Rouen':10.5,'Casablanca':11.5,'Alexandria':12,'Jeddah':16,'Houston':13.2};
+function shipDims(sh){const k=(sh.dwt-28000)/10000,c=sh.cls;const L=c==='Panamax'?225:c==='Ultramax'?199.9:c==='Supramax'?190:169+k*10,B=c==='Handysize'?28.5+k*3:32.26,Ts=c==='Panamax'?14.4:c==='Ultramax'?13.3:c==='Supramax'?12.8:10+k*.6;
+  const g=(sh.gear||'').match(/(\d)\s*[x×]\s*(\d+)/i);return{L,B,D:B*.53,Ts,Tb:Ts*.55,holds:c==='Panamax'?7:5,cr:g?+g[1]:0,swl:g?+g[2]:0,cbm:sh.dwt*1.26}}
+function loadOf(sh,cg){const p=shipDims(sh),fill=cg.qty*sfOf(cg)/p.cbm,T=p.Tb+(p.Ts-p.Tb)*Math.min(1,cg.qty/(sh.dwt*.95)),lim=Math.min(PDR[cg.load]||99,PDR[cg.disch]||99),lp=(PDR[cg.load]||99)<=(PDR[cg.disch]||99)?cg.load:cg.disch;return{p,fill,T,lim,lp}}
+// ---- 3D ship, generated from the particulars: a small canvas renderer, no library
+let VIZ=null;
+function shipViz(cv,sh,cg){if(!cv)return null;const p=shipDims(sh),ld=cg?loadOf(sh,cg):null,ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  const cargoCol={wheat:[217,181,106],barley:[207,174,106],urea:[239,236,227],maize:[226,190,90],coal:[50,50,50]}[(cg&&cg.what||'').toLowerCase()]||((cg&&/steel/i.test(cg.what))?[138,144,153]:[205,191,158]);
+  const st={yaw:-.75,pitch:.42,auto:!reduced(),open:0,fill:0,T:p.Tb,tgt:0,t0:0,from:null,drag:null};
+  const {L,B}=p,N=56;const stx=[...Array(N+1)].map((_,i)=>i/N*L);
+  const hb=x=>{const f=x/L;if(f>.8){const t=(f-.8)/.2;return B/2*Math.max(.04,1-Math.pow(t,1.7)*.96)}if(f<.05)return B/2*(.84+.16*f/.05);return B/2};
+  const Dz=x=>x/L>.93?p.D+2.6:p.D;
+  const hs=(()=>{const a=.17*L,b=.9*L,w=(b-a)/p.holds;return[...Array(p.holds)].map((_,i)=>({x0:a+i*w+w*.17,x1:a+(i+1)*w-w*.17}))})();
+  function build(){const F=[],T=st.T,o=st.open,fl=st.fill;
+    const face=(pts,col,inv)=>F.push({pts:inv?pts.slice().reverse():pts,col});
+    const sec=x=>{const h=hb(x),r=Math.min(2.2,h*.6),d=Dz(x),zs=[0,r];const pts=[[x,-(h-r),0],[x,-h,r]];if(T>r&&T<d)pts.push([x,-h,T]);pts.push([x,-h,d]);const R=pts.map(q=>[q[0],-q[1],q[2]]);return{L:pts,R}};
+    for(let i=0;i<N;i++){const a=sec(stx[i]),b=sec(stx[i+1]);
+      for(const side of['L','R']){const A=a[side],Bq=b[side],n=Math.min(A.length,Bq.length);for(let j=0;j<n-1;j++)face(side==='L'?[A[j],Bq[j],Bq[j+1],A[j+1]]:[A[j],A[j+1],Bq[j+1],Bq[j]],null)}
+      face([a.L[0],a.R[0],b.R[0],b.L[0]],null)}
+    // stern transom and stem
+    const s0=sec(0);face([...s0.L,...s0.R.slice().reverse()],null,true);const s1=sec(L);face([...s1.L,...s1.R.slice().reverse()],null);
+    // deck with openings over the hatches
+    const inH=x=>hs.find(h=>x>=h.x0-1e-6&&x<=h.x1+1e-6),hw=B*.3;
+    for(let i=0;i<N;i++){const x0=stx[i],x1=stx[i+1],m=(x0+x1)/2,h0=hb(x0),h1=hb(x1),z0=Dz(x0),z1=Dz(x1),H=inH(m);
+      if(H&&o>0.02){face([[x0,-h0,z0],[x1,-h1,z1],[x1,-hw,z1],[x0,-hw,z0]],[111,122,99]);face([[x0,hw,z0],[x1,hw,z1],[x1,h1,z1],[x0,h0,z0]],[111,122,99])}
+      else face([[x0,-h0,z0],[x1,-h1,z1],[x1,h1,z1],[x0,h0,z0]],[111,122,99])}
+    const box=(x0,x1,y0,y1,z0,z1,col)=>{face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],col);face([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],col);face([[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],col);face([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],col);face([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]],col)};
+    const D=p.D,cz=D+1.8;
+    for(const h of hs){const x0=h.x0,x1=h.x1;
+      if(o>0.02){// coaming as four walls, inner walls, cargo surface
+        face([[x0,-hw,D],[x1,-hw,D],[x1,-hw,cz],[x0,-hw,cz]],[86,100,112]);face([[x1,hw,D],[x0,hw,D],[x0,hw,cz],[x1,hw,cz]],[86,100,112]);face([[x1,-hw,D],[x1,hw,D],[x1,hw,cz],[x1,-hw,cz]],[86,100,112]);face([[x0,hw,D],[x0,-hw,D],[x0,-hw,cz],[x0,hw,cz]],[86,100,112]);
+        const cl=1.5+(cz-1.5)*fl*.96;face([[x0,-hw,cl],[x0,hw,cl],[x1,hw,cl],[x1,-hw,cl]],[...cargoCol]);
+        face([[x0,-hw,cl],[x1,-hw,cl],[x1,-hw,cz],[x0,-hw,cz]],[92,100,108],true);face([[x1,hw,cl],[x0,hw,cl],[x0,hw,cz],[x1,hw,cz]],[92,100,108],true);face([[x1,-hw,cl],[x1,hw,cl],[x1,hw,cz],[x1,-hw,cz]],[92,100,108],true);face([[x0,hw,cl],[x0,-hw,cl],[x0,-hw,cz],[x0,hw,cz]],[92,100,108],true)}
+      else box(x0,x1,-hw,hw,D,cz,[86,100,112]);
+      // side-rolling covers: two halves slide out over the side deck
+      const sh2=o*hw*1.05;box(x0,x1,-hw-sh2,-sh2,cz,cz+.7,[93,112,131]);box(x0,x1,sh2,hw+sh2,cz,cz+.7,[93,112,131])}
+    // cranes between the hatches
+    for(let k=0;k<p.cr&&k<hs.length-1;k++){const xc=(hs[k].x1+hs[k+1].x0)/2,yc=(k%2?1:-1)*0;box(xc-1.6,xc+1.6,yc-1.6,yc+1.6,D,D+9,[217,165,49]);box(xc-2.2,xc+2.2,yc-2,yc+2,D+9,D+12,[217,165,49]);
+      const ang=.42,len=Math.min(26,(hs[k+1].x1-hs[k+1].x0)+8),dx=Math.cos(ang)*len,dz=Math.sin(ang)*len,w=.7,b0=[xc+1.5,yc,D+11];
+      const q=(ox,oy,oz)=>[b0[0]+ox,b0[1]+oy,b0[2]+oz];face([q(0,-w,w),q(dx,-w,dz+w),q(dx,w,dz+w),q(0,w,w)],[217,165,49]);face([q(0,-w,-w),q(dx,-w,dz-w),q(dx,-w,dz+w),q(0,-w,w)],[200,150,40]);face([q(dx,w,dz-w),q(0,w,-w),q(0,w,w),q(dx,w,dz+w)],[200,150,40])}
+    // accommodation, bridge wings, funnel in Naupact colours
+    box(.035*L,.13*L,-B*.38,B*.38,D,D+12.5,[236,240,241]);box(.105*L,.13*L,-B*.5,B*.5,D+10.5,D+12.5,[236,240,241]);
+    box(.015*L,.045*L,-B*.09,B*.09,D+12.5,D+18,[29,59,92]);box(.015*L-.05,.045*L+.05,-B*.09-.05,B*.09+.05,D+15,D+16.2,[184,35,47]);
+    // colour the hull: antifouling below the waterline, dark grey above
+    for(const f of F)if(!f.col){const zmax=Math.max(...f.pts.map(q=>q[2]));f.col=zmax<=T+.01?[125,43,43]:[34,56,79];f.under=zmax<=T+.01}
+    return F}
+  function frame(ts){if(!cv.isConnected){VIZ=null;return}const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    if(st.from){const k=Math.min(1,(ts-st.t0)/(reduced()?1:1700)),e=t=>t<0?0:t>1?1:t*t*(3-2*t),a=st.from,b=st.tgt?{open:1,fill:ld?Math.min(1,ld.fill):0,T:ld?ld.T:p.Tb}:{open:0,fill:0,T:p.Tb};
+      const kO=e(st.tgt?k/.35:(k-.55)/.45),kF=e(st.tgt?(k-.25)/.5:k/.5),kT=e(st.tgt?(k-.4)/.6:k/.6);st.open=a.open+(b.open-a.open)*kO;st.fill=a.fill+(b.fill-a.fill)*kF;st.T=a.T+(b.T-a.T)*kT;if(k>=1)st.from=null}
+    if(st.from&&!st.drag){const pt=st.tgt?.78:.42;st.pitch+=(pt-st.pitch)*.06}
+    if(st.auto)st.yaw+=.0035;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const ca=Math.cos(st.yaw),sa=Math.sin(st.yaw),ce=Math.cos(st.pitch),se=Math.sin(st.pitch),s=W*(W<500?.9:.8)/L,Fd=L*2.4,cx=W/2,cy=H*.58,zc=p.D*.5;
+    const P=q=>{const X=q[0]-L/2,Y=q[1],Z=q[2]-zc,x1=X*ca-Y*sa,y1=X*sa+Y*ca,dep=y1*ce-Z*se,k=Fd/(Fd+dep);return[cx+x1*s*k,cy-(Z*ce+y1*se)*s*k,dep]};
+    const Ld=[-.45,-.35,.82],nl=Math.hypot(...Ld);
+    const draw=list=>{const out=[];for(const f of list){const v=f.pts,a=v[0],b=v[1],c=v[2];const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const nn=Math.hypot(...n)||1;n=n.map(x=>x/nn);
+        const ny1=n[0]*sa+n[1]*ca,nd=ny1*ce-n[2]*se;if(nd>0.02)continue;const pr=v.map(P);out.push({pr,col:f.col,dep:pr.reduce((t,q)=>t+q[2],0)/pr.length,lit:.58+.42*Math.max(0,(n[0]*Ld[0]+n[1]*Ld[1]+n[2]*Ld[2])/nl)})}
+      out.sort((a,b)=>b.dep-a.dep);for(const f of out){ctx.beginPath();f.pr.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();const c=f.col.map(x=>Math.round(x*f.lit));ctx.fillStyle=`rgb(${c})`;ctx.fill();ctx.strokeStyle=`rgba(${c},.9)`;ctx.lineWidth=.6;ctx.stroke()}};
+    const Fa=build();draw(Fa.filter(f=>f.under));
+    const wq=[[-.25*L,-1.4*B,st.T],[1.25*L,-1.4*B,st.T],[1.25*L,1.4*B,st.T],[-.25*L,1.4*B,st.T]].map(P);ctx.beginPath();wq.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fillStyle=dark?'rgba(17,48,62,.78)':'rgba(169,211,236,.72)';ctx.fill();
+    draw(Fa.filter(f=>!f.under));requestAnimationFrame(frame)}
+  cv.addEventListener('pointerdown',e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!st.drag)return;st.yaw=st.drag[2]-(e.clientX-st.drag[0])*.01;st.pitch=Math.max(.12,Math.min(1.1,st.drag[3]+(e.clientY-st.drag[1])*.006))});
+  cv.addEventListener('pointerup',()=>{st.drag=null});cv.addEventListener('pointercancel',()=>{st.drag=null});
+  requestAnimationFrame(frame);
+  return{load(on){st.from={open:st.open,fill:st.fill,T:st.T};st.tgt=on?1:0;st.t0=performance.now()},state:st,p,ld}}
+function vizHtml(sh,cg){const l=cg?loadOf(sh,cg):null,p=shipDims(sh);
+  const lab=`3D model of ${sh.name}, built from its particulars: about ${Math.round(p.L)} m long, ${p.holds} holds, ${p.cr?p.cr+' cranes':'no cranes'}.${l?` Your ${n0(cg.qty)} t ${cg.what.toLowerCase()} fills about ${Math.round(l.fill*100)}% of the holds and puts her at ${l.T.toFixed(1)} m draft.`:''}`;
+  return`<div class="shipviz"><canvas id="shipcv" role="img" aria-label="${esc(lab)}"></canvas><div class="vizbar">${l?`<button type="button" class="btn sm" data-act="vizload" aria-pressed="false">Load your cargo</button>`:''}<span class="demo">Drag to turn. Drawn from the ship's particulars.</span></div>
+${l?`<dl class="vizfacts" aria-live="polite"><div><dt>Holds filled</dt><dd>${Math.round(l.fill*100)}%</dd></div><div><dt>Loaded draft</dt><dd>${l.T.toFixed(1)} m</dd></div><div><dt>${esc(l.lp)} allows</dt><dd>${l.lim<99?l.lim.toFixed(1)+' m':'–'}</dd></div></dl>`:''}</div>`}
 // ---- demo room: Today queue, fit check, filters, saved views
 const addD=(d,n)=>{const x=new Date(d.slice(0,10)+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 const balDays=(sh,cg)=>route(sh.port,cg.load).nm/(12.5*24);
 function fitCheck(sh,cg){const bd=balDays(sh,cg),eta=addD(sh.from>today()?sh.from:today(),Math.ceil(bd)),size=cg.qty<=sh.dwt*.97,lay=eta<=cg.to,gear=/crane/i.test(sh.gear||''),age=2026-sh.built;
-  return[{k:'Size',ok:size,t:size?`${n0(cg.qty)} t fits ${n0(sh.dwt)} dwt`:`Too small at ${n0(sh.dwt)} dwt`},{k:'Laycan',ok:lay,t:lay?`Can be there ${dd(eta)}`:`Earliest ${dd(eta)}, laycan ends ${dd(cg.to)}`},{k:'Gear',ok:gear,t:gear?sh.gear:'Gearless'},{k:'Age',ok:age<=20,t:`${age} years old`}]}
+  const l=loadOf(sh,cg),cub=l.fill<=1,dr=l.T<=l.lim;
+  return[{k:'Size',ok:size,t:size?`${n0(cg.qty)} t fits ${n0(sh.dwt)} dwt`:`Too small at ${n0(sh.dwt)} dwt`},{k:'Laycan',ok:lay,t:lay?`Can be there ${dd(eta)}`:`Earliest ${dd(eta)}, laycan ends ${dd(cg.to)}`},{k:'Gear',ok:gear,t:gear?sh.gear:'Gearless'},{k:'Age',ok:age<=20,t:`${age} years old`},
+    {k:'Cubic',ok:cub,t:cub?`Holds about ${Math.round(l.fill*100)}% full at stowage factor ${Math.round(sfOf(cg)*35.3)}`:`Needs ${Math.round(l.fill*100)}% of the hold space: too bulky for this ship`},{k:'Draft',ok:dr,t:dr?`Loaded ${l.T.toFixed(1)} m, ${l.lp} allows ${l.lim.toFixed(1)} m`:`Loaded ${l.T.toFixed(1)} m, but ${l.lp} allows ${l.lim.toFixed(1)} m: part cargo or lighten`}]}
 const fitChips=f=>`<span class="fits">${f.map(x=>`<span class="fit ${x.ok?'ok':'no'}" title="${esc(x.t)}"><span aria-hidden="true">${x.ok?'✓':'✕'}</span> ${x.k}<span class="sr"> ${x.ok?'fits':'does not fit'}: ${esc(x.t)}</span></span>`).join('')}</span>`;
 function todoItems(m){const out=[],ts=S.tenders||[];
   for(const t of ts){const cg=tCargo(t);if(!cg)continue;
@@ -1610,11 +1689,11 @@ function cdetModal(sh,cg){const m=me(),ownerSide=m&&m.type==='Owner',c=co(ownerS
   modal(`<div class="row sp"><span class="deskk">${ownerSide?'Cargo':'Ship'} · ${esc(c.name)} ${c.status==='verified'?'(verified)':''}</span><button class="btn ghost sm" data-act="close">Close</button></div>
 <h2 style="margin-top:6px">${ownerSide?`${n0(cg.qty)} t ${esc(cg.what)}, ${esc(cg.load)} → ${esc(cg.disch)}`:esc(sh.name)}</h2>
 <p class="demo" style="margin:4px 0 14px">${ownerSide?`Laycan ${range(cg.from,cg.to)} · for ${esc(sh.name)}`:`${esc(sh.cls)} · ${n0(sh.dwt)} dwt · built ${sh.built} · ${esc(sh.flag||'')} · open ${esc(sh.port)} ${range(sh.from,sh.to)}`}</p>
-<div class="bigfig"><div><span class="demo">${ownerSide?'You earn, after voyage costs':'Charterer’s rate idea'}</span><b>${ownerSide?usd(tce)+'/day':'$'+cg.idea.toFixed(2)+'/t'}</b></div><div><span class="demo">${ownerSide?'At the rate idea':'Ballast to '+esc(cg.load)}</span><b>${ownerSide?'$'+cg.idea.toFixed(2)+'/t':n0(route(sh.port,cg.load).nm)+' nm'}</b></div></div>
+${vizHtml(sh,cg)}<div class="bigfig"><div><span class="demo">${ownerSide?'You earn, after voyage costs':'Charterer’s rate idea'}</span><b>${ownerSide?usd(tce)+'/day':'$'+cg.idea.toFixed(2)+'/t'}</b></div><div><span class="demo">${ownerSide?'At the rate idea':'Ballast to '+esc(cg.load)}</span><b>${ownerSide?'$'+cg.idea.toFixed(2)+'/t':n0(route(sh.port,cg.load).nm)+' nm'}</b></div></div>
 <h3 class="sub">Fit check</h3><ul class="fitlist">${fc.map(x=>`<li class="${x.ok?'ok':'no'}"><span aria-hidden="true">${x.ok?'✓':'✕'}</span><b>${x.k}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>
 <div class="row sp" style="margin-top:18px;gap:24px">${ownerSide?`<button class="btn ghost" data-act="estimate" data-ship="${sh.id}" data-cargo="${cg.id}">Open in estimator</button>`:'<span></span>'}
 ${t?(inv?`<a class="btn" href="#tender-${t.id}">Go to tender</a>`:t.status==='scheduled'&&ownerSide&&ok?`<button class="btn" data-act="tjoin" data-t="${t.id}" data-ship="${sh.id}">Join the tender</button>`:'<span class="demo">Tender already bidding</span>'):ok?`<button class="btn" data-act="offer" data-ship="${sh.id}" data-cargo="${cg.id}">Make offer…</button>`:''}</div>
-${t&&!inv&&ownerSide?'<p class="demo" style="margin:10px 0 0">Tenders are open to every verified owner with a ship that fits. The best matches are told first.</p>':''}`)}
+${t&&!inv&&ownerSide?'<p class="demo" style="margin:10px 0 0">Tenders are open to every verified owner with a ship that fits. The best matches are told first.</p>':''}`);requestAnimationFrame(()=>{VIZ=shipViz($('#shipcv'),sh,cg)})}
 function vHomeO(m){const ships=S.ships.filter(x=>x.co===m.id),ok=m.status==='verified';
   return`${gate()}${todayHead(m,ok?'<button class="btn ghost" data-act="post">Post open ship</button>':'')}${todoCard(m)}
 <section class="card" aria-labelledby="ysh"><div class="row sp"><h2 id="ysh" class="cardh">Your ships</h2><a class="demo" href="#fleet">All ships</a></div><div class="list">${ships.map(x=>fleetRow(x)).join('')||'<div class="empty">No ships yet. Post an open position to get started.</div>'}</div></section>`}
@@ -2334,6 +2413,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='agcounter'){const A=agState();A.mode='counter';A.deal=t.dataset.deal;agSay('What rate should I counter with? For example "try 25.20".');AGFOCUS=true;render()}
   if(a==='agtip'){const q=t.dataset.q==='Paste a full broker email'?'Cargo order: 28,000 mt 10% MOLCHOPT urea in bulk, SF 47. Gdynia / Casablanca. Laycan 7-12 DEC. 6,000 MT SHINC / 4,000 MT SHEX. Gencon 94. 3.75% total. Ideas USD 25.50 PMT.':t.dataset.q;agSend(q)}
   if(a==='agcopy'){const ad=t.dataset.a;try{navigator.clipboard.writeText(ad).then(()=>toast('Address copied'),()=>toast(ad))}catch(err){toast(ad)}}
+  if(a==='vizload'&&VIZ){const on=t.getAttribute('aria-pressed')!=='true';VIZ.load(on);t.setAttribute('aria-pressed',on);t.textContent=on?'Unload':'Load your cargo'}
   if(a==='cdet')cdetModal(ship(t.dataset.ship),cargo(t.dataset.cargo));
   if(a==='tjoin'){const T=tnd(t.dataset.t);if(T&&T.status==='scheduled'&&!T.invited.includes(t.dataset.ship)){T.invited.push(t.dataset.ship);log(`${co(S.me).name} joined tender ${tNo(T)} with ${ship(t.dataset.ship).name}`,[S.me,T.chrt]);close();go('tender-'+T.id);toast('You are in the tender')}}
   if(a==='vuse'){const k=t.dataset.k,v=S.views[k][+t.dataset.i];S.f[k]={...v.f};render()}
