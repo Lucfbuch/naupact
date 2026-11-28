@@ -5,13 +5,14 @@ import fs from 'node:fs';
 const OUT = process.argv[2] || 'out';
 const KEY = process.env.AISSTREAM_KEY;
 if (!KEY) { console.log('No AISSTREAM_KEY secret yet, nothing to do.'); process.exit(0); }
-const LISTEN_MS = 75_000, KEEP_MS = 6 * 3600_000;
+const LISTEN_MS = 170_000, KEEP_MS = 6 * 3600_000;
 const BOXES = [[[48.5, -6.0], [66.6, 31.0]]]; // [lat, lon] corners: Channel to Gulf of Bothnia
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(`${OUT}/${f}`, 'utf8')); } catch { return d; } };
 const meta = read('meta.json', {});            // mmsi -> static data, kept between runs
-const prev = read('ais.json', { ships: [] });   // last snapshot, to keep ships we don't hear this minute
+// every ship's last position (not just known cargo ships): a ship's name and size arrive only every ~6 minutes,
+// so positions heard before we know what the ship is are kept and matched on a later run
 const pos = {};
-for (const s of prev.ships || []) if (Date.now() - s.ts < KEEP_MS) pos[s.mmsi] = s;
+for (const [id, p] of Object.entries(read('pos.json', {}))) if (Date.now() - p[5] < KEEP_MS) pos[id] = { mmsi: +id, lat: p[0], lon: p[1], sog: p[2], cog: p[3], hdg: p[4], ts: p[5], nav: p[6] };
 
 const ws = new WebSocket('wss://stream.aisstream.io/v0/stream');
 let n = 0;
@@ -44,6 +45,9 @@ setTimeout(() => {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(`${OUT}/ais.json`, JSON.stringify({ at: Date.now(), source: 'AISStream', ships }));
   fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify(meta));
-  console.log(`${n} messages, ${Object.keys(meta).length} cargo ships known, ${ships.length} Handysize-sized in the snapshot`);
+  const compact = {};
+  for (const [id, p] of Object.entries(pos)) compact[id] = [+p.lat.toFixed(4), +p.lon.toFixed(4), p.sog, p.cog, p.hdg, p.ts, p.nav];
+  fs.writeFileSync(`${OUT}/pos.json`, JSON.stringify(compact));
+  console.log(`${n} messages, ${Object.keys(pos).length} positions held, ${Object.keys(meta).length} cargo ships known, ${ships.length} Handysize-sized in the snapshot`);
   process.exit(0);
 }, LISTEN_MS);

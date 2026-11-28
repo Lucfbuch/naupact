@@ -11,7 +11,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,7 @@ jobs:
           if git fetch -q origin ais-data 2>/dev/null; then
             git show FETCH_HEAD:ais.json > out/ais.json || true
             git show FETCH_HEAD:meta.json > out/meta.json || true
+            git show FETCH_HEAD:pos.json > out/pos.json || true
           fi
       - name: Listen to AISStream
         run: node relay/collect.mjs out
@@ -34,5 +35,5 @@ jobs:
           [ -s ais.json ] || exit 0
           git init -q && git checkout -q -b ais-data
           git config user.name "AIS relay" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ais.json meta.json && git commit -qm "AIS snapshot"
+          git add ais.json meta.json pos.json && git commit -qm "AIS snapshot"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ais-data
