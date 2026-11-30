@@ -693,6 +693,11 @@ label.pxmiss .pxsrc{color:var(--warn);font-weight:600}label.pxedit .pxsrc{color:
 .evline{display:block;font-size:13px;color:var(--mute);margin-top:3px}.evline a{color:var(--pri)}.evline .ok{color:var(--sea);font-weight:600}.evline .bad{background:none;color:var(--red);font-weight:600}
 .evais{display:flex;flex-direction:column;gap:3px;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--sea);font-size:14px}.evais.ais-bad{border-left-color:var(--red)}.voyt td:nth-child(2){font-weight:600}.evais small{color:var(--mute);font-size:12px}
 .btn.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.infob{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute);background:none;color:var(--mute);font:italic 700 13px/1 Georgia,serif;display:inline-grid;place-items:center;cursor:pointer;margin-left:6px;padding:0;flex:none}.infob:hover,.infob:focus-visible{border-color:var(--pri);color:var(--pri)}
+.escwrap{display:inline-flex;align-items:center}.payvid{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;background:#0b1622}
+#mbody:has(.payhelp){width:min(760px,100%)}
+.payqa{margin-top:14px}.payqa details{border-top:1px solid var(--line);padding:10px 0}.payqa details:last-child{border-bottom:1px solid var(--line)}.payqa summary{cursor:pointer;font-weight:600}.payqa p{margin:8px 0 2px;color:var(--mute);max-width:60ch}
+#rp-pay .payqa details{border-color:var(--rline)}#rp-pay .payqa p{color:var(--rink);opacity:.85}.rp-vidfig{margin:0}.rp-vidfig figcaption{font-size:14px;opacity:.7;margin-top:8px}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -853,7 +858,7 @@ function badge(c){if(!c)return'';
 function coLine(c){const s=score(c);return`<div class="row"><a href="#member-${c.id}" class="co">${esc(c.name)}</a>${badge(c)}${s!==null?`<span class="score">${s}/100 · ${c.fx} fixtures</span>`:''}</div>`}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
 function modal(html){$('#mbody').innerHTML=html;$('#modal').classList.add('show');const f=$('#mbody').querySelector('input,select,textarea,button');f&&f.focus()}
-function close(){$('#modal').classList.remove('show')}
+function close(){$('#modal').classList.remove('show');$('#mbody').querySelectorAll('video').forEach(v=>v.pause())}
 // AI (Claude via the page's sample capability, with a rule-based fallback)
 let AI=null;(async()=>{try{if(window.claude&&claude.use)AI=await claude.use('sample')}catch(e){AI=null}if(AI)render()})();
 // vessel risk
@@ -1027,7 +1032,7 @@ function subsBlock(d){return`<div class="note warn" style="margin-top:12px">Main
 ${!d.subs[S.me]?`<div class="row" style="margin-top:10px"><button class="btn sea" data-act="lift" data-deal="${d.id}">Lift subjects</button><button class="btn ghost" data-act="fail" data-deal="${d.id}">Fail subjects</button></div>`:''}`}
 function fixedBlock(d){const sh=ship(d.ship),cg=cargo(d.cargo),fr=cg.qty*last(d).rate;const nxt=d.stage<5?STAGES[d.stage+1]:null;const myTurn=nxt&&((nxt[2]==='owner'&&d.owner===S.me)||(nxt[2]==='chrt'&&d.chrt===S.me));
   const esc_=d.stage>=5?'All paid out':d.stage>=3?(d.disp?`Disputed · 5% held, ${usd(fr*.05)}`:`95% paid · 5% held, ${usd(fr*.05)}`):d.esc&&d.esc.st==='pending'?'Waiting for the bank':'Not yet paid';if(d.esc&&d.esc.st==='pending')escWait(d.id);
-  return`<div class="card"><div class="row sp"><h3>Voyage and payment</h3><span class="chip ${d.disp&&d.stage===4?'r':d.stage>=3?'y':''}">Escrow: ${esc_}</span></div>
+  return`<div class="card"><div class="row sp"><h3>Voyage and payment</h3><span class="escwrap"><span class="chip ${d.disp&&d.stage===4?'r':d.stage>=3?'y':''}">Escrow: ${esc_}</span><button class="infob" data-act="payhelp" aria-label="How payment works" title="How payment works">i</button></span></div>
 <ol class="steps">${STAGES.map(([t,s],i)=>`<li class="${i<=d.stage?'done':i===d.stage+1?'now':''}"><i>${i<=d.stage?'✓':i+1}</i><div>${t}<small>${s}${i===d.stage+1&&!myTurn&&!(i===3&&d.esc&&d.esc.st==='pending')?' · waiting for '+esc(co(STAGES[i][2]==='owner'?d.owner:d.chrt).name):''}</small>${voyStepNote(d,i)}</div></li>`).join('')}</ol>
 ${voyActions(d,myTurn)}
 ${d.stage>=5?(d.rated[S.me]?`<div class="note info" style="margin-top:10px">You rated ${esc(other(d).name)}. It's on their track record.</div>`:`<button class="btn" data-act="rate" data-deal="${d.id}" style="margin-top:6px">Rate ${esc(other(d).name)}</button>`):''}</div>
@@ -1100,6 +1105,16 @@ function voyActions(d,myTurn){const s=d.stage+1,demo=`<button class="btn sm ghos
   if(myTurn)return`<button class="btn sea" data-act="advance" data-deal="${d.id}">${s===2?'Add the B/L':s===3?'Pay freight into escrow':s===4?'Add the statement of facts':'Confirm: '+esc(STAGES[s][0])}</button>`;
   return''}
 
+const PAYQA=[['Who holds the money?','A licensed escrow bank, never Naupact. Each deal gets its own account at the bank.'],
+ ['When is the ship owner paid?','95% as soon as the bank confirms the money has arrived, at the same moment the B/L is released. That’s about when owners are paid today. The last 5% comes after discharge.'],
+ ['How do we know the charterer has paid?','The bank tells Naupact directly when the money lands on the deal’s account. A screenshot or “it’s sent” doesn’t count.'],
+ ['Why hold back 5%?','It covers what is usually argued about at discharge: waiting time (laytime), demurrage and short cargo.'],
+ ['What if there’s a dispute?','Only the 5% stays in escrow, until both sides agree or an arbitrator decides. Both get the same file: recap, charter party, B/L, statement of facts and the AIS track.'],
+ ['What if nobody does anything?','The 5% is released automatically 3 days after discharge, unless the charterer has raised a dispute.'],
+ ['Can someone change the bank details by email?','No. The bank pays only to the account on the owner’s verified passport.']];
+const payVid=()=>`<video class="payvid" controls playsinline preload="none" poster="escrow-poster.jpg" aria-label="Animation: how the safe swap works (silent, 1 min 40 s)"><source src="escrow-swap.mp4" type="video/mp4"></video>`;
+const payQA=()=>`<div class="payqa">${PAYQA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+function payHelp(){modal(`<div class="payhelp"><div class="row sp"><h2>How payment works</h2><button class="btn sm ghost" data-act="close">Close</button></div><p class="demo" style="margin:4px 0 12px">The safe swap: money and the B/L change hands at the same moment, so nobody has to go first.</p>${payVid()}${payQA()}</div>`)}
 function feeTable(fr){return`<table><tr><th>Gross freight</th><td class="num">${usd(fr)}</td></tr><tr><th>Broker chain, 2.5%</th><td class="num bad">${usd(fr*BROKER)}</td></tr><tr><th>Naupact fee, 0.5%</th><td class="num ok">${usd(fr*FEE)}</td></tr><tr><th><b>Saved</b></th><td class="num ok"><b>${usd(fr*(BROKER-FEE))}</b></td></tr></table>`}
 function riskTable(sh){const r=risk(sh),age=2026-sh.built;return`<table style="margin-top:6px"><tr><td>Overall</td><td class="num ${r.lvl?'bad':'ok'}">${r.label}</td></tr><tr><td>Age</td><td class="num ${age>=20?'bad':''}">${age} years</td></tr><tr><td>Flag</td><td class="num">${esc(sh.flag||'–')}</td></tr><tr><td>AIS gaps, 12 months</td><td class="num ${sh.ais?'bad':''}">${sh.ais||0}</td></tr><tr><td>P&I</td><td class="num ok">IG club entered</td></tr></table><div class="demo" style="margin-top:6px">Simulated data. A real version would pull AIS history and registry data.</div>`}
 function trackBars(c){if(!c.r)return'<div class="empty">No track record yet.</div>';const L=labels(c);return c.r.map((v,i)=>`<div style="margin-top:9px"><div class="row sp" style="font-size:14px"><span>${L[i]}</span><b>${v.toFixed(1)} / 5</b></div><div class="meter"><i style="width:${v*20}%"></i></div></div>`).join('')}
@@ -2439,6 +2454,10 @@ ${fig}</div></div></section>
 <table><tbody><tr><td>Certificate of incorporation</td><td class="rn">Checked</td></tr><tr><td>Ownership and ultimate owners</td><td class="rn">Checked</td></tr><tr><td>P&amp;I certificate of entry</td><td class="rn">Checked</td></tr><tr><td>Bank reference</td><td class="rn">Checked</td></tr><tr><td>Sanctions, PEP and adverse media</td><td class="rn">Clear</td></tr></tbody></table>
 <div class="rp-track"><div><span>Pays on time</span><b>4.8</b></div><div><span>Cargo as described</span><b>4.9</b></div><div><span>Fair on claims</span><b>4.7</b></div><div><span>Fixtures</span><b>31</b></div></div></figure></div></div></section>
 
+<section class="rp-sec" id="rp-pay"><div class="rp-wrap"><h2>Payment: a safe swap, so nobody goes first</h2><div class="rp-two">
+<div><p>The charterer pays freight into escrow at a licensed bank. When the bank confirms the money is there, 95% goes to the ship owner and the bill of lading goes to the charterer at the same moment. The last 5% waits until discharge.</p>
+${payQA()}</div>
+<figure class="rp-vidfig">${payVid()}<figcaption>Silent animation, 1 min 40 s</figcaption></figure></div></div></section>
 <section class="rp-sec rp-calc" id="rp-calc"><div class="rp-wrap"><h2>What tendering could save in a year</h2>
 <form class="rp-sentence" id="lpcalc">A cargo of <label><span class="vh">Cargo in tonnes</span><input type="number" name="qty" min="1000" step="1000" value="${LPC.qty}"></label> tonnes at $<label><span class="vh">Freight per tonne in dollars</span><input type="number" name="rate" min="1" step="0.25" value="${LPC.rate}"></label> a tonne, tendered <label><span class="vh">Tenders per year</span><input type="number" name="n" min="1" max="500" step="1" value="${LPC.n}"></label> times a year, fixing <label><span class="vh">Percent under the index</span><input type="number" name="pct" min="0.5" max="15" step="0.5" value="${LPC.pct}"></label>% under the index.</form>
 <div class="rp-keep"><span>You save</span><b id="lpkeep" aria-live="polite">${usd(c.keep)}</b></div>
@@ -3043,6 +3062,7 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
   if(a==='evsample'){evRead(d,+t.dataset.s,evSample(d,+t.dataset.s).file);return}
   if(a==='evview'){e.preventDefault&&e.preventDefault();evView(d,+t.dataset.s);return}
   if(a==='disp'){dispStart(d);return}
+  if(a==='payhelp'){payHelp();return}
   if(a==='dispoff'){d.disp=null;if(d.rel<addH(now(),24))d.rel=addH(now(),24);(d.msgs=d.msgs||[]).push({by:S.me,text:'Dispute withdrawn.',at:now()});log(`${co(S.me).name} withdrew the dispute on ${ship(d.ship).name}`,[d.owner,d.chrt]);save();render();toast('Dispute withdrawn');return}
   if(a==='reldemo'){d.rel=now();relSweep();save();render();toast('Deadline passed with no dispute. The balance is paid out.');return}
   if(a==='vsend')vcSend(t);
