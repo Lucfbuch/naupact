@@ -396,7 +396,7 @@ body.lp{background:var(--rbg)}body.lp .top{display:none}
 .nx-mark{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14181f;line-height:1}
 .nx-mark b{font:400 clamp(20px,2vw,27px)/1 Archivo,Inter,system-ui,sans-serif;letter-spacing:.14em}
 .nx-mark small{margin-top:7px;font:500 10px/1 Georgia,'Times New Roman',serif;letter-spacing:.24em;text-transform:uppercase;color:#4b525c}
-.nx-right{display:flex;justify-content:flex-end}
+.nx-right{display:flex;justify-content:flex-end;align-items:center;gap:18px}
 .nx-pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:500 17px/1 Archivo,Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid #fff;background:transparent;color:#fff;transition:background .2s,color .2s}
 .nx-pill:hover{background:rgba(255,255,255,.14)}
 .nx-pill.solid{background:#f4f4f2;color:#10131a;border-color:#f4f4f2}.nx-pill.solid:hover{background:#fff}
@@ -549,6 +549,104 @@ body:not(.lp) .gmap{height:100vh}
 .clib{padding:8px 0;border-top:1px solid var(--line)}
 .chip.am{border-color:var(--warn);color:var(--warn)}.chip.g{border-color:var(--go);color:var(--go)}
 .mterms td{padding:6px 0}.mterms th{text-align:left;color:var(--mute);font-weight:600;padding:6px 12px 6px 0}
+.nx-nav a{padding:6px 0;font:500 16px/1 Archivo,Inter,system-ui,sans-serif;color:#14181f;text-decoration:none;border-bottom:1.5px solid transparent}
+.nx-nav a:hover,.nx-nav a[aria-current]{border-bottom-color:#14181f}
+.nx-planlink{font:500 15px/1 Archivo,Inter,system-ui,sans-serif;color:#14181f;text-decoration:none;padding:8px 2px;border-bottom:1.5px solid #14181f;white-space:nowrap}
+.bp{max-width:1440px;margin:0 auto;padding:0 max(4vw,20px) 64px;color:#14181f;font-family:Inter,system-ui,sans-serif}
+.bp-intro{max-width:880px;padding:44px 0 18px}
+.bp-kick{font:600 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5d6673;margin:0 0 14px}
+.bp-intro h1{font:700 clamp(34px,5vw,58px)/1.02 Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0 0 18px}
+.bp-core{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:0 0 12px;color:#14181f}
+.bp-how{font-size:16px;line-height:1.55;color:#4a5260;margin:0}
+.bp-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px 0 12px;position:sticky;top:64px;z-index:5;background:var(--rbg,#fff)}
+.bp-seg{display:inline-flex;border:1.5px solid #14181f;border-radius:999px;overflow:hidden}
+.bp-seg button{border:0;background:#fff;color:#14181f;font:500 15px/1 Inter,sans-serif;padding:11px 18px;cursor:pointer;min-height:44px}
+.bp-seg button+button{border-left:1.5px solid #14181f}
+.bp-seg button.on{background:#14181f;color:#fff}
+.bp-ctl{display:inline-flex;gap:6px;flex-wrap:wrap}
+.bp-ctl button{min-width:44px;min-height:44px;padding:0 14px;border:1.5px solid #c9ced6;background:#fff;border-radius:999px;font:500 15px/1 Inter,sans-serif;color:#14181f;cursor:pointer}
+.bp-ctl button:hover{border-color:#14181f}
+.bp-tourbtn{margin-left:auto;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#d0313f;color:#fff;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.bp-tourbtn:hover{background:#b52634}
+.bp-bar button:focus-visible,.bp-card:focus-visible,.bp-n:focus-visible{outline:2px solid #1f86bb;outline-offset:2px}
+.bp-stage{position:relative;height:min(74vh,760px);min-height:480px;border:1px solid #e1e4e9;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#f3f5f8 70%);overflow:hidden}
+#bpSvg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+.bp-wall{fill:none;stroke:#14181f;stroke-width:1.2;stroke-dasharray:6 5;opacity:.45}
+.bp-zl{font:600 11px Inter,sans-serif;letter-spacing:.12em;fill:#55606d;paint-order:stroke;stroke:#f6f7f9;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.bp-wl{fill:#14181f;letter-spacing:.3em}
+.bp-e{stroke-width:2.2;stroke-linecap:round}
+.bp-e.bp-data{stroke-dasharray:6 5}.bp-e.bp-biz{stroke-dasharray:2 5}.bp-e.on{stroke-width:3.4}
+.bp-run{stroke-width:2;stroke-linecap:round;stroke-dasharray:3 14;animation:bprun 1.1s linear infinite;pointer-events:none}
+@keyframes bprun{to{stroke-dashoffset:-17}}
+.bp-n{cursor:pointer;transition:opacity .2s}
+.bp-n.dim,.bp-lab.dim{opacity:.28}
+.bp-top{stroke:rgba(20,24,31,.25);stroke-width:1}
+.bp-top.sel{stroke:#14181f;stroke-width:2.4}
+.bp-n:hover .bp-top{stroke:#14181f;stroke-width:1.6}
+.bp-lab{cursor:pointer}
+.bp-lb{fill:rgba(255,255,255,.94);stroke:#d5dae1;stroke-width:1}
+.bp-lb.sel{stroke:#14181f;stroke-width:1.6}
+.bp-lt{font-family:Archivo,Inter,sans-serif;font-weight:600;fill:#14181f}
+.bp-ls{font-family:Inter,sans-serif;fill:#5d6673}
+.bp-lead{stroke:#8a93a0;stroke-width:1}
+.bp-legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:calc(100% - 28px);font:500 12.5px/1.2 Inter,sans-serif;color:#3d4550;background:rgba(255,255,255,.9);padding:8px 12px;border-radius:10px;pointer-events:none}
+.bp-legend span{display:inline-flex;align-items:center;gap:6px}
+.bp-legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid;display:inline-block}
+.bp-legend .ln{width:18px;height:3px;border-radius:2px;display:inline-block}
+.bp-legend .ln.dsh{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 9px)}
+.bp-panel{position:absolute;top:14px;right:14px;bottom:14px;width:min(420px,44%);overflow:auto;background:#fff;border:1px solid #dfe3e8;border-radius:16px;box-shadow:0 18px 40px rgba(20,24,31,.16);padding:20px 22px 22px;overscroll-behavior:contain}
+.bp-ph{display:flex;justify-content:space-between;align-items:center}
+.bp-zone{font:600 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5d6673}
+.bp-x{width:40px;height:40px;border-radius:50%;border:1.5px solid #d5dae1;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#14181f}
+.bp-panel h2{font:700 28px/1.1 Archivo,Inter,sans-serif;font-stretch:108%;margin:10px 0 6px}
+.bp-sub{color:#4a5260;margin:0 0 12px;font-size:15.5px;line-height:1.45}
+.bp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bp-st{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;border:1.5px solid var(--c);color:#14181f}
+.bp-st::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c)}
+.bp-what{font-size:16px;line-height:1.55;margin:0 0 12px}
+.bp-demo{display:inline-block;font:600 15px/1 Inter,sans-serif;color:#1f86bb;text-decoration:none;padding:6px 0 10px}
+.bp-demo:hover{text-decoration:underline}
+.bp-h{font:600 12.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5d6673;margin:20px 0 8px}
+.bp-docd{border:1px solid #e3e6eb;border-radius:12px;margin-bottom:8px;background:#fbfbfa}
+.bp-docd summary{cursor:pointer;padding:13px 14px;font:600 15.5px/1.3 Archivo,Inter,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.bp-docd summary::-webkit-details-marker{display:none}
+.bp-docd summary::after{content:'+';font:400 20px/1 Inter,sans-serif;color:#5d6673}
+.bp-docd[open] summary::after{content:'–'}
+.bp-docd>div{padding:0 16px 12px;font-size:15px;line-height:1.55}
+.bp-docd p{margin:0 0 10px}.bp-docd ul,.bp-docd ol{margin:0 0 10px;padding-left:20px}.bp-docd li{margin:0 0 6px}
+.bp-qs{margin:0;padding-left:20px;font-size:15px;line-height:1.5}.bp-qs li{margin-bottom:6px}
+.bp-links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bp-links button{width:100%;text-align:left;display:grid;grid-template-columns:20px auto 1fr;gap:4px 8px;align-items:baseline;border:1px solid #e3e6eb;border-radius:10px;background:#fff;padding:10px 12px;cursor:pointer;font:400 14px/1.35 Inter,sans-serif;color:#4a5260}
+.bp-links button:hover{border-color:#14181f}
+.bp-links b{font:600 14.5px/1.3 Archivo,Inter,sans-serif;color:#14181f}
+.bp-dir{color:#5d6673}
+.bp-src{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.bp-src a{color:#1f86bb}
+.bp-tournav{position:sticky;bottom:-22px;margin:18px -22px -22px;padding:12px 16px;background:#fff;border-top:1px solid #e3e6eb;display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 14px/1 Inter,sans-serif;color:#5d6673}
+.bp-tournav button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #c9ced6;background:#fff;font:600 15px/1 Inter,sans-serif;cursor:pointer;color:#14181f}
+.bp-tournav button.go{background:#14181f;color:#fff;border-color:#14181f}
+.bp-tournav button:disabled{opacity:.4;cursor:default}
+.bp-doc{padding-top:48px}
+.bp-doc h2{font:700 clamp(28px,3.4vw,40px)/1.05 Archivo,Inter,sans-serif;font-stretch:110%;margin:0 0 8px}
+.bp-grp{margin-top:28px}
+.bp-grp h3{display:flex;align-items:center;gap:10px;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3d4550;margin:0 0 12px}
+.bp-grp h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.bp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bp-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border:1px solid #dfe3e8;border-radius:14px;background:#fff;cursor:pointer;font:400 14.5px/1.4 Inter,sans-serif;color:#4a5260;min-height:118px}
+.bp-card:hover{border-color:#14181f}
+.bp-card b{font:700 18px/1.2 Archivo,Inter,sans-serif;color:#14181f}
+.bp-foot{margin-top:28px;font-size:13.5px;line-height:1.5;color:#6a7380;max-width:80ch}
+@media(max-width:899px){
+.bp-bar{position:static;gap:8px;padding:12px 0 10px}.bp-ctl button{min-width:44px;padding:0 12px}
+.bp-tourbtn{margin-left:0;width:100%}
+.bp-seg button{padding:11px 14px}
+.bp-stage{height:min(60vh,460px);min-height:360px;border-radius:14px}
+.bp-panel{position:static;width:auto;margin-top:14px;box-shadow:none;max-height:none;overflow:visible}
+.bp-tournav{position:sticky;bottom:0;margin:18px -22px -22px;border-radius:0 0 16px 16px}
+.bp-legend{font-size:11.5px;gap:4px 10px;padding:6px 10px;left:8px;bottom:8px}
+.bp-intro{padding-top:28px}
+}
+@media(prefers-reduced-motion:reduce){.bp-run{animation:none}}
+.bp-mapwrap{position:relative}
 </style>
 <script>
 // Copyright (c) 2009 Kazuhiko Arase
@@ -2173,7 +2271,7 @@ function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-her
 document.addEventListener('visibilitychange',()=>{if(HERO)HERO.vis=!document.hidden});
 function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why tenders</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
-<div class="nx-right"><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
+<div class="nx-right"><a class="nx-planlink" href="#plan">Business plan</a><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
 <section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
 <div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
 <div class="nx-pills nx-link"><button class="nx-pill nx-blue" data-act="lpas" data-co="c3" data-go="tenders">I own cargo</button><button class="nx-pill nx-red" data-act="lpas" data-co="c2" data-go="home">I own a ship</button></div></div>
@@ -2267,14 +2365,332 @@ ${demo()}</div></section>
 function lpPaint(){const c=lpCalc();const k=$('#lpkeep');if(!k)return;$('#lpfr').textContent=usd(c.fr);$('#lpsv').textContent=usd(c.sv);$('#lpcm').textContent=usd(c.cm);
   const from=+(k.dataset.v||c.keep),to=c.keep;k.dataset.v=to;if(reduced()){k.textContent=usd(to);return}const t0=performance.now();cancelAnimationFrame(LPT);
   const st=t=>{const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);k.textContent=usd(from+(to-from)*e);if(p<1)LPT=requestAnimationFrame(st)};LPT=requestAnimationFrame(st)}
-function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.view='welcome';else if(h==='welcome'||VIEWS.some(([k])=>k===h)||/^(deal|member|tender|msg|verify|contract)-[a-z0-9-]+$/i.test(h))S.view=h;
-  if(S.me==='admin'&&!ADMINV.includes(S.view)&&S.view!=='welcome'&&!S.view.startsWith('member-')&&!S.view.startsWith('verify-'))S.view='home';
+// ---- business plan: the factory map ----
+const BPZ=[
+ {id:'cust',t:'Customers',x0:0,y0:0,x1:96,y1:15,c:'#e9eef6'},
+ {id:'line',t:'The fixture line',x0:0,y0:18,x1:96,y1:37,c:'#dfeaf3'},
+ {id:'trust',t:'Trust and support',x0:0,y0:40,x1:96,y1:55,c:'#f5e6e8'},
+ {id:'part',t:'Partners outside Naupact',x0:0,y0:60,x1:96,y1:76,c:'#ececeb'},
+ {id:'biz',t:'The business',x0:103,y0:0,x1:141,y1:76,c:'#f1ece1'}];
+const BPST={built:['Built in the prototype','#1f9d63'],part:['Partly built or simulated','#d99a1c'],plan:['Planned','#8592a0'],open:['Open decision','#d0313f']};
+const BPPH={1:['Phase 1 · Validation, now','#1f86bb'],2:['Phase 2 · Minimum product','#6a55c9'],3:['Phase 3 · Company','#14181f']};
+const SRC={
+ handy:['HandyBulk: shipbrokers’ commission','https://www.handybulk.com/shipbrokers-commission-brokerage-address-commission-and-sp-fees-explained/'],
+ vsb:['The Virtual Shipbroker: address commissions','https://virtualshipbroker.blogspot.com/2009/08/address-commissions-what-are-they.html'],
+ braemar:['Kpler: Braemar inbox case study','https://marketing.kpler.com/hubfs/Tofu%20Content/MarineTraffic_Inbox_Braemar_Case_Study.pdf'],
+ bimco:['BIMCO: chartering fraud','https://www.bimco.org/contracts-and-clauses/managing-payment-risk/managing-payment-risk/chartering-fraud'],
+ pwc:['Strategy& (PwC): Chartering marketplaces','https://www.pwc.com/gr/en/industries/Chartering_marketplaces.pdf'],
+ bhp:['BHP: first freight e-auction (2017)','https://www.bhp.com/news/media-centre/releases/2017/02/bhp-billiton-launches-a-shipping-platform-to-buoy-productivity'],
+ splash:['Splash 247: BHP auction','https://splash247.com/?p=62445'],
+ sea:['Splash 247: Sea/, the marketplace for fixing freight','https://splash247.com/?p=176841'],
+ seatw:['TradeWinds: Sea/ and Windward','https://tradewindsnews.com/news/2-1-1143042'],
+ rsdry:['RightShip: dry bulk vetting','https://store.rightship.com/Product/dry-bulk-vetting'],
+ rsscore:['RightShip: Safety Score methodology','https://rightship.com/en/articles/safety-score-methodology'],
+ rsage:['RightShip: inspection age trigger','https://rightship.com/insights/revised-rightship-inspection-age-trigger-what-means-owners-managers-charterers'],
+ rsown:['Hellenic Shipping News: Permira joins RightShip','https://www.hellenicshippingnews.com/rightship-welcomes-permira-as-minority-shareholder-to-accelerate-technology-and-ai-led-growth/'],
+ rssea:['RightShip partners with Sea/','https://www.hellenicshippingnews.com/?p=887925'],
+ kyc:['Trade Finance Global: KYC costs per counterparty','https://www.tradefinanceglobal.com/?p=159209'],
+ club:['Shipowners’ Club: checking an unfamiliar charterer','https://www.shipownersclub.com/latest-updates/news/if-i-plan-undertake-charterparty-unfamiliar-entity-what-steps-can-i-take-ensure-charterer-will-pay-their-hire/'],
+ fcc:['HandyBulk: First Class Charterer','https://www.handybulk.com/first-class-charterer-fcc/'],
+ kplerrc:['Kpler: Risk & Compliance','https://www.kpler.com/solution/risk-compliance'],
+ seasearch:['Lloyd’s List Intelligence: credit assessment','https://www.lloydslistintelligence.com/use-cases/credit-assessment'],
+ kplerinbox:['Kpler: centralising chartering email','https://www.kpler.com/fr/blog/how-to-centralise-vessel-communications-across-chartering-operations-and-trading'],
+ ofsi:['OFSI: sanctions compliance in the maritime sector','https://ofsi.blog.gov.uk/2024/04/02/staying-compliant-with-financial-sanctions-in-the-maritime-sector/'],
+ digi:['Fintraffic Digitraffic: marine AIS (CC BY 4.0)','https://www.digitraffic.fi/en/marine-traffic/']};
+const BPN=[
+ // ---------- customers ----------
+ {id:'charterers',z:'cust',x:14,y:7.5,w:17,d:9,h:9,st:'open',ph:1,t:'Cargo owners',s:'Mid-size charterers who tender often',
+  what:'The people with cargo to move. They bring the liquidity: without their cargoes, no owner has a reason to join. Today they send a cargo order to their broker and wait.',
+  docs:[['Who we target first',`<p>The ideal first charterer:</p><ul><li>ships 5–40 spot voyage cargoes a year</li><li>has no chartering team of its own</li><li>feels pressure from procurement or finance to prove a market rate</li><li>has had a bad counterparty or a demurrage dispute</li></ul><p><b>Start with</b> mid-size grain, fertiliser, steel and feed shippers in the Baltic and North Sea. <b>Not first:</b> global trading houses and the largest co-operatives, which already have chartering desks and their own tenders.</p>`],
+   ['How they work today',`<ol><li>They write a short cargo order (cargo, tonnes, ports, laycan) and email it to their broker, or call or WhatsApp.</li><li>The broker circulates it to other brokers and owners.</li><li>Offers come back one email at a time. Finding a ship can take days.</li><li>They get an address commission back (often 2.5%) and never see the broker’s fee as a bill: the owner pays it and prices it into the rate.</li></ol>`],
+   ['What Naupact gives them',`<ul><li><b>Wider competition:</b> every verified owner with a ship that fits can offer, not only the handful a broker knows.</li><li><b>Trust without a middleman:</b> every owner checked once, with sources, before they can bid.</li><li><b>A price they can check:</b> the index and a savings report for finance.</li><li><b>Quality, priced:</b> they can say how much more a 5/5 RightShip ship is worth to them.</li></ul>`]],
+  qs:['Do they feel enough pain to change how they fix? Nobody has published an answer; only interviews will tell.','Would they pay more for a better-scored ship, and how much per tonne?'],src:['vsb','pwc']},
+ {id:'brokers',z:'cust',x:48,y:7.5,w:13,d:8,h:6,st:'open',ph:2,t:'Brokers',s:'Verified users, never in the middle',
+  what:'Brokers aren’t the enemy. They sell trust and reach, and cargo owners like them. Naupact makes trust and reach available to everyone, so a broker can still work on Naupact, but only openly and for a client.',
+  docs:[['Their role on Naupact',`<ul><li>A broker joins as a verified user and acts for a named client. Their role is always shown to the other side.</li><li>A broker never bids on their own account.</li><li>They keep charging their own client when they work a fixture.</li></ul>`],
+   ['Why they’d join',`<p>Small independent brokers (1–2 people) get the same tools as the big houses: verified counterparties, the tender, the contract tools and settlement. They keep clients who move to Naupact.</p><p>If Naupact charges a fee per fixture, they could get an introducer share for clients they bring (for example 40% in year one, 20% in year two).</p>`]],
+  qs:['Should brokers be on the platform at all in year one? Lucas is still unsure.','If pricing becomes a subscription, what replaces the introducer share?'],src:['fcc']},
+ {id:'owners',z:'cust',x:82,y:7.5,w:17,d:9,h:9,st:'open',ph:1,t:'Shipowners',s:'Small owners, 1–10 ships: the founding fleet',
+  what:'The supply side. Small owners feel the most pain: they pay the commission, are last in line for good cargoes and carry the payment risk.',
+  docs:[['Who we target first',`<p>A founding fleet of 10–15 small Handysize owners trading the Baltic and North Sea, verified and ready to bid before the first charterer arrives.</p>`],
+   ['What Naupact gives them',`<ul><li>Real cargoes from verified charterers, before they reach the broker chain.</li><li>Charterers checked for who they are and whether they can pay, instead of relying on a broker’s word that a charterer is “first class”.</li><li>Freight paid through escrow.</li><li>Good ships finally win: a high RightShip score can beat a slightly lower rate.</li><li>Fewer idle days: Autopilot bids within rules they set.</li></ul>`],
+   ['The catch, and our answer',`<p>Tenders can push freight rates down by more than the commission an owner saves. So: call it a tender, not an auction; keep bids sealed; tell losing owners why they lost; and add an open-ship mode where owners post positions and charterers make the offers when ships are scarce.</p>`]],
+  qs:['Will small owners bid in tenders at all?','Do they need sealed bids to do it?'],src:['fcc','club']},
+ // ---------- the fixture line ----------
+ {id:'cargo',z:'line',x:9,y:22.5,w:13,d:7,h:6,st:'built',ph:1,t:'Cargo in',s:'Post it, email it or message it',demo:'agent',
+  what:'A cargo enters Naupact the way the cargo owner already works: a short order, written like to a broker.',
+  docs:[['The process',`<ol><li>The cargo owner posts a one-line cargo, emails or forwards the order to their own Naupact address, or messages the assistant.</li><li>The assistant turns it into a draft and asks only for what is missing: cargo, tonnes, load port, discharge port, laycan.</li><li>Defaults fill the rest: contract terms from their pro forma, a ceiling from the index, ship size from the tonnage.</li><li>The cargo owner confirms. The cargo goes to every verified owner with a ship that fits.</li></ol>`],
+   ['Channels',`<ul><li><b>Web and app:</b> built.</li><li><b>Email address per company:</b> built in the prototype.</li><li><b>WhatsApp:</b> test by hand first, then build. Showing up as “Naupact” needs the WhatsApp Business Platform with an approved display name.</li></ul>`]],
+  qs:['Will cargo owners trust an assistant with their cargo orders?'],src:[]},
+ {id:'fleet',z:'line',x:9,y:31.5,w:13,d:7,h:6,st:'built',ph:1,t:'Ships in',s:'Fleet, open positions and live AIS',demo:'map',
+  what:'The ships that can lift the cargoes: verified ships on Naupact, plus every other ship seen on AIS as a lead.',
+  docs:[['The process',`<ol><li>An owner adds ships by IMO number; the particulars come in with them (size, gear, holds, draft, age).</li><li>The owner says where and when each ship opens, or lets Autopilot work within rules (floor rate, areas, dates).</li><li>Live AIS shows where ships really are. Ships not on Naupact show as “position only, not offered”, with an invite button. Naupact makes the contact, so nobody gets an owner’s details for free.</li></ol>`],
+   ['Limits today',`<p>AIS shows where a ship is, not its price or whether it is free. Ships only report the ETA of their current voyage, about a week ahead. The free feed used now mainly covers Finnish waters.</p>`]],
+  qs:[],src:['digi']},
+ {id:'match',z:'line',x:27,y:27,w:12,d:11,h:7,st:'built',ph:1,t:'Match',s:'Every verified owner whose ship fits',demo:'cargoes',
+  what:'Instead of a broker deciding which 8 owners hear about a cargo, every verified owner with a ship that fits can see it. Ships that don’t fit are filtered out automatically.',
+  docs:[['The fit check',`<p>Six checks on every ship against every cargo:</p><ul><li><b>Size:</b> tonnes against deadweight</li><li><b>Laycan:</b> can the ship be there in time</li><li><b>Gear:</b> cranes if the port needs them</li><li><b>Age:</b> against the charterer’s limit</li><li><b>Cubic:</b> does the cargo fit in the holds (light cargoes fill holds before weight)</li><li><b>Draft:</b> the loaded draft against the port’s limit</li></ul>`],
+   ['Ranking',`<p>Owners see cargoes ranked by what they would earn per day after voyage costs, because that is how owners compare. Charterers see ships ranked by fit, then by quality (RightShip score), then by distance.</p>`]],
+  qs:['Is “everyone who fits” too open for charterers who want discretion? Cargo details go only to verified owners whose ships fit.'],src:['pwc']},
+ {id:'tender',z:'line',x:43,y:27,w:12,d:11,h:7,st:'part',ph:1,t:'Tender & negotiate',s:'Sealed bids, firm offers, counters',demo:'tenders',
+  what:'Owners compete on price and quality; the cargo owner decides with a rule they set in advance.',
+  docs:[['The tender',`<ol><li>The cargo owner sets a hidden ceiling and an award rule: price, plus how much quality is worth to them (for example “up to $0.30/t more for a 5/5 RightShip ship”).</li><li>Owners bid sealed for about an hour, with a soft close. Every bid is a firm offer.</li><li>Naupact shows a quality-adjusted ranking. The cargo owner awards. If they skip the cheapest, they record why.</li><li>Losing owners are told why they lost (“you were $0.20 cheaper, the winner had 5/5”), so being a good ship pays.</li></ol>`],
+   ['One-to-one negotiation',`<p>Outside tenders, owners send firm offers and the sides counter field by field. Each counter shows exactly what changed. Counters can be typed in plain words to the assistant: “try 25.40”.</p>`],
+   ['Protection against abuse',`<ul><li>Ownership checks link related companies, so an owner can’t bid against itself or for the charterer.</li><li>Charterers can’t bid.</li><li>Walking away from a firm bid hurts the track record.</li><li>A full audit log of every bid.</li></ul>`]],
+  qs:['Will charterers really pay for quality? Today only 27% of charterers give better terms to better ships (RightShip).'],src:['bhp','splash']},
+ {id:'contract',z:'line',x:59,y:27,w:12,d:11,h:7,st:'built',ph:1,t:'Contract',s:'Pro forma + rider: only the exceptions get negotiated',demo:'contract',
+  what:'No two deals are alike, but most of the difference sits in a few clauses. Fix the frame once and negotiate only what differs.',
+  docs:[['The three layers',`<ol><li><b>Standard form:</b> GENCON, NORGRAIN or SYNACOMEX.</li><li><b>Main terms:</b> about 15 fields (cargo and tolerance, ports, laycan, freight, load and discharge rates, laytime basis, demurrage, address commission).</li><li><b>Rider clauses:</b> where deals really differ.</li></ol>`],
+   ['The process',`<ol><li>Each charterer sets a pro forma once: form, main terms and rider.</li><li>Every rider clause is compared with Naupact’s clause library and marked <i>Standard</i>, <i>Edited</i> or <i>Not in library</i>, with a word-by-word diff.</li><li>The assistant explains each deviation in plain words (“adds port congestion, so the owner carries the delay”). It is a reading aid, not legal advice.</li><li>Owners tick the clauses they want changed in their offer. A deal keeps the contract terms it started with.</li></ol>`],
+   ['Start where deals look most alike',`<p>Handysize and Supramax spot voyages carrying grain, fertiliser and steel, on GENCON. Leave project cargo and complex contracts of affreightment to brokers.</p>`]],
+  qs:['Can Naupact use BIMCO forms digitally, and on what licence?'],src:['pwc']},
+ {id:'bind',z:'line',x:75,y:27,w:12,d:11,h:7,st:'part',ph:1,t:'Confirm & fix',s:'PIN or Face ID on every binding step',demo:'deals',
+  what:'Nothing binds without the person who may sign. Fixing happens on one clear confirm screen, never by a reply in words.',
+  docs:[['Binding steps',`<p>Firm offer, counter, acceptance, lifting subjects, tender bid, award, payment, release, and approving an Autopilot bid. Each one shows a summary and needs a 6-digit PIN or Face ID (passkey).</p>`],
+   ['Rules',`<ul><li>Only verified signatories can confirm.</li><li>A reply in words never counts as yes.</li><li>Payment details are never sent or changed by email.</li><li>When a deal is fixed, the two links lock: the Naupact logo animation.</li></ul>`]],
+  qs:['A maritime lawyer must confirm what counts as acceptance.'],src:[]},
+ {id:'settle',z:'line',x:90,y:27,w:11,d:11,h:7,st:'part',ph:2,t:'Settle',s:'Escrow, laytime and demurrage, documents',demo:'deals',
+  what:'Brokers also do the work after the fixture. Naupact takes it on, so there is no reason to go back to email.',
+  docs:[['Money',`<ol><li>Freight is paid into escrow at a licensed bank or payment partner.</li><li>It is released against agreed events (bills of lading signed, discharge).</li><li>Naupact never holds the money itself.</li></ol>`],
+   ['Laytime and demurrage',`<ol><li>The statement of facts is uploaded, and the notice of readiness is checked against AIS.</li><li>Naupact calculates laytime and demurrage.</li><li>Both sides agree in Naupact. If they don’t, a neutral file is ready for LMAA small-claims arbitration.</li></ol>`],
+   ['Documents',`<p>Recap, charter party, escrow receipt, laytime statement and invoice go out by email as PDFs with a link to the deal, because shipping runs on email. Decisions stay inside Naupact.</p>`]],
+  qs:['Which bank or licensed payment provider can run escrow, and at what cost?'],src:[]},
+ // ---------- trust and support ----------
+ {id:'agent',z:'trust',x:13,y:47.5,w:16,d:9,h:5,st:'built',ph:1,t:'AI assistant',s:'Reads, drafts, chases. Never commits.',demo:'agent',
+  what:'AI takes most of a broker’s hours: the information work. It never takes the decisions or the trust.',
+  docs:[['What it does',`<ul><li>Reads cargo orders and position emails into structured drafts.</li><li>Matches, calculates voyage results and laytime.</li><li>Circulates, chases replies, brings back offers with fit checks.</li><li>Drafts offers, counters and recaps, and explains clauses.</li></ul>`],
+   ['What it never does',`<ul><li>Commit money or bind a deal: a person confirms with PIN or Face ID.</li><li>Decide who is trustworthy: verification does, with a person approving.</li><li>Use one side’s information to advise the other.</li></ul>`],
+   ['Why it matters',`<p>Brokers handle up to a thousand emails a day, and a cargo inquiry left unanswered for two hours is a missed fixture. That is the work AI does well.</p>`]],
+  qs:[],src:['braemar','kplerinbox']},
+ {id:'verification',z:'trust',x:46,y:47.5,w:34,d:10,h:3.5,st:'part',ph:1,t:'Verification & passport',s:'The foundation: checked once, trusted on every deal',demo:'passport',
+  what:'Trust is what a broker sells. Naupact makes it checkable: every company is verified once, with a source and a date for every check, and the result is reused on every deal.',
+  docs:[['What we check',`<ul><li>The company exists and is active (national register).</li><li>Who owns it, through any holding companies.</li><li>Who may sign for it (eID such as MitID Erhverv, or an ID check).</li><li>Email domain and phone number.</li><li>The bank account belongs to the company (EU Verification of Payee).</li><li>Sanctions, politically exposed people and adverse news.</li><li>P&I cover, and the right to offer a ship (registered or disponent owner).</li></ul>`],
+   ['Country playbooks',`<p>Every country is different. Each has a playbook naming the source for the company, owners, signers, bank and documents, and a level: standard or enhanced. Closed registries, such as the Marshall Islands, where owners aren’t public, trigger enhanced checks: certificate of good standing, certified registers from the registered agent, and a look through to the manager and owners.</p>`],
+   ['The passport and the live check',`<ul><li>Every check shows its source and date, and is re-run every night.</li><li>Anyone can check a company live on naupact.com, by ID or QR code. A screenshot of a badge can be faked; the live page can’t.</li><li>Documents are never public. A counterparty in a live deal can ask; the owner approves; the viewer gets a watermarked copy; every view is logged.</li><li>The AI agent gathers evidence and drafts requests. A person approves.</li></ul>`],
+   ['Onboarding in tiers',`<ol><li>The basics in about 10 minutes: enough to look around and bid.</li><li>Deeper checks before the first fixture.</li><li>Done once, reused with every counterparty.</li></ol><p>Today every company checks every counterparty itself, at an estimated $1,500–3,500 per counterparty.</p>`]],
+  qs:['Which KYC provider runs the real checks?','How fast can enhanced checks be done without losing the deal?'],src:['kyc','ofsi','club']},
+ {id:'track',z:'trust',x:81,y:47.5,w:15,d:9,h:5,st:'built',ph:1,t:'Track record',s:'Every fixture adds to the passport',demo:'passport',
+  what:'A broker remembers who behaved well. Naupact writes it down, for everyone.',
+  docs:[['What is recorded',`<ul><li>Number of fixtures on Naupact.</li><li>Ratings after each fixture: ship as described, on time, fair on claims.</li><li>Walking away from a firm bid, or a dispute that went to arbitration.</li></ul><p>The record feeds back into the passport and into ranking.</p>`]],
+  qs:[],src:[]},
+ // ---------- partners ----------
+ {id:'ais',z:'part',x:9,y:68,w:13,d:8,h:4,st:'built',ph:1,t:'AIS data',s:'Live ship positions',
+  what:'Where ships are, live. Used for ship leads, ETAs and checking the notice of readiness.',
+  docs:[['Now and next',`<p>Now: Fintraffic Digitraffic, free and open, mainly Finnish waters, relayed every hour into the site. Next: Danish and Norwegian sources and an IMO lookup so only real bulk carriers show.</p>`]],qs:[],src:['digi']},
+ {id:'rightship',z:'part',x:25,y:68,w:14,d:8,h:4,st:'plan',ph:2,t:'RightShip',s:'Ship safety scores, inspections, vetting',
+  what:'The standard most big dry bulk charterers use to vet ships. Its data would put a quality score next to every price on Naupact.',
+  docs:[['What RightShip does',`<ul><li><b>Safety Score 1–5</b> for each ship, from five years of incidents, port-state detentions, the manager’s record, class and flag.</li><li><b>Physical inspections</b> on board; the age that triggers an annual inspection is being lowered from 14 to 10 years.</li><li><b>Vetting</b> of one ship for one voyage: acceptable or unacceptable.</li><li><b>GHG Rating</b> A–E for emissions against similar ships.</li></ul><p>It is owned by big charterers: BHP, Cargill and Rio Tinto hold equal stakes, with Permira as a minority investor.</p>`],
+   ['The partnership idea',`<ol><li>Pull scores into Naupact by API, as Sea/ already does.</li><li>Show the score next to the price in every tender.</li><li>Charterers set how much quality is worth; Naupact ranks by that rule.</li><li>Pitch to RightShip: we bring your scores to the fixture desk of mid-size charterers, so good ships finally get paid for being good.</li></ol>`],
+   ['To check',`<ul><li>Licence: data may only be shown to users who subscribe to RightShip themselves.</li><li>Bias: owners must see their own score and how it is used.</li><li>They will want pilot users first.</li></ul>`]],
+  qs:['What does a data licence cost, and who pays it?'],src:['rsdry','rsscore','rsage','rsown','rssea']},
+ {id:'registers',z:'part',x:41,y:68,w:14,d:8,h:4,st:'plan',ph:2,t:'Registers & eID',s:'Company registers, signers, bank checks',
+  what:'The official sources behind the passport.',
+  docs:[['Sources',`<ul><li>National company registers (CVR in Denmark and equivalents).</li><li>Ownership registers, where open. Several EU countries closed theirs after a 2022 EU court ruling; Denmark kept its open.</li><li>eID for people who sign, such as MitID Erhverv.</li><li>Verification of Payee: name-and-IBAN check, mandatory in the eurozone since October 2025.</li><li>Equasis for ship data. It forbids automated collection, so it is checked by hand.</li></ul>`]],qs:[],src:[]},
+ {id:'sanctions',z:'part',x:57,y:68,w:14,d:8,h:4,st:'plan',ph:2,t:'Sanctions & credit',s:'Screening and credit data',
+  what:'Buy, don’t build: sanctions lists, adverse media and credit reports from specialists.',
+  docs:[['Options',`<ul><li>Sanctions and adverse media: providers such as LSEG World-Check, or maritime tools like Kpler, Windward and Pole Star.</li><li>Credit and payment behaviour: Seasearcher Counterparty Risk (Lloyd’s List Intelligence).</li></ul><p>Regulators expect everyone in the chain, brokers included, to show they checked.</p>`]],qs:['Which provider fits a small start-up budget?'],src:['kplerrc','seasearch','ofsi']},
+ {id:'escrow',z:'part',x:73,y:68,w:14,d:8,h:4,st:'open',ph:2,t:'Escrow bank',s:'A licensed partner holds the freight',
+  what:'Naupact never holds money. A licensed bank or payment institution holds freight in escrow and releases it on agreed events.',
+  docs:[['What we need',`<ul><li>An EU-licensed bank or payment institution.</li><li>Release on documents (bills of lading, discharge) confirmed in Naupact.</li><li>Fees that fit freight of $0.5–2m per voyage.</li></ul>`]],qs:['Which partner, and at what cost?'],src:[]},
+ {id:'bimco',z:'part',x:89,y:68,w:13,d:8,h:4,st:'plan',ph:2,t:'BIMCO forms',s:'GENCON and standard clauses',
+  what:'The industry’s standard contract forms and clauses (GENCON, CONWARTIME, Sanctions, ETS). The base of the clause library.',
+  docs:[['Use',`<p>Pro formas reference standard forms; the clause library holds Naupact’s short standard wording, linked to the BIMCO clause each one follows. BIMCO also warns owners about fake brokers offering cargoes that don’t exist.</p>`]],qs:['Licence for using BIMCO forms digitally.'],src:['bimco']},
+ // ---------- the business ----------
+ {id:'revenue',z:'biz',x:113,y:10,w:15,d:12,h:8,st:'open',ph:1,t:'Revenue model',s:'Open decision: subscription or fee',
+  what:'How Naupact earns money, without earning more when the freight rate goes up.',
+  docs:[['The options',`<ol><li><b>0.5% of freight, paid by the owner.</b> What the current plan and website say. Easy for small owners (pay only on a deal), but Naupact then earns more when rates are higher, which clashes with neutrality.</li><li><b>Subscription.</b> Lucas’s lean: members actually use it and don’t move deals off the platform. Harder to sell before there is liquidity.</li><li><b>A flat fee per fixture.</b> Neutral on price, pay only on a deal.</li></ol>`],
+   ['Size check (assumptions)',`<p>10 charterers × 30 cargoes = 300 fixtures a year × about $700,000 freight = about $210m. At 0.5% that is about $1m a year. Comparison: ShipLinker charges $1,000–3,000 per user per month.</p>`]],
+  qs:['Subscription, flat fee or percentage?','Do charterers pay too?','The website still says owners pay 0.5%: update it once decided.'],src:[]},
+ {id:'gtm',z:'biz',x:131,y:10,w:15,d:12,h:8,st:'plan',ph:1,t:'Go-to-market',s:'Route by route, from the Baltic',
+  what:'Uber didn’t launch everywhere; it launched city by city and made sure each city had enough drivers. Naupact launches route by route.',
+  docs:[['The first route',`<p>Handysize grain and fertiliser, Baltic and North Sea, dry bulk voyage charters only. Copenhagen base, repeat seasonal cargoes, live sanctions problems that make verification matter, and few enough players to fit in one spreadsheet.</p>`],
+   ['The steps',`<ol><li>Interview 10–15 cargo owners and shipowners, and 3 brokers, about their last fixture.</li><li>Sign a founding fleet of 10–15 small owners and 3–5 design-partner charterers.</li><li>Run the first tenders by hand behind the prototype (a concierge service).</li><li>When one route works, add the next: other cargoes in the region, then Black Sea and Mediterranean Handysize, then Supramax in the Atlantic.</li></ol>`],
+   ['Channels',`<p>CBS shipping network, lecturers and alumni; Zero-to-Demo AI build sprint, 5–6 December, with Antler; direct outreach to owners.</p>`]],
+  qs:['How many Handysize grain and fertiliser cargoes leave Baltic and North Sea ports each year?'],src:[]},
+ {id:'neutral',z:'biz',x:113,y:29,w:15,d:12,h:8,st:'open',ph:1,t:'Neutrality rules',s:'An exchange sets rules; a broker picks a side',
+  what:'The rules that keep Naupact from becoming a broker itself. Proposed, to be agreed.',
+  docs:[['Six rules',`<ol><li>No percentage of the freight: a subscription or a flat fee per fixture.</li><li>The agent is the user’s own tool and acts only within their limits.</li><li>Never use one side’s information to advise the other.</li><li>No human deal desk: we verify and support; we don’t push deals.</li><li>Owner and charterer sign with each other; Naupact never holds the freight.</li><li>Brokers are welcome, as verified users.</li></ol>`],
+   ['The test for every feature',`<ul><li>Do we earn more if the rate goes up?</li><li>Do we know something one side doesn’t, and act on it?</li><li>Would anyone blame Naupact for the price?</li></ul><p>A yes to any of them is a step towards becoming a broker. The trap: when offers are few, it is tempting to start phoning owners yourself.</p>`]],
+  qs:['Rule 1 depends on the revenue decision.'],src:[]},
+ {id:'competition',z:'biz',x:131,y:29,w:15,d:12,h:8,st:'plan',ph:1,t:'Competition',s:'Sea/, ShipLinker, inbox tools, own tenders',
+  what:'Many tried; none combines verified members, open competition and settlement for dry bulk voyage charters.',
+  docs:[['Who is out there',`<ul><li><b>Sea/</b> (Clarksons, the largest broker): fixing software used by big charterers; Vale runs all its fixtures through it. It keeps brokers central.</li><li><b>ShipLinker</b> (Singapore, Antler-backed): AI matching, zero brokerage, $1,000–3,000 per user per month; no tenders, verification or escrow shown.</li><li><b>Kpler, Shipfix:</b> organise the inbox you already have; they don’t close deals.</li><li><b>BHP’s own tenders:</b> one big charterer, its own vetted owners.</li><li><b>History:</b> about 35 dot-com platforms pitched “save the 1.25%” and none took off. LevelSeas spent $43.5m and closed in 2002.</li></ul>`],
+   ['Our line',`<p>“They organise your inbox. Naupact is the market.” And: BHP’s e-auction, for everyone else.</p>`]],
+  qs:[],src:['sea','seatw','pwc','bhp']},
+ {id:'risks',z:'biz',x:113,y:48,w:15,d:12,h:8,st:'plan',ph:1,t:'Risks',s:'Leakage, chicken-and-egg, trust',
+  what:'What could kill it, and the answer to each.',
+  docs:[['The big ones',`<ul><li><b>Chicken and egg:</b> cargoes and ships must show up together. Answer: one route at a time, founding fleet, concierge tenders, be useful before the market is liquid (passport, estimator, AIS leads).</li><li><b>Leakage:</b> after meeting on Naupact, parties fix the next deal by email. Answer: be useful on every deal (tender, verification, contract, escrow, laytime).</li><li><b>No proven demand:</b> every assumption so far comes from articles. Answer: interviews before more building.</li><li><b>Owners dislike reverse auctions:</b> sealed bids, “tender”, quality rewarded, open-ship mode.</li><li><b>Regulation:</b> escrow via a licensed partner, real KYC provider, legal review of terms and acceptance.</li></ul>`]],
+  qs:[],src:[]},
+ {id:'costs',z:'biz',x:131,y:48,w:15,d:12,h:8,st:'plan',ph:1,t:'Costs & funding',s:'Almost nothing until a real fixture',
+  what:'Spend only after the market says yes. Figures are rough estimates.',
+  docs:[['By phase',`<ol><li><b>Validation (0–3 months):</b> interviews, concierge tenders, company registration, an hour with a maritime lawyer. DKK 0–25k.</li><li><b>Minimum product (3–5 charterers):</b> a technical co-founder building with AI tools, AIS feed, KYC and sanctions provider, escrow partner, legal review, insurance. €30–80k.</li><li><b>Company:</b> 2–3 developers and one person on sales and onboarding. €400–600k a year.</li></ol><p>Funding: pre-seed funds such as Antler, Innovation Fund Denmark, CBS start-up programmes.</p>`]],
+  qs:[],src:[]},
+ {id:'evidence',z:'biz',x:113,y:67,w:15,d:12,h:8,st:'part',ph:1,t:'Evidence so far',s:'What research says, and what it doesn’t',
+  what:'The pain is real but spread thin. The reason to switch is trust and time, not the 1.25% fee.',
+  docs:[['The pain',`<ul><li>Commission: 1.25% per broker; 2.5% address commission plus 1.25% brokerage makes 3.75%, paid by the owner and priced into the rate.</li><li>Email: up to a thousand emails a day per broker.</li><li>Fraud: fake brokers offering cargoes that don’t exist.</li><li>Due diligence: $1,500–3,500 per counterparty, repeated by everyone.</li></ul>`],
+   ['The doubts',`<ul><li>About 35 platforms pitched saving the commission; none took off.</li><li>Today’s marketplaces cover roughly 2–4% of the open fleet; brokers’ share is steady.</li><li>Charterers who fix rarely are told to use a broker.</li></ul>`],
+   ['What works',`<p>Big charterers going direct with a vetted pool: BHP’s first e-auction had 13 invited owners placing more than 50 bids in an hour.</p>`],
+   ['Still unanswered',`<p>Do small and mid-size cargo owners feel enough pain to switch? No public survey answers it. Ask about their last fixture: how long, how many emails, what went wrong, who checked the counterparty.</p>`]],
+  qs:[],src:['handy','vsb','braemar','bimco','kyc','pwc','bhp']},
+ {id:'roadmap',z:'biz',x:131,y:67,w:15,d:12,h:8,st:'plan',ph:1,t:'Roadmap',s:'Three phases, each ending in a gate',
+  what:'Each phase ends in a gate. The second gate, a real cargo fixed through Naupact, is the day it becomes a product.',
+  docs:[['Phase 1 · Validation (now)',`<ul><li>10–15 interviews with cargo owners and shipowners, plus 3 brokers.</li><li>Zero-to-Demo, 5–6 December: build the assistant from scratch, pitch to Antler.</li><li>WhatsApp tested by hand.</li><li>Neutrality rules and the revenue model decided.</li></ul><p><b>Gate 1:</b> half the interviewees say they would try it on their next cargo.</p>`],
+   ['Phase 2 · Minimum product',`<ul><li>Founding fleet and 3–5 design-partner charterers.</li><li>First tenders run by hand.</li><li>Real KYC and sanctions provider, escrow partner, legal review, RightShip data.</li></ul><p><b>Gate 2:</b> a real cargo fixed through Naupact.</p>`],
+   ['Phase 3 · Company',`<ul><li>A small team, the next routes, pre-seed funding.</li></ul>`]],
+  qs:[],src:[]}];
+const BPE=[
+ ['charterers','cargo','flow','send cargo orders'],['owners','fleet','flow','add ships and open positions'],['charterers','agent','flow','message or email the assistant'],
+ ['agent','cargo','flow','turns orders into drafts'],['cargo','match','flow','cargo goes to ships that fit'],['fleet','match','flow','ships that fit'],
+ ['match','tender','flow','fitting verified owners bid'],['tender','contract','flow','award on the pro forma'],['contract','bind','flow','terms agreed'],
+ ['bind','settle','flow','fixed: money and paperwork'],['settle','track','flow','the result is recorded'],['track','verification','trust','feeds the passport'],
+ ['verification','match','trust','only verified companies see cargoes'],['verification','bind','trust','only verified signers can fix'],
+ ['agent','tender','flow','brings offers, drafts counters'],['brokers','tender','flow','act openly for a client'],
+ ['ais','fleet','data','positions and ETAs'],['rightship','match','data','safety scores beside the price'],['registers','verification','data','official sources'],
+ ['sanctions','verification','data','screening and credit'],['escrow','settle','data','holds the freight'],['bimco','contract','data','standard forms and clauses'],
+ ['gtm','charterers','biz','who we win first'],['gtm','owners','biz','founding fleet'],['revenue','bind','biz','earns when a deal is fixed'],
+ ['neutral','tender','biz','rules for the market'],['evidence','gtm','biz','what interviews must prove'],['roadmap','gtm','biz','phases and gates'],
+ ['competition','revenue','biz','pricing against alternatives'],['risks','roadmap','biz','risks shape the gates'],['costs','roadmap','biz','spend per phase']];
+const BPTOUR=['charterers','cargo','agent','match','fleet','tender','contract','bind','settle','track','verification','rightship','revenue','neutral','gtm','roadmap'];
+
+// ---- business plan view ----
+const BPC={th:-0.16,p:0.56,zs:1,wx:70,wy:37,zoom:1,mode:'legs',sel:null,hov:null,tour:-1,flat:false,anim:0};
+const bpNode=id=>BPN.find(n=>n.id===id);
+const BPTOP={cust:'#c6d4ea',line:'#9fc6e0',trust:'#ebbcc4',part:'#d3d3d0',biz:'#e0d1af'};
+function bpMix(h,w){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return`rgb(${Math.round(r+(255-r)*w)},${Math.round(g+(255-g)*w)},${Math.round(b+(255-b)*w)})`}
+function bpShade(h,f){const n=parseInt(h.slice(1),16);return`rgb(${Math.round((n>>16)*f)},${Math.round(((n>>8)&255)*f)},${Math.round((n&255)*f)})`}
+function bpHex(c){if(c[0]==='#')return c;const m=c.match(/\d+/g);return'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('')}
+function bpTopCol(n){if(BPC.mode==='status')return bpMix(BPST[n.st][1],.45);if(BPC.mode==='road')return bpMix(BPPH[n.ph][1],.5);return BPTOP[n.z]}
+function vPlan(id){BPC.sel=id&&bpNode(id)?id:null;
+  const groups=BPZ.map(z=>({z,ns:BPN.filter(n=>n.z===z.id)}));
+  return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><a href="#welcome">Home</a><a href="#plan" aria-current="page">Business plan</a><a href="#home">Demo</a></nav>
+<a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
+<div class="nx-right"><a class="nx-pill line" href="#home">Open the demo</a></div></div></header>
+<div class="bp">
+<section class="bp-intro"><p class="bp-kick">Business plan · ${new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p>
+<h1>The whole business, seen from above</h1>
+<p class="bp-core"><b>Trust is what brokers sell. Naupact checks it once and lets the whole market compete.</b> Cargo owners fix dry bulk ships directly with verified owners: every company is checked with sources, every owner whose ship fits can offer, and the deal is contracted, confirmed and settled in one place.</p>
+<p class="bp-how">Read it like a factory floor. A cargo travels along <b>the fixture line</b> from left to right. <b>Trust and support</b> lies underneath it, <b>partners</b> feed in from outside, and <b>the business</b> stands to the right. Click any block to open its documents. Drag to move, and turn the floor with the arrows.</p></section>
+<div class="bp-bar" role="toolbar" aria-label="Map controls">
+<div class="bp-seg" role="group" aria-label="Colour by"><button data-bp="mode" data-v="legs" class="on">Legs</button><button data-bp="mode" data-v="status">Status</button><button data-bp="mode" data-v="road">Roadmap</button></div>
+<div class="bp-ctl"><button data-bp="rot" data-v="-1" aria-label="Turn left">⟲</button><button data-bp="rot" data-v="1" aria-label="Turn right">⟳</button><button data-bp="zoom" data-v="-1" aria-label="Zoom out">−</button><button data-bp="zoom" data-v="1" aria-label="Zoom in">+</button><button data-bp="flat" aria-pressed="false">Top view</button><button data-bp="reset">Reset</button></div>
+<button class="bp-tourbtn" data-bp="tour">Follow a cargo →</button></div>
+<div class="bp-mapwrap"><div class="bp-stage" id="bpStage"><svg id="bpSvg" role="img" aria-label="Map of the Naupact business"></svg><div class="bp-legend" id="bpLegend"></div></div><aside class="bp-panel" id="bpPanel" aria-live="polite" hidden></aside></div>
+<section class="bp-doc"><h2>The plan, leg by leg</h2><p class="bp-how">The same plan as a list. Every card opens its documents on the map.</p>
+${groups.map(g=>`<div class="bp-grp"><h3><i style="background:${BPTOP[g.z.id]}"></i>${esc(g.z.t)}</h3><div class="bp-cards">${g.ns.map(n=>`<button class="bp-card" data-bp="open" data-v="${n.id}"><span class="bp-st" style="--c:${BPST[n.st][1]}">${BPST[n.st][0]}</span><b>${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></div>`).join('')}
+<p class="bp-foot">Status reflects the prototype at lucfbuch.github.io/naupact, with fictional companies and simulated checks. Figures marked as assumptions are not market data. Nothing here is legal or financial advice.</p></section></div>`}
+let BPW=0,BPH=0,BPDRAG=null,BPPTR=new Map();
+const bpHome=()=>BPW&&BPW<700?{wx:46,wy:33,zoom:1.75}:{wx:70,wy:37,zoom:1},bpP=()=>BPW&&BPW<700?.8:.56;
+function bpProj(x,y,z){const c=Math.cos(BPC.th),s=Math.sin(BPC.th),dx=x-70,dy=y-38;const xr=dx*c-dy*s,yr=dx*s+dy*c;return[xr,yr*BPC.p-z*BPC.zs*.62]}
+function bpFit(){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const z of BPZ)for(const[x,y]of[[z.x0,z.y0],[z.x1,z.y0],[z.x0,z.y1],[z.x1,z.y1]]){const[u,v]=bpProj(x,y,0);a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v-10);d=Math.max(d,v)}
+  const pad=BPW<700?18:46;return Math.min((BPW-pad*2)/(b-a),(BPH-pad*2-20)/(d-c))}
+function bpScr(){const k=bpFit()*BPC.zoom,[cx,cy]=bpProj(BPC.wx,BPC.wy,0);return(x,y,z)=>{const[u,v]=bpProj(x,y,z);return[BPW/2+(u-cx)*k,BPH/2+(v-cy)*k]}}
+function bpDraw(){const svg=$('#bpSvg'),st=$('#bpStage');if(!svg||!st)return;BPW=st.clientWidth;BPH=st.clientHeight;svg.setAttribute('viewBox',`0 0 ${BPW} ${BPH}`);
+  const S_=bpScr(),pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),sel=BPC.sel,hov=BPC.hov;
+  const near=new Set();if(sel){near.add(sel);for(const[a,b]of BPE){if(a===sel)near.add(b);if(b===sel)near.add(a)}}
+  let o='';
+  // wall around Naupact itself
+  const wall=[[-2.5,-2.5],[98.5,-2.5],[98.5,57.5],[-2.5,57.5]].map(([x,y])=>S_(x,y,0));
+  o+=`<polygon points="${pts(wall)}" class="bp-wall"/>`;
+  for(const z of BPZ){const q=[[z.x0,z.y0],[z.x1,z.y0],[z.x1,z.y1],[z.x0,z.y1]].map(([x,y])=>S_(x,y,0));o+=`<polygon points="${pts(q)}" fill="${z.c}" stroke="${bpShade(z.c,.86)}" stroke-width="1"/>`}
+    // edges on the floor
+  const EC={flow:'#14181f',trust:'#d0313f',data:'#1f86bb',biz:'#9a8556'};
+  for(const[a,b,ty]of BPE){const A=bpNode(a),B=bpNode(b),p1=S_(A.x,A.y,.2),p2=S_(B.x,B.y,.2),on=sel&&(a===sel||b===sel),dim=sel&&!on;
+    o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-e bp-${ty}${on?' on':''}" stroke="${EC[ty]}" opacity="${dim?.12:on?1:.55}"/>`;
+    if(ty==='flow'||on)o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-run" stroke="${on?EC[ty]:'#fff'}" opacity="${dim?0:on?1:.9}"/>`}
+  // blocks, far to near
+  const c=Math.cos(BPC.th),s=Math.sin(BPC.th);
+  const order=[...BPN].sort((A,B)=>((A.x-70)*s+(A.y-38)*c)-((B.x-70)*s+(B.y-38)*c));
+  const labels=[];
+  for(const n of order){const lift=(hov===n.id||sel===n.id)?1.6:0,h=n.h+lift,x0=n.x-n.w/2,x1=n.x+n.w/2,y0=n.y-n.d/2,y1=n.y+n.d/2;
+    const top=bpTopCol(n),hx=bpHex(top),dim=sel&&!near.has(n.id);
+    const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],B_=C.map(([x,y])=>S_(x,y,lift*.0)),T=C.map(([x,y])=>S_(x,y,h));
+    let g='';
+    for(let i=0;i<4;i++){const j=(i+1)%4,f=[B_[i],B_[j],T[j],T[i]];const ar=(f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[2][0]-f[0][0])*(f[1][1]-f[0][1]);if(ar<=0)continue;
+      g+=`<polygon points="${pts(f)}" fill="${bpShade(hx,i%2?.74:.86)}"/>`}
+    g+=`<polygon points="${pts(T)}" fill="${top}" class="bp-top${sel===n.id?' sel':''}"/>`;
+    if(n.st==='built'||n.st==='part'){const sc=S_(n.x+n.w/2-1.6,n.y-n.d/2+1.6,h);g+=`<circle cx="${sc[0].toFixed(1)}" cy="${sc[1].toFixed(1)}" r="3.2" fill="${BPST[n.st][1]}"/>`}
+    o+=`<g class="bp-n${dim?' dim':''}" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}: ${esc(n.s)}">${g}</g>`;
+    const tp=S_(n.x,n.y,h);labels.push({n,x:tp[0],y:tp[1]-10,dim})}
+  for(const z of BPZ){const[lx,ly]=S_(z.x0+.6,z.y1+1.9,0);o+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="bp-zl">${esc(z.t.toUpperCase())}</text>`}
+  {const[lx,ly]=S_(-2.5,-2.5,0);o+=`<text x="${lx.toFixed(1)}" y="${(ly-6).toFixed(1)}" class="bp-zl bp-wl">NAUPACT · INSIDE THE WALL</text>`}
+  // labels with simple collision push
+  const fs=BPW<700?11:13,show2=BPC.zoom>=(BPW<700?2.4:1.5);
+  for(const L of labels){L.w=Math.max(L.n.t.length*fs*.58+22,show2?Math.min(L.n.s.length*fs*.5,220):0);L.h=show2?fs*2.6:fs*1.75;L.y0=L.y}
+  const ZP={line:0,trust:1,cust:2,part:3,biz:4},small=BPW<700;
+  if(small){labels.sort((a,b)=>(b.n.id===sel)-(a.n.id===sel)||(b.n.id===hov)-(a.n.id===hov)||ZP[a.n.z]-ZP[b.n.z]);
+    const kept=[];for(const L of labels){if(L.x<-20||L.x>BPW+20||L.y<-10||L.y>BPH+10){L.hide=1;continue}if(kept.some(B=>Math.abs(L.x-B.x)<(L.w+B.w)/2+3&&Math.abs(L.y-B.y)<(L.h+B.h)/2+2))L.hide=1;else kept.push(L)}}
+  else{labels.sort((a,b)=>b.y-a.y);
+  for(let i=0;i<labels.length;i++)for(let k=0;k<6;k++){let moved=false;for(let j=0;j<i;j++){const A=labels[i],B=labels[j];if(Math.abs(A.x-B.x)<(A.w+B.w)/2+4&&Math.abs(A.y-B.y)<(A.h+B.h)/2+2){A.y=B.y-(A.h+B.h)/2-3;moved=true}}if(!moved)break}}
+  for(const L of labels){if(L.hide)continue;const n=L.n,dim=L.dim;
+    if(L.y0-L.y>6)o+=`<line x1="${L.x.toFixed(1)}" y1="${(L.y+L.h/2-4).toFixed(1)}" x2="${L.x.toFixed(1)}" y2="${(L.y0+8).toFixed(1)}" class="bp-lead" opacity="${dim?.15:.7}"/>`;
+    o+=`<g class="bp-lab${dim?' dim':''}" data-n="${n.id}" transform="translate(${L.x.toFixed(1)},${L.y.toFixed(1)})"><rect x="${(-L.w/2).toFixed(1)}" y="${(-L.h/2).toFixed(1)}" width="${L.w.toFixed(1)}" height="${L.h.toFixed(1)}" rx="6" class="bp-lb${BPC.sel===n.id?' sel':''}"/>
+<circle cx="${(-L.w/2+10).toFixed(1)}" cy="${show2?(-fs*.55).toFixed(1):0}" r="3.5" fill="${BPST[n.st][1]}"/><text x="${(-L.w/2+19).toFixed(1)}" y="${show2?(-fs*.55+fs*.36).toFixed(1):(fs*.36).toFixed(1)}" class="bp-lt" style="font-size:${fs}px">${esc(n.t)}</text>${show2?`<text x="${(-L.w/2+10).toFixed(1)}" y="${(fs*.95).toFixed(1)}" class="bp-ls" style="font-size:${fs*.82}px">${esc(n.s.length>40?n.s.slice(0,38)+'…':n.s)}</text>`:''}</g>`}
+  svg.innerHTML=o;
+  const lg=$('#bpLegend');if(lg)lg.innerHTML=BPC.mode==='status'?Object.values(BPST).map(([t,c])=>`<span><i style="background:${bpMix(c,.45)};border-color:${c}"></i>${t}</span>`).join(''):BPC.mode==='road'?Object.values(BPPH).map(([t,c])=>`<span><i style="background:${bpMix(c,.5)};border-color:${c}"></i>${t}</span>`).join(''):
+    `${[['#14181f','','Fixture flow'],['#d0313f','','Trust'],['#1f86bb','5 4','Data from partners'],['#9a8556','2 4','Business']].map(([c,d,t])=>`<span><svg width="24" height="8" aria-hidden="true"><line x1="2" y1="4" x2="22" y2="4" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${d}"/></svg>${t}</span>`).join('')}<span><i style="background:#1f9d63;border-radius:50%;border:0"></i>Built in prototype</span>`}
+function bpAnim(to,ms=650,cb){if(reduced())ms=0;const fr={th:BPC.th,p:BPC.p,zs:BPC.zs,wx:BPC.wx,wy:BPC.wy,zoom:BPC.zoom},t0=performance.now(),id=++BPC.anim;
+  const step=t=>{if(id!==BPC.anim)return;const q=ms?Math.min(1,(t-t0)/ms):1,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;for(const k in to)BPC[k]=fr[k]+(to[k]-fr[k])*e;bpDraw();if(q<1)requestAnimationFrame(step);else if(cb)cb()};requestAnimationFrame(step)}
+function bpFocus(id){const n=bpNode(id);if(!n)return;const wide=BPW>=900;
+  // keep the block left of the panel on wide screens
+  const z=wide?1.65:2.5;let wx=n.x,wy=n.y;
+  if(wide){const k=bpFit()*z,shift=210/k,c=Math.cos(BPC.th),s=Math.sin(BPC.th);wx+=shift*c;wy+=-shift*s}
+  bpAnim({wx,wy,zoom:z})}
+function bpOpen(id,scroll){BPC.sel=id;BPC.hov=null;const n=bpNode(id);if(!n)return;bpPanel();bpFocus(id);
+  if(location.hash!=='#plan-'+id)history.replaceState(null,'','#plan-'+id);
+  if(scroll){const el=BPW<900?$('#bpPanel'):$('#bpStage');el&&el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:BPW<900?'start':'center'})}}
+function bpClose(){BPC.sel=null;BPC.tour=-1;const p=$('#bpPanel');if(p){p.hidden=true;p.innerHTML=''}history.replaceState(null,'','#plan');bpAnim(bpHome())}
+function bpPanel(){const p=$('#bpPanel'),n=bpNode(BPC.sel);if(!p||!n)return;const z=BPZ.find(z=>z.id===n.z);
+  const links=BPE.filter(([a,b])=>a===n.id||b===n.id).map(([a,b,ty,l])=>{const o=a===n.id?b:a,on=bpNode(o);return`<li><button data-bp="open" data-v="${o}"><span class="bp-dir">${a===n.id?'→':'←'}</span><b>${esc(on.t)}</b><span>${esc(l)}</span></button></li>`}).join('');
+  const t=BPC.tour;
+  p.innerHTML=`<div class="bp-ph"><span class="bp-zone">${esc(z.t)}</span><button class="bp-x" data-bp="close" aria-label="Close">×</button></div>
+<h2>${esc(n.t)}</h2><p class="bp-sub">${esc(n.s)}</p>
+<div class="bp-chips"><span class="bp-st" style="--c:${BPST[n.st][1]}">${BPST[n.st][0]}</span><span class="bp-st" style="--c:${BPPH[n.ph][1]}">${BPPH[n.ph][0]}</span></div>
+<p class="bp-what">${esc(n.what)}</p>
+${n.demo?`<a class="bp-demo" href="#${n.demo}">See it in the demo →</a>`:''}
+<h3 class="bp-h">Documents</h3>${n.docs.map(([h,b],i)=>`<details class="bp-docd"${i===0?' open':''}><summary>${esc(h)}</summary><div>${b}</div></details>`).join('')}
+${n.qs.length?`<h3 class="bp-h">Open questions</h3><ul class="bp-qs">${n.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}
+${links?`<h3 class="bp-h">Connected to</h3><ul class="bp-links">${links}</ul>`:''}
+${n.src.length?`<h3 class="bp-h">Sources</h3><ul class="bp-src">${n.src.map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ul>`:''}
+${t>=0?`<div class="bp-tournav"><button data-bp="tprev" ${t===0?'disabled':''}>← Back</button><span>Step ${t+1} of ${BPTOUR.length}</span><button data-bp="tnext" class="go">${t===BPTOUR.length-1?'Finish':'Next →'}</button></div>`:''}`;
+  p.hidden=false;p.scrollTop=0}
+function planMount(){const st=$('#bpStage'),svg=$('#bpSvg');if(!st)return;
+  for(const b of document.querySelectorAll('[data-bp="mode"]'))b.classList.toggle('on',b.dataset.v===BPC.mode);
+  const fb=$('[data-bp="flat"]');if(fb)fb.setAttribute('aria-pressed',BPC.flat);
+  BPW=st.clientWidth;if(!BPC.intro){Object.assign(BPC,bpHome());if(!BPC.flat)BPC.p=bpP()}bpDraw();
+  if(BPC.sel){bpPanel();bpFocus(BPC.sel)}else if(!reduced()&&!BPC.intro){BPC.intro=1;const th=BPC.th,zm=BPC.zoom;BPC.th=th+.9;BPC.zoom=zm*.82;bpDraw();bpAnim({th,zoom:zm},1500)}
+  svg.addEventListener('pointerdown',e=>{BPPTR.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);
+    const g=e.target.closest('[data-n]');BPDRAG={x:e.clientX,y:e.clientY,n:g&&g.dataset.n,moved:false,d0:null,z0:BPC.zoom}});
+  svg.addEventListener('pointermove',e=>{if(!BPDRAG){const g=e.target.closest('[data-n]'),h=g?g.dataset.n:null;if(h!==BPC.hov){BPC.hov=h;svg.style.cursor=h?'pointer':'grab';bpDraw()}return}
+    if(BPPTR.has(e.pointerId))BPPTR.set(e.pointerId,[e.clientX,e.clientY]);
+    if(BPPTR.size===2){const[a,b]=[...BPPTR.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!BPDRAG.d0)BPDRAG.d0=d;BPC.zoom=Math.max(.6,Math.min(3.2,BPDRAG.z0*d/BPDRAG.d0));BPDRAG.moved=true;BPC.anim++;bpDraw();return}
+    const dx=e.clientX-BPDRAG.x,dy=e.clientY-BPDRAG.y;if(!BPDRAG.moved&&Math.hypot(dx,dy)<5)return;BPDRAG.moved=true;BPDRAG.x=e.clientX;BPDRAG.y=e.clientY;BPC.anim++;
+    const k=bpFit()*BPC.zoom,xr=-dx/k,yr=-dy/k/BPC.p,c=Math.cos(BPC.th),s=Math.sin(BPC.th);BPC.wx+=xr*c+yr*s;BPC.wy+=-xr*s+yr*c;svg.style.cursor='grabbing';bpDraw()});
+  const up=e=>{BPPTR.delete(e.pointerId);if(!BPDRAG)return;const d=BPDRAG;if(BPPTR.size===0)BPDRAG=null;svg.style.cursor='grab';if(!d.moved){if(d.n)bpOpen(d.n);else if(BPC.sel)bpClose()}};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('pointerleave',()=>{if(BPC.hov&&!BPDRAG){BPC.hov=null;bpDraw()}});
+  svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();BPC.anim++;BPC.zoom=Math.max(.6,Math.min(3.2,BPC.zoom*Math.exp(-e.deltaY*.01)));bpDraw()},{passive:false});
+  svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bpOpen(g.dataset.n)}});
+  new ResizeObserver(()=>bpDraw()).observe(st)}
+function bpAct(t){const a=t.dataset.bp,v=t.dataset.v;
+  if(a==='mode'){BPC.mode=v;for(const b of document.querySelectorAll('[data-bp="mode"]'))b.classList.toggle('on',b.dataset.v===v);bpDraw()}
+  if(a==='rot')bpAnim({th:BPC.th+(+v)*.38},500);
+  if(a==='zoom')bpAnim({zoom:Math.max(.6,Math.min(3.2,BPC.zoom*(+v>0?1.35:1/1.35)))},350);
+  if(a==='flat'){BPC.flat=!BPC.flat;t.setAttribute('aria-pressed',BPC.flat);t.textContent=BPC.flat?'3D view':'Top view';bpAnim(BPC.flat?{p:1,zs:0,th:0}:{p:bpP(),zs:1,th:-.16},700)}
+  if(a==='reset'){BPC.flat=false;const fb=$('[data-bp="flat"]');if(fb){fb.textContent='Top view';fb.setAttribute('aria-pressed','false')}BPC.sel=null;BPC.tour=-1;const p=$('#bpPanel');if(p)p.hidden=true;history.replaceState(null,'','#plan');bpAnim({th:-.16,p:bpP(),zs:1,...bpHome()},700)}
+  if(a==='open'){BPC.tour=-1;bpOpen(v,!t.closest('#bpPanel'))}
+  if(a==='close')bpClose();
+  if(a==='tour'){BPC.tour=0;bpOpen(BPTOUR[0],true)}
+  if(a==='tnext'){if(BPC.tour>=BPTOUR.length-1){bpClose();return}BPC.tour++;bpOpen(BPTOUR[BPC.tour])}
+  if(a==='tprev'&&BPC.tour>0){BPC.tour--;bpOpen(BPTOUR[BPC.tour])}}
+
+function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.view='welcome';else if(h==='welcome'||VIEWS.some(([k])=>k===h)||/^(deal|member|tender|msg|verify|contract|plan)-[a-z0-9-]+$/i.test(h)||h==='plan')S.view=h;
+  if(S.me==='admin'&&!ADMINV.includes(S.view)&&S.view!=='welcome'&&!S.view.startsWith('plan')&&!S.view.startsWith('member-')&&!S.view.startsWith('verify-'))S.view='home';
   if(S.me!=='admin'&&S.view==='admin')S.view='home';
   {const[v0,i0]=S.view.split('-');if((v0==='deal'||v0==='msg')&&i0)markSeen(deal(i0))}
-  renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome');$('#app').classList.toggle('full',v==='map'||v==='welcome');
+  renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome'||v==='plan');$('#app').classList.toggle('full',v==='map'||v==='welcome'||v==='plan');
   const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin,contract:()=>vContract()}[v];
-  $('#app').innerHTML=(v==='verify'?vVerify(id):v==='contract'&&id?vContract(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
-  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}save()}
+  $('#app').innerHTML=(v==='plan'?vPlan(id):v==='verify'?vVerify(id):v==='contract'&&id?vContract(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'||v==='plan'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
+  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}if(v==='plan')planMount();save()}
 function go(v){S.view=v;if(location.hash.slice(1)!==v){location.hash=v}else{render();window.scrollTo(0,0)}}
 // modals
 // ---- assistant: send or forward orders like to a broker; nothing binding without the PIN
@@ -2505,7 +2921,7 @@ function suggest(d){const l=last(d),sh=ship(d.ship),cg=cargo(d.cargo),b=bench(sh
   const dem=Math.round(((mine?mine.dem:l.dem)+l.dem)/2/500)*500;
   return{rate,dem,why:`Splits the gap between ${mine?'your last offer':'your target'} ($${anchor.toFixed(2)}) and theirs ($${l.rate.toFixed(2)})${b?`, pulled towards the Naupact average of $${b.toFixed(2)}/t`:''}. Demurrage meets in the middle.`}}
 // events
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;const d=t.dataset.deal&&deal(t.dataset.deal);
+document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]');if(b){bpAct(b);return}}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;const d=t.dataset.deal&&deal(t.dataset.deal);
   if(a!=='fp')e.preventDefault();
   if(a==='close'){close();BIND=null;render()}
   if(a==='demotog'){const b=t.closest('.demobox'),o=!b.classList.contains('open');b.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
@@ -2604,6 +3020,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='reset'){clearInterval(AP.timer);for(const k in TS)clearInterval(TS[k]);TS={};TF=null;AP={me:null,state:'idle',runs:[]};MAPSEL=null;MAPCAM=null;S=seed();F.region='';F.q='';F.kind='all';go('home');toast('Demo reset')}
 });
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&BPC.sel&&S.view.startsWith('plan')&&!$('#modal.on'))bpClose()});
 document.addEventListener('keydown',e=>{if(e.target.id==='agentq'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
 document.addEventListener('change',e=>{const el=e.target,k=el.dataset&&el.dataset.fk;if(!k)return;const f=fState(k);f[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();const r=$('#mres');if(r&&!r.hidden){r.hidden=true;return}if(MAPSEL)unpick()}});
