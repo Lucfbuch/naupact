@@ -594,7 +594,7 @@ body:not(.lp) .gmap{height:100vh}
 .bp-legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid;display:inline-block}
 .bp-legend .ln{width:18px;height:3px;border-radius:2px;display:inline-block}
 .bp-legend .ln.dsh{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 9px)}
-.bp-panel{position:absolute;top:14px;right:14px;bottom:14px;width:min(420px,44%);overflow:auto;background:#fff;border:1px solid #dfe3e8;border-radius:16px;box-shadow:0 18px 40px rgba(20,24,31,.16);padding:20px 22px 22px;overscroll-behavior:contain}
+.bp-panel{position:absolute;top:14px;right:14px;bottom:14px;width:min(400px,42%);overflow:auto;background:#fff;border:1px solid #dfe3e8;border-radius:16px;box-shadow:0 18px 40px rgba(20,24,31,.16);padding:20px 22px 22px;overscroll-behavior:contain}
 .bp-ph{display:flex;justify-content:space-between;align-items:center}
 .bp-zone{font:600 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5d6673}
 .bp-x{width:40px;height:40px;border-radius:50%;border:1.5px solid #d5dae1;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#14181f}
@@ -646,6 +646,21 @@ body:not(.lp) .gmap{height:100vh}
 .bp-intro{padding-top:28px}
 }
 @media(prefers-reduced-motion:reduce){.bp-run{animation:none}}
+.bp-plat{stroke:rgba(20,24,31,.18);stroke-width:1;cursor:pointer;transition:filter .15s}
+.bp-plat.hov{stroke:#14181f;stroke-width:2}.bp-plat.cur{cursor:default}
+.bp-pl{transition:opacity .25s}.bp-pl.dim,.bp-zt.dim{opacity:.35}.bp-pl.dim .bp-plat,.bp-n.dim{cursor:pointer}
+.bp-arrow{fill:#14181f;opacity:.82;pointer-events:none}
+.bp-al rect{fill:#fff;stroke:#14181f;stroke-width:1.2}.bp-al text{font-family:Inter,sans-serif;font-weight:500;fill:#14181f}.bp-al{pointer-events:none}
+.bp-zt{cursor:pointer}.bp-zn{font-family:Archivo,Inter,sans-serif;font-weight:700;fill:#14181f;paint-order:stroke;stroke:#f4f6f8;stroke-width:5px;stroke-linejoin:round}
+.bp-zc{font-family:Inter,sans-serif;font-weight:600;fill:#1f86bb}.bp-zs{font:500 13px Inter,sans-serif;fill:#4a5260;paint-order:stroke;stroke:#f4f6f8;stroke-width:4px;stroke-linejoin:round}
+.bp-crumb{position:absolute;top:12px;left:14px;z-index:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100% - 28px);font:500 14px/1 Inter,sans-serif;color:#5d6673;background:rgba(255,255,255,.92);border:1px solid #e1e4e9;border-radius:999px;padding:5px 8px}
+.bp-crumb button{border:0;background:none;font:600 14px/1 Inter,sans-serif;color:#1f86bb;padding:8px 8px;border-radius:999px;cursor:pointer;min-height:34px}
+.bp-crumb button[aria-current]{color:#14181f;cursor:default}
+.bp-crumb b{font-weight:600;color:#14181f;padding:0 6px}
+.bp-crumb em{font-style:normal;color:#5d6673;padding:0 8px 0 2px}
+.bp-no{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#14181f;color:#fff;font:700 17px/1 Archivo,Inter,sans-serif;margin-right:10px;vertical-align:4px}
+.bp-back{border:0;background:none;padding:6px 0;cursor:pointer;color:#1f86bb;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bp-grp h3 small{font:400 14px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#6a7380;margin-left:6px}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -2552,15 +2567,28 @@ const BPE=[
  ['competition','revenue','biz','pricing against alternatives'],['risks','roadmap','biz','risks shape the gates'],['costs','roadmap','biz','spend per phase']];
 const BPTOUR=['charterers','cargo','agent','match','fleet','tender','contract','bind','settle','track','verification','rightship','revenue','neutral','gtm','roadmap'];
 
-// ---- business plan view ----
-const BPC={th:-0.16,p:0.56,zs:1,wx:70,wy:37,zoom:1,mode:'legs',sel:null,hov:null,tour:-1,flat:false,anim:0};
-const bpNode=id=>BPN.find(n=>n.id===id);
-const BPTOP={cust:'#c6d4ea',line:'#9fc6e0',trust:'#ebbcc4',part:'#d3d3d0',biz:'#e0d1af'};
+// ---- business plan view: overview of legs, click in for parts, click a part for documents ----
+const BPPOS={charterers:[13,7,6],owners:[37,7,6],brokers:[70,7,4.5],cargo:[9,26.5,4.5],fleet:[9,35.5,4.5],match:[27,31,5],tender:[43,31,5],contract:[59,31,5],bind:[75,31,5],settle:[90,31,5],
+ agent:[13,54,4],verification:[46,54,3],track:[81,54,4],ais:[9,75,3],rightship:[25,75,3],registers:[41,75,3],sanctions:[57,75,3],escrow:[73,75,3],bimco:[89,75,3],
+ revenue:[117,11,5],gtm:[135,11,5],neutral:[117,31,5],competition:[135,31,5],risks:[117,51,5],costs:[135,51,5],evidence:[117,71,5],roadmap:[135,71,5]};
+const BPCX=59,BPCY=34;
+for(const n of BPN){const p=BPPOS[n.id];if(p){n.x=p[0];n.y=p[1];n.h=p[2]}}
+const BPNO={cargo:1,fleet:1,match:2,tender:3,contract:4,bind:5,settle:6};
+Object.assign(BPZ.find(z=>z.id==='cust'),{x0:-26,y0:0,x1:96,y1:14,s:'Who it’s for',what:'Cargo owners bring the cargoes, shipowners bring the ships. Brokers may join, but only as verified users acting openly for a client.'});
+Object.assign(BPZ.find(z=>z.id==='line'),{x0:-26,y0:22,x1:96,y1:40,s:'From cargo order to settled money',what:'Every deal passes the same six stations. This is the work a broker does today, done in one place: a cargo comes in, meets the ships that fit, owners compete, the contract is agreed, the deal is confirmed and the money and paperwork are settled.'});
+Object.assign(BPZ.find(z=>z.id==='trust'),{x0:-26,y0:48,x1:96,y1:60,t:'Trust and support',s:'What every step stands on',what:'Verification makes strangers safe to trade with. The track record remembers how everyone behaved. The AI assistant does the paperwork. Brokers sell trust; here it is built into the floor.'});
+Object.assign(BPZ.find(z=>z.id==='part'),{t:'Partners',x0:-26,y0:68,x1:96,y1:82,s:'What Naupact buys instead of builds',what:'Data, money handling and standard contracts come from specialists. Naupact connects them; it never holds the money itself.'});
+Object.assign(BPZ.find(z=>z.id==='biz'),{x0:108,y0:-15,x1:144,y1:82,s:'Money, launch, rules and risks',what:'How Naupact earns money without taking a side, which route it wins first, what could kill it, what it costs, and what the evidence says so far.'});
+const BPARROWS=[[[25,14.6],[25,21.4],'cargoes and ships'],[[48,47.4],[48,40.6],'only verified companies can trade'],[[87,40.6],[87,47.4],'every fixture adds to the record'],[[48,67.4],[48,60.6],'data, money, contract forms'],[[107.4,31],[96.6,31],'rules, pricing, launch plan']];
+const BPC={th:-.12,p:.66,zs:1,wx:59,wy:34,zoom:1,mode:'legs',leg:null,sel:null,hov:null,tour:-1,flat:false,anim:0};
+const bpNode=id=>BPN.find(n=>n.id===id),bpZone=id=>BPZ.find(z=>z.id===id);
+const BPTOP={cust:'#b9cbe6',line:'#8ebfe0',trust:'#e9b3bd',part:'#cfcfcb',biz:'#dcc89c'};
+const PLAT=1.3;
 function bpMix(h,w){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return`rgb(${Math.round(r+(255-r)*w)},${Math.round(g+(255-g)*w)},${Math.round(b+(255-b)*w)})`}
 function bpShade(h,f){const n=parseInt(h.slice(1),16);return`rgb(${Math.round((n>>16)*f)},${Math.round(((n>>8)&255)*f)},${Math.round((n&255)*f)})`}
 function bpHex(c){if(c[0]==='#')return c;const m=c.match(/\d+/g);return'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('')}
-function bpTopCol(n){if(BPC.mode==='status')return bpMix(BPST[n.st][1],.45);if(BPC.mode==='road')return bpMix(BPPH[n.ph][1],.5);return BPTOP[n.z]}
-function vPlan(id){BPC.sel=id&&bpNode(id)?id:null;
+function bpTopCol(n){if(BPC.mode==='status')return bpMix(BPST[n.st][1],.4);if(BPC.mode==='road')return bpMix(BPPH[n.ph][1],.45);return BPTOP[n.z]}
+function vPlan(id){BPC.sel=id&&bpNode(id)?id:null;BPC.leg=BPC.sel?bpNode(id).z:(id&&bpZone(id)?id:null);
   const groups=BPZ.map(z=>({z,ns:BPN.filter(n=>n.z===z.id)}));
   return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><a href="#welcome">Home</a><a href="#plan" aria-current="page">Business plan</a><a href="#home">Demo</a></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
@@ -2569,84 +2597,92 @@ function vPlan(id){BPC.sel=id&&bpNode(id)?id:null;
 <section class="bp-intro"><p class="bp-kick">Business plan · ${new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p>
 <h1>The whole business, seen from above</h1>
 <p class="bp-core"><b>Trust is what brokers sell. Naupact checks it once and lets the whole market compete.</b> Cargo owners fix dry bulk ships directly with verified owners: every company is checked with sources, every owner whose ship fits can offer, and the deal is contracted, confirmed and settled in one place.</p>
-<p class="bp-how">Read it like a factory floor. A cargo travels along <b>the fixture line</b> from left to right. <b>Trust and support</b> lies underneath it, <b>partners</b> feed in from outside, and <b>the business</b> stands to the right. Click any block to open its documents. Drag to move, and turn the floor with the arrows.</p></section>
+<p class="bp-how">From above you see the five legs of the business. <b>Click a leg</b> to go inside and see its parts. <b>Click a part</b> to read how it works.</p></section>
 <div class="bp-bar" role="toolbar" aria-label="Map controls">
 <div class="bp-seg" role="group" aria-label="Colour by"><button data-bp="mode" data-v="legs" class="on">Legs</button><button data-bp="mode" data-v="status">Status</button><button data-bp="mode" data-v="road">Roadmap</button></div>
-<div class="bp-ctl"><button data-bp="rot" data-v="-1" aria-label="Turn left">⟲</button><button data-bp="rot" data-v="1" aria-label="Turn right">⟳</button><button data-bp="zoom" data-v="-1" aria-label="Zoom out">−</button><button data-bp="zoom" data-v="1" aria-label="Zoom in">+</button><button data-bp="flat" aria-pressed="false">Top view</button><button data-bp="reset">Reset</button></div>
+<div class="bp-ctl"><button data-bp="rot" data-v="-1" aria-label="Turn left">⟲</button><button data-bp="rot" data-v="1" aria-label="Turn right">⟳</button><button data-bp="flat" aria-pressed="false">Top view</button></div>
 <button class="bp-tourbtn" data-bp="tour">Follow a cargo →</button></div>
-<div class="bp-mapwrap"><div class="bp-stage" id="bpStage"><svg id="bpSvg" role="img" aria-label="Map of the Naupact business"></svg><div class="bp-legend" id="bpLegend"></div></div><aside class="bp-panel" id="bpPanel" aria-live="polite" hidden></aside></div>
+<div class="bp-mapwrap"><div class="bp-stage" id="bpStage"><nav class="bp-crumb" id="bpCrumb" aria-label="Where you are"></nav><svg id="bpSvg" role="img" aria-label="Map of the Naupact business"></svg><div class="bp-legend" id="bpLegend"></div></div><aside class="bp-panel" id="bpPanel" aria-live="polite" hidden></aside></div>
 <section class="bp-doc"><h2>The plan, leg by leg</h2><p class="bp-how">The same plan as a list. Every card opens its documents on the map.</p>
-${groups.map(g=>`<div class="bp-grp"><h3><i style="background:${BPTOP[g.z.id]}"></i>${esc(g.z.t)}</h3><div class="bp-cards">${g.ns.map(n=>`<button class="bp-card" data-bp="open" data-v="${n.id}"><span class="bp-st" style="--c:${BPST[n.st][1]}">${BPST[n.st][0]}</span><b>${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></div>`).join('')}
+${groups.map(g=>`<div class="bp-grp"><h3><i style="background:${BPTOP[g.z.id]}"></i>${esc(g.z.t)}<small>${esc(g.z.s)}</small></h3><div class="bp-cards">${g.ns.map(n=>`<button class="bp-card" data-bp="open" data-v="${n.id}"><span class="bp-st" style="--c:${BPST[n.st][1]}">${BPST[n.st][0]}</span><b>${BPNO[n.id]?BPNO[n.id]+' · ':''}${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></div>`).join('')}
 <p class="bp-foot">Status reflects the prototype at lucfbuch.github.io/naupact, with fictional companies and simulated checks. Figures marked as assumptions are not market data. Nothing here is legal or financial advice.</p></section></div>`}
 let BPW=0,BPH=0,BPDRAG=null,BPPTR=new Map();
-const bpHome=()=>BPW&&BPW<700?{wx:46,wy:33,zoom:1.75}:{wx:70,wy:37,zoom:1},bpP=()=>BPW&&BPW<700?.8:.56;
-function bpProj(x,y,z){const c=Math.cos(BPC.th),s=Math.sin(BPC.th),dx=x-70,dy=y-38;const xr=dx*c-dy*s,yr=dx*s+dy*c;return[xr,yr*BPC.p-z*BPC.zs*.62]}
-function bpFit(){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const z of BPZ)for(const[x,y]of[[z.x0,z.y0],[z.x1,z.y0],[z.x0,z.y1],[z.x1,z.y1]]){const[u,v]=bpProj(x,y,0);a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v-10);d=Math.max(d,v)}
-  const pad=BPW<700?18:46;return Math.min((BPW-pad*2)/(b-a),(BPH-pad*2-20)/(d-c))}
-function bpScr(){const k=bpFit()*BPC.zoom,[cx,cy]=bpProj(BPC.wx,BPC.wy,0);return(x,y,z)=>{const[u,v]=bpProj(x,y,z);return[BPW/2+(u-cx)*k,BPH/2+(v-cy)*k]}}
+const bpSmall=()=>BPW&&BPW<700,bpP=()=>bpSmall()?.82:.66;
+function bpProj(x,y,z){const c=Math.cos(BPC.th),s=Math.sin(BPC.th),dx=x-BPCX,dy=y-BPCY;const xr=dx*c-dy*s,yr=dx*s+dy*c;return[xr,yr*BPC.p-z*BPC.zs*.6]}
+function bpBox(zs){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const z of zs)for(const[x,y]of[[z.x0,z.y0],[z.x1,z.y0],[z.x0,z.y1],[z.x1,z.y1]]){for(const h of[0,8]){const[u,v]=bpProj(x,y,h);a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v);d=Math.max(d,v)}}return[a,b,c,d+4]}
+function bpFit(){const[a,b,c,d]=bpBox(BPZ),pad=bpSmall()?14:40;return Math.min((BPW-pad*2)/(b-a),(BPH-pad*2-30)/(d-c))}
+function bpView(leg){// camera that frames the whole floor, or one leg (left of the panel on wide screens)
+  if(!leg)return bpSmall()?{wx:30,wy:41,zoom:1.5}:{wx:59,wy:34,zoom:1};
+  const z=bpZone(leg),wide=BPW>=900,f=bpFit(),core={x0:z.id==='biz'?z.x0:z.x0+24,x1:z.x1,y0:z.id==='biz'?z.y0+12:z.y0,y1:z.y1},[a,b,c,d]=bpBox([core]);const aw=BPW-(wide?440:28),ah=BPH-(bpSmall()?70:110);
+  const zoom=Math.min(aw/((b-a)*f),ah/((d-c)*f),4.2);let wx=(core.x0+core.x1)/2,wy=(core.y0+core.y1)/2;
+  if(wide){const k=f*zoom,sh=205/k,co=Math.cos(BPC.th),si=Math.sin(BPC.th);wx+=sh*co;wy+=-sh*si}return{wx,wy,zoom}}
+function bpScr(){const k=bpFit()*BPC.zoom,[cx,cy]=bpProj(BPC.wx,BPC.wy,0);return(x,y,z)=>{const[u,v]=bpProj(x,y,z);return[BPW/2+(u-cx)*k,BPH/2+(v-cy)*k+(bpSmall()?0:10)]}}
 function bpDraw(){const svg=$('#bpSvg'),st=$('#bpStage');if(!svg||!st)return;BPW=st.clientWidth;BPH=st.clientHeight;svg.setAttribute('viewBox',`0 0 ${BPW} ${BPH}`);
-  const S_=bpScr(),pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),sel=BPC.sel,hov=BPC.hov;
-  const near=new Set();if(sel){near.add(sel);for(const[a,b]of BPE){if(a===sel)near.add(b);if(b===sel)near.add(a)}}
+  const S_=bpScr(),P=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),leg=BPC.leg,sel=BPC.sel,hov=BPC.hov,small=bpSmall();
+  const c=Math.cos(BPC.th),s=Math.sin(BPC.th),depth=(x,y)=>(x-BPCX)*s+(y-BPCY)*c;
   let o='';
-  // wall around Naupact itself
-  const wall=[[-2.5,-2.5],[98.5,-2.5],[98.5,57.5],[-2.5,57.5]].map(([x,y])=>S_(x,y,0));
-  o+=`<polygon points="${pts(wall)}" class="bp-wall"/>`;
-  for(const z of BPZ){const q=[[z.x0,z.y0],[z.x1,z.y0],[z.x1,z.y1],[z.x0,z.y1]].map(([x,y])=>S_(x,y,0));o+=`<polygon points="${pts(q)}" fill="${z.c}" stroke="${bpShade(z.c,.86)}" stroke-width="1"/>`}
-    // edges on the floor
+  // platforms
+  const zs=[...BPZ].sort((A,B)=>depth((A.x0+A.x1)/2,(A.y0+A.y1)/2)-depth((B.x0+B.x1)/2,(B.y0+B.y1)/2));
+  for(const z of zs){const C=[[z.x0,z.y0],[z.x1,z.y0],[z.x1,z.y1],[z.x0,z.y1]],B_=C.map(([x,y])=>S_(x,y,0)),T=C.map(([x,y])=>S_(x,y,PLAT)),dim=leg&&leg!==z.id,on=!leg&&hov==='leg:'+z.id;
+    let g='';for(let i=0;i<4;i++){const j=(i+1)%4,f=[B_[i],B_[j],T[j],T[i]];const ar=(f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[2][0]-f[0][0])*(f[1][1]-f[0][1]);if(ar>0)g+=`<polygon points="${P(f)}" fill="${bpShade(bpHex(z.c),.8)}"/>`}
+    g+=`<polygon points="${P(T)}" fill="${z.c}" class="bp-plat${on?' hov':''}${leg===z.id?' cur':''}"/>`;
+    o+=`<g class="bp-pl${dim?' dim':''}" data-leg="${z.id}"${leg===z.id?'':` tabindex="0" role="button" aria-label="Open ${esc(z.t)}"`}>${g}</g>`}
+  // overview arrows between legs
+  if(!leg)for(const[[x1,y1],[x2,y2],lab]of BPARROWS){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,w=1.3,hw=2.9,hl=2.6,bx=x2-ux*hl,by=y2-uy*hl;
+    const poly=[[x1+nx*w,y1+ny*w],[bx+nx*w,by+ny*w],[bx+nx*hw,by+ny*hw],[x2,y2],[bx-nx*hw,by-ny*hw],[bx-nx*w,by-ny*w],[x1-nx*w,y1-ny*w]].map(([x,y])=>S_(x,y,PLAT));
+    o+=`<polygon points="${P(poly)}" class="bp-arrow"/>`}
+  // edges inside the open leg
   const EC={flow:'#14181f',trust:'#d0313f',data:'#1f86bb',biz:'#9a8556'};
-  for(const[a,b,ty]of BPE){const A=bpNode(a),B=bpNode(b),p1=S_(A.x,A.y,.2),p2=S_(B.x,B.y,.2),on=sel&&(a===sel||b===sel),dim=sel&&!on;
-    o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-e bp-${ty}${on?' on':''}" stroke="${EC[ty]}" opacity="${dim?.12:on?1:.55}"/>`;
-    if(ty==='flow'||on)o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-run" stroke="${on?EC[ty]:'#fff'}" opacity="${dim?0:on?1:.9}"/>`}
-  // blocks, far to near
-  const c=Math.cos(BPC.th),s=Math.sin(BPC.th);
-  const order=[...BPN].sort((A,B)=>((A.x-70)*s+(A.y-38)*c)-((B.x-70)*s+(B.y-38)*c));
-  const labels=[];
-  for(const n of order){const lift=(hov===n.id||sel===n.id)?1.6:0,h=n.h+lift,x0=n.x-n.w/2,x1=n.x+n.w/2,y0=n.y-n.d/2,y1=n.y+n.d/2;
-    const top=bpTopCol(n),hx=bpHex(top),dim=sel&&!near.has(n.id);
-    const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],B_=C.map(([x,y])=>S_(x,y,lift*.0)),T=C.map(([x,y])=>S_(x,y,h));
-    let g='';
-    for(let i=0;i<4;i++){const j=(i+1)%4,f=[B_[i],B_[j],T[j],T[i]];const ar=(f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[2][0]-f[0][0])*(f[1][1]-f[0][1]);if(ar<=0)continue;
-      g+=`<polygon points="${pts(f)}" fill="${bpShade(hx,i%2?.74:.86)}"/>`}
-    g+=`<polygon points="${pts(T)}" fill="${top}" class="bp-top${sel===n.id?' sel':''}"/>`;
-    if(n.st==='built'||n.st==='part'){const sc=S_(n.x+n.w/2-1.6,n.y-n.d/2+1.6,h);g+=`<circle cx="${sc[0].toFixed(1)}" cy="${sc[1].toFixed(1)}" r="3.2" fill="${BPST[n.st][1]}"/>`}
-    o+=`<g class="bp-n${dim?' dim':''}" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}: ${esc(n.s)}">${g}</g>`;
-    const tp=S_(n.x,n.y,h);labels.push({n,x:tp[0],y:tp[1]-10,dim})}
-  for(const z of BPZ){const[lx,ly]=S_(z.x0+.6,z.y1+1.9,0);o+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="bp-zl">${esc(z.t.toUpperCase())}</text>`}
-  {const[lx,ly]=S_(-2.5,-2.5,0);o+=`<text x="${lx.toFixed(1)}" y="${(ly-6).toFixed(1)}" class="bp-zl bp-wl">NAUPACT · INSIDE THE WALL</text>`}
-  // labels with simple collision push
-  const fs=BPW<700?11:13,show2=BPC.zoom>=(BPW<700?2.4:1.5);
-  for(const L of labels){L.w=Math.max(L.n.t.length*fs*.58+22,show2?Math.min(L.n.s.length*fs*.5,220):0);L.h=show2?fs*2.6:fs*1.75;L.y0=L.y}
-  const ZP={line:0,trust:1,cust:2,part:3,biz:4},small=BPW<700;
-  if(small){labels.sort((a,b)=>(b.n.id===sel)-(a.n.id===sel)||(b.n.id===hov)-(a.n.id===hov)||ZP[a.n.z]-ZP[b.n.z]);
-    const kept=[];for(const L of labels){if(L.x<-20||L.x>BPW+20||L.y<-10||L.y>BPH+10){L.hide=1;continue}if(kept.some(B=>Math.abs(L.x-B.x)<(L.w+B.w)/2+3&&Math.abs(L.y-B.y)<(L.h+B.h)/2+2))L.hide=1;else kept.push(L)}}
-  else{labels.sort((a,b)=>b.y-a.y);
-  for(let i=0;i<labels.length;i++)for(let k=0;k<6;k++){let moved=false;for(let j=0;j<i;j++){const A=labels[i],B=labels[j];if(Math.abs(A.x-B.x)<(A.w+B.w)/2+4&&Math.abs(A.y-B.y)<(A.h+B.h)/2+2){A.y=B.y-(A.h+B.h)/2-3;moved=true}}if(!moved)break}}
-  for(const L of labels){if(L.hide)continue;const n=L.n,dim=L.dim;
-    if(L.y0-L.y>6)o+=`<line x1="${L.x.toFixed(1)}" y1="${(L.y+L.h/2-4).toFixed(1)}" x2="${L.x.toFixed(1)}" y2="${(L.y0+8).toFixed(1)}" class="bp-lead" opacity="${dim?.15:.7}"/>`;
-    o+=`<g class="bp-lab${dim?' dim':''}" data-n="${n.id}" transform="translate(${L.x.toFixed(1)},${L.y.toFixed(1)})"><rect x="${(-L.w/2).toFixed(1)}" y="${(-L.h/2).toFixed(1)}" width="${L.w.toFixed(1)}" height="${L.h.toFixed(1)}" rx="6" class="bp-lb${BPC.sel===n.id?' sel':''}"/>
-<circle cx="${(-L.w/2+10).toFixed(1)}" cy="${show2?(-fs*.55).toFixed(1):0}" r="3.5" fill="${BPST[n.st][1]}"/><text x="${(-L.w/2+19).toFixed(1)}" y="${show2?(-fs*.55+fs*.36).toFixed(1):(fs*.36).toFixed(1)}" class="bp-lt" style="font-size:${fs}px">${esc(n.t)}</text>${show2?`<text x="${(-L.w/2+10).toFixed(1)}" y="${(fs*.95).toFixed(1)}" class="bp-ls" style="font-size:${fs*.82}px">${esc(n.s.length>40?n.s.slice(0,38)+'…':n.s)}</text>`:''}</g>`}
+  if(leg)for(const[a,b,ty]of BPE){const A=bpNode(a),B=bpNode(b);if(A.z!==leg||B.z!==leg)continue;const on=sel&&(a===sel||b===sel),p1=S_(A.x,A.y,PLAT+.1),p2=S_(B.x,B.y,PLAT+.1);
+    o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-e bp-${ty}${on?' on':''}" stroke="${EC[ty]}" opacity="${sel&&!on?.25:.85}"/><line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" class="bp-run" stroke="#fff"/>`}
+  // blocks
+  const order=[...BPN].sort((A,B)=>depth(A.x,A.y)-depth(B.x,B.y)),labels=[];
+  for(const n of order){const inleg=leg===n.z,lift=inleg&&(hov===n.id||sel===n.id)?1.2:0,h=(leg&&!inleg?n.h*.6:n.h)+lift,x0=n.x-n.w/2,x1=n.x+n.w/2,y0=n.y-n.d/2,y1=n.y+n.d/2;
+    const top=bpTopCol(n),hx=bpHex(top),dim=leg&&!inleg;
+    const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],B_=C.map(([x,y])=>S_(x,y,PLAT)),T=C.map(([x,y])=>S_(x,y,PLAT+h));let g='';
+    for(let i=0;i<4;i++){const j=(i+1)%4,f=[B_[i],B_[j],T[j],T[i]];const ar=(f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[2][0]-f[0][0])*(f[1][1]-f[0][1]);if(ar>0)g+=`<polygon points="${P(f)}" fill="${bpShade(hx,i%2?.76:.88)}"/>`}
+    g+=`<polygon points="${P(T)}" fill="${top}" class="bp-top${sel===n.id?' sel':''}"/>`;
+    o+=inleg?`<g class="bp-n" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}: ${esc(n.s)}">${g}</g>`:`<g class="bp-n${dim?' dim':''}" data-leg="${n.z}">${g}</g>`;
+    if(inleg){const tp=S_(n.x,n.y,PLAT+h);labels.push({n,x:tp[0],y:tp[1]-6})}}
+  // arrow labels (overview) and leg names
+  if(!leg&&!small)for(const[[x1,y1],[x2,y2],lab]of BPARROWS){const side=Math.abs(x2-x1)>Math.abs(y2-y1);const[mx,my]=S_((x1+x2)/2,(y1+y2)/2+(side?5.5:0),PLAT);const ls=side?lab.split(', ').map((t,i,a)=>t+(i<a.length-1?',':'')):[lab],fz=small?10.5:12,w=Math.max(...ls.map(t=>t.length))*fz*.55+18,hh=ls.length*fz*1.25+8;
+    o+=`<g class="bp-al" transform="translate(${mx.toFixed(1)},${my.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="${(-hh/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="10"/>${ls.map((t,i)=>`<text text-anchor="middle" y="${(-hh/2+4+fz*(i+1)*1.18).toFixed(1)}" style="font-size:${fz}px">${esc(t)}</text>`).join('')}</g>`}
+  const kz=bpFit()*BPC.zoom;
+  for(const z of BPZ){const isB=z.id==='biz',[lx,ly]=isB?S_(z.x0+1.6,z.y0+2.6,PLAT):S_(z.x0+1.6,(z.y0+z.y1)/2-1.2,PLAT),dim=leg&&leg!==z.id;
+    const big=Math.max(11,Math.min(22,kz*2.6)),sub=Math.max(10,Math.min(14,kz*1.75)),maxc=Math.max(12,Math.floor((isB?30:44)*kz/sub));
+    const words=z.s.split(' '),ls=[];let cur='';for(const w of words){if((cur+' '+w).trim().length>maxc&&cur){ls.push(cur);cur=w}else cur=(cur+' '+w).trim()}ls.push(cur);
+    const ns=BPN.filter(n=>n.z===z.id).length,cnt=z.id==='line'?'6 steps':ns+' parts';
+    o+=`<g class="bp-zt${dim?' dim':''}" data-leg="${z.id}" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)})"><text class="bp-zn" style="font-size:${big}px">${esc(z.t)}</text>${big>13?ls.slice(0,2).map((t,i)=>`<text class="bp-zs" style="font-size:${sub}px" y="${(big*.5+sub*1.25*(i+1)).toFixed(1)}">${esc(t)}</text>`).join('')+`<text class="bp-zc" style="font-size:${sub}px" y="${(big*.5+sub*1.25*(Math.min(ls.length,2)+1)+4).toFixed(1)}">${leg===z.id?'You are here':cnt+' · open →'}</text>`:''}</g>`}
+  // part labels inside the open leg
+  const fs=small?11:13.5;
+  for(const L of labels){const n=L.n,t=(BPNO[n.id]?BPNO[n.id]+' · ':'')+n.t;L.w=t.length*fs*.6+26;L.h=fs*1.9}
+  labels.sort((a,b)=>b.y-a.y);
+  for(let i=0;i<labels.length;i++)for(let k=0;k<6;k++){let mv=false;for(let j=0;j<i;j++){const A=labels[i],B=labels[j];if(Math.abs(A.x-B.x)<(A.w+B.w)/2+4&&Math.abs(A.y-B.y)<(A.h+B.h)/2+2){A.y=B.y-(A.h+B.h)/2-3;mv=true}}if(!mv)break}
+  for(const L of labels){const n=L.n,t=(BPNO[n.id]?BPNO[n.id]+' · ':'')+n.t;
+    o+=`<g class="bp-lab" data-n="${n.id}" transform="translate(${L.x.toFixed(1)},${L.y.toFixed(1)})"><rect x="${(-L.w/2).toFixed(1)}" y="${(-L.h/2).toFixed(1)}" width="${L.w.toFixed(1)}" height="${L.h.toFixed(1)}" rx="8" class="bp-lb${sel===n.id?' sel':''}"/><circle cx="${(-L.w/2+12).toFixed(1)}" cy="0" r="4" fill="${BPST[n.st][1]}"/><text x="${(-L.w/2+22).toFixed(1)}" y="${(fs*.36).toFixed(1)}" class="bp-lt" style="font-size:${fs}px">${esc(t)}</text></g>`}
   svg.innerHTML=o;
-  const lg=$('#bpLegend');if(lg)lg.innerHTML=BPC.mode==='status'?Object.values(BPST).map(([t,c])=>`<span><i style="background:${bpMix(c,.45)};border-color:${c}"></i>${t}</span>`).join(''):BPC.mode==='road'?Object.values(BPPH).map(([t,c])=>`<span><i style="background:${bpMix(c,.5)};border-color:${c}"></i>${t}</span>`).join(''):
-    `${[['#14181f','','Fixture flow'],['#d0313f','','Trust'],['#1f86bb','5 4','Data from partners'],['#9a8556','2 4','Business']].map(([c,d,t])=>`<span><svg width="24" height="8" aria-hidden="true"><line x1="2" y1="4" x2="22" y2="4" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${d}"/></svg>${t}</span>`).join('')}<span><i style="background:#1f9d63;border-radius:50%;border:0"></i>Built in prototype</span>`}
-function bpAnim(to,ms=650,cb){if(reduced())ms=0;const fr={th:BPC.th,p:BPC.p,zs:BPC.zs,wx:BPC.wx,wy:BPC.wy,zoom:BPC.zoom},t0=performance.now(),id=++BPC.anim;
+  const cr=$('#bpCrumb');if(cr){const z=leg&&bpZone(leg),n=sel&&bpNode(sel);cr.innerHTML=`<button data-bp="home" ${!leg?'aria-current="page"':''}>Overview</button>${z?`<span>›</span><button data-bp="leg" data-v="${z.id}" ${!n?'aria-current="page"':''}>${esc(z.t)}</button>`:''}${n?`<span>›</span><b>${esc(n.t)}</b>`:''}${!leg?`<em>Click a leg to go inside</em>`:''}`}
+  const lg=$('#bpLegend');if(lg)lg.innerHTML=BPC.mode==='status'?Object.values(BPST).map(([t,c])=>`<span><i style="background:${bpMix(c,.4)};border-color:${c}"></i>${t}</span>`).join(''):BPC.mode==='road'?Object.values(BPPH).map(([t,c])=>`<span><i style="background:${bpMix(c,.45)};border-color:${c}"></i>${t}</span>`).join(''):leg?
+    [['#14181f','','Flow'],['#d0313f','','Trust'],['#1f86bb','5 4','Data'],['#9a8556','2 4','Business']].map(([c,d,t])=>`<span><svg width="24" height="8" aria-hidden="true"><line x1="2" y1="4" x2="22" y2="4" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${d}"/></svg>${t}</span>`).join(''):`<span>Colour shows the leg. Switch to Status or Roadmap above.</span>`}
+function bpAnim(to,ms=700,cb){if(reduced())ms=0;const fr={};for(const k in to)fr[k]=BPC[k];const t0=performance.now(),id=++BPC.anim;
   const step=t=>{if(id!==BPC.anim)return;const q=ms?Math.min(1,(t-t0)/ms):1,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;for(const k in to)BPC[k]=fr[k]+(to[k]-fr[k])*e;bpDraw();if(q<1)requestAnimationFrame(step);else if(cb)cb()};requestAnimationFrame(step)}
-function bpFocus(id){const n=bpNode(id);if(!n)return;const wide=BPW>=900;
-  // keep the block left of the panel on wide screens
-  const z=wide?1.65:2.5;let wx=n.x,wy=n.y;
-  if(wide){const k=bpFit()*z,shift=210/k,c=Math.cos(BPC.th),s=Math.sin(BPC.th);wx+=shift*c;wy+=-shift*s}
-  bpAnim({wx,wy,zoom:z})}
-function bpOpen(id,scroll){BPC.sel=id;BPC.hov=null;const n=bpNode(id);if(!n)return;bpPanel();bpFocus(id);
-  if(location.hash!=='#plan-'+id)history.replaceState(null,'','#plan-'+id);
-  if(scroll){const el=BPW<900?$('#bpPanel'):$('#bpStage');el&&el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:BPW<900?'start':'center'})}}
-function bpClose(){BPC.sel=null;BPC.tour=-1;const p=$('#bpPanel');if(p){p.hidden=true;p.innerHTML=''}history.replaceState(null,'','#plan');bpAnim(bpHome())}
-function bpPanel(){const p=$('#bpPanel'),n=bpNode(BPC.sel);if(!p||!n)return;const z=BPZ.find(z=>z.id===n.z);
+function bpHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}
+function bpGoLeg(id,scroll){BPC.leg=id;BPC.sel=null;BPC.hov=null;bpLegPanel();bpAnim(bpView(id));bpHash('plan-'+id);if(scroll)bpScroll()}
+function bpOpen(id,scroll){const n=bpNode(id);if(!n)return;const moved=BPC.leg!==n.z;BPC.leg=n.z;BPC.sel=id;BPC.hov=null;bpPanel();if(moved)bpAnim(bpView(n.z));else bpDraw();bpHash('plan-'+id);if(scroll)bpScroll()}
+function bpScroll(){const el=BPW<900?$('#bpPanel'):$('#bpStage');el&&el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:BPW<900?'start':'center'})}
+function bpHomeView(){BPC.leg=null;BPC.sel=null;BPC.tour=-1;const p=$('#bpPanel');if(p){p.hidden=true;p.innerHTML=''}bpHash('plan');bpAnim(bpView(null))}
+function bpLegPanel(){const p=$('#bpPanel'),z=bpZone(BPC.leg);if(!p||!z)return;const ns=BPN.filter(n=>n.z===z.id);
+  p.innerHTML=`<div class="bp-ph"><span class="bp-zone">Leg of the business</span><button class="bp-x" data-bp="home" aria-label="Back to overview">×</button></div>
+<h2>${esc(z.t)}</h2><p class="bp-sub">${esc(z.s)}</p><p class="bp-what">${esc(z.what)}</p>
+<h3 class="bp-h">${z.id==='line'?'The steps':'Its parts'}</h3><ul class="bp-links">${ns.map(n=>`<li><button data-bp="open" data-v="${n.id}"><span class="bp-dir" style="color:${BPST[n.st][1]}">●</span><b>${BPNO[n.id]?BPNO[n.id]+' · ':''}${esc(n.t)}</b><span>${esc(n.s)}</span></button></li>`).join('')}</ul>
+<p class="bp-foot" style="margin-top:14px">● green: built in the prototype · amber: partly · grey: planned · red: open decision</p>`;p.hidden=false;p.scrollTop=0}
+function bpPanel(){const p=$('#bpPanel'),n=bpNode(BPC.sel);if(!p||!n)return;const z=bpZone(n.z);
   const links=BPE.filter(([a,b])=>a===n.id||b===n.id).map(([a,b,ty,l])=>{const o=a===n.id?b:a,on=bpNode(o);return`<li><button data-bp="open" data-v="${o}"><span class="bp-dir">${a===n.id?'→':'←'}</span><b>${esc(on.t)}</b><span>${esc(l)}</span></button></li>`}).join('');
   const t=BPC.tour;
-  p.innerHTML=`<div class="bp-ph"><span class="bp-zone">${esc(z.t)}</span><button class="bp-x" data-bp="close" aria-label="Close">×</button></div>
-<h2>${esc(n.t)}</h2><p class="bp-sub">${esc(n.s)}</p>
+  p.innerHTML=`<div class="bp-ph"><button class="bp-zone bp-back" data-bp="leg" data-v="${z.id}">← ${esc(z.t)}</button><button class="bp-x" data-bp="home" aria-label="Back to overview">×</button></div>
+<h2>${BPNO[n.id]?`<span class="bp-no">${BPNO[n.id]}</span>`:''}${esc(n.t)}</h2><p class="bp-sub">${esc(n.s)}</p>
 <div class="bp-chips"><span class="bp-st" style="--c:${BPST[n.st][1]}">${BPST[n.st][0]}</span><span class="bp-st" style="--c:${BPPH[n.ph][1]}">${BPPH[n.ph][0]}</span></div>
-<p class="bp-what">${esc(n.what)}</p>
-${n.demo?`<a class="bp-demo" href="#${n.demo}">See it in the demo →</a>`:''}
+<p class="bp-what">${esc(n.what)}</p>${n.demo?`<a class="bp-demo" href="#${n.demo}">See it in the demo →</a>`:''}
 <h3 class="bp-h">Documents</h3>${n.docs.map(([h,b],i)=>`<details class="bp-docd"${i===0?' open':''}><summary>${esc(h)}</summary><div>${b}</div></details>`).join('')}
 ${n.qs.length?`<h3 class="bp-h">Open questions</h3><ul class="bp-qs">${n.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}
 ${links?`<h3 class="bp-h">Connected to</h3><ul class="bp-links">${links}</ul>`:''}
@@ -2655,32 +2691,33 @@ ${t>=0?`<div class="bp-tournav"><button data-bp="tprev" ${t===0?'disabled':''}>�
   p.hidden=false;p.scrollTop=0}
 function planMount(){const st=$('#bpStage'),svg=$('#bpSvg');if(!st)return;
   for(const b of document.querySelectorAll('[data-bp="mode"]'))b.classList.toggle('on',b.dataset.v===BPC.mode);
-  const fb=$('[data-bp="flat"]');if(fb)fb.setAttribute('aria-pressed',BPC.flat);
-  BPW=st.clientWidth;if(!BPC.intro){Object.assign(BPC,bpHome());if(!BPC.flat)BPC.p=bpP()}bpDraw();
-  if(BPC.sel){bpPanel();bpFocus(BPC.sel)}else if(!reduced()&&!BPC.intro){BPC.intro=1;const th=BPC.th,zm=BPC.zoom;BPC.th=th+.9;BPC.zoom=zm*.82;bpDraw();bpAnim({th,zoom:zm},1500)}
-  svg.addEventListener('pointerdown',e=>{BPPTR.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);
-    const g=e.target.closest('[data-n]');BPDRAG={x:e.clientX,y:e.clientY,n:g&&g.dataset.n,moved:false,d0:null,z0:BPC.zoom}});
-  svg.addEventListener('pointermove',e=>{if(!BPDRAG){const g=e.target.closest('[data-n]'),h=g?g.dataset.n:null;if(h!==BPC.hov){BPC.hov=h;svg.style.cursor=h?'pointer':'grab';bpDraw()}return}
+  BPW=st.clientWidth;BPH=st.clientHeight;if(!BPC.flat)BPC.p=bpP();Object.assign(BPC,bpView(BPC.leg));bpDraw();
+  if(BPC.sel)bpPanel();else if(BPC.leg)bpLegPanel();
+  if(!BPC.leg&&!reduced()&&!BPC.intro){BPC.intro=1;const th=BPC.th,zm=BPC.zoom;BPC.th=th+.8;BPC.zoom=zm*.85;bpDraw();bpAnim({th,zoom:zm},1500)}
+  const hit=e=>{const g=e.target.closest('[data-n],[data-leg]');return g?(g.dataset.n?g.dataset.n:'leg:'+g.dataset.leg):null};
+  svg.addEventListener('pointerdown',e=>{BPPTR.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);BPDRAG={x:e.clientX,y:e.clientY,h:hit(e),moved:false,d0:null,z0:BPC.zoom}});
+  svg.addEventListener('pointermove',e=>{if(!BPDRAG){const h=hit(e),hh=h&&h.startsWith('leg:')&&BPC.leg===h.slice(4)?null:h;if(hh!==BPC.hov){BPC.hov=hh;svg.style.cursor=hh?'pointer':'grab';bpDraw()}return}
     if(BPPTR.has(e.pointerId))BPPTR.set(e.pointerId,[e.clientX,e.clientY]);
-    if(BPPTR.size===2){const[a,b]=[...BPPTR.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!BPDRAG.d0)BPDRAG.d0=d;BPC.zoom=Math.max(.6,Math.min(3.2,BPDRAG.z0*d/BPDRAG.d0));BPDRAG.moved=true;BPC.anim++;bpDraw();return}
-    const dx=e.clientX-BPDRAG.x,dy=e.clientY-BPDRAG.y;if(!BPDRAG.moved&&Math.hypot(dx,dy)<5)return;BPDRAG.moved=true;BPDRAG.x=e.clientX;BPDRAG.y=e.clientY;BPC.anim++;
-    const k=bpFit()*BPC.zoom,xr=-dx/k,yr=-dy/k/BPC.p,c=Math.cos(BPC.th),s=Math.sin(BPC.th);BPC.wx+=xr*c+yr*s;BPC.wy+=-xr*s+yr*c;svg.style.cursor='grabbing';bpDraw()});
-  const up=e=>{BPPTR.delete(e.pointerId);if(!BPDRAG)return;const d=BPDRAG;if(BPPTR.size===0)BPDRAG=null;svg.style.cursor='grab';if(!d.moved){if(d.n)bpOpen(d.n);else if(BPC.sel)bpClose()}};
+    if(BPPTR.size===2){const[a,b]=[...BPPTR.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!BPDRAG.d0)BPDRAG.d0=d;BPC.zoom=Math.max(.6,Math.min(5,BPDRAG.z0*d/BPDRAG.d0));BPDRAG.moved=true;BPC.anim++;bpDraw();return}
+    const dx=e.clientX-BPDRAG.x,dy=e.clientY-BPDRAG.y;if(!BPDRAG.moved&&Math.hypot(dx,dy)<6)return;BPDRAG.moved=true;BPDRAG.x=e.clientX;BPDRAG.y=e.clientY;BPC.anim++;
+    const k=bpFit()*BPC.zoom,xr=-dx/k,yr=-dy/k/BPC.p,co=Math.cos(BPC.th),si=Math.sin(BPC.th);BPC.wx+=xr*co+yr*si;BPC.wy+=-xr*si+yr*co;svg.style.cursor='grabbing';bpDraw()});
+  const up=e=>{BPPTR.delete(e.pointerId);if(!BPDRAG)return;const d=BPDRAG;if(BPPTR.size===0)BPDRAG=null;svg.style.cursor='grab';if(d.moved)return;
+    if(!d.h){if(BPC.leg)bpHomeView();return}BPC.tour=-1;if(d.h.startsWith('leg:')){const l=d.h.slice(4);if(l!==BPC.leg)bpGoLeg(l)}else bpOpen(d.h)};
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('pointerleave',()=>{if(BPC.hov&&!BPDRAG){BPC.hov=null;bpDraw()}});
-  svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();BPC.anim++;BPC.zoom=Math.max(.6,Math.min(3.2,BPC.zoom*Math.exp(-e.deltaY*.01)));bpDraw()},{passive:false});
-  svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bpOpen(g.dataset.n)}});
-  new ResizeObserver(()=>bpDraw()).observe(st)}
+  svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();BPC.anim++;BPC.zoom=Math.max(.6,Math.min(5,BPC.zoom*Math.exp(-e.deltaY*.01)));bpDraw()},{passive:false});
+  svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-n],[data-leg]');if(!g)return;e.preventDefault();BPC.tour=-1;g.dataset.n?bpOpen(g.dataset.n):bpGoLeg(g.dataset.leg)});
+  new ResizeObserver(()=>{BPW=st.clientWidth;BPH=st.clientHeight;bpDraw()}).observe(st)}
+function bpClose(){if(BPC.sel){bpGoLeg(BPC.leg);return}bpHomeView()}
 function bpAct(t){const a=t.dataset.bp,v=t.dataset.v;
   if(a==='mode'){BPC.mode=v;for(const b of document.querySelectorAll('[data-bp="mode"]'))b.classList.toggle('on',b.dataset.v===v);bpDraw()}
-  if(a==='rot')bpAnim({th:BPC.th+(+v)*.38},500);
-  if(a==='zoom')bpAnim({zoom:Math.max(.6,Math.min(3.2,BPC.zoom*(+v>0?1.35:1/1.35)))},350);
-  if(a==='flat'){BPC.flat=!BPC.flat;t.setAttribute('aria-pressed',BPC.flat);t.textContent=BPC.flat?'3D view':'Top view';bpAnim(BPC.flat?{p:1,zs:0,th:0}:{p:bpP(),zs:1,th:-.16},700)}
-  if(a==='reset'){BPC.flat=false;const fb=$('[data-bp="flat"]');if(fb){fb.textContent='Top view';fb.setAttribute('aria-pressed','false')}BPC.sel=null;BPC.tour=-1;const p=$('#bpPanel');if(p)p.hidden=true;history.replaceState(null,'','#plan');bpAnim({th:-.16,p:bpP(),zs:1,...bpHome()},700)}
+  if(a==='rot'){const th=BPC.th+(+v)*.4,save=BPC.th;BPC.th=th;const to={th,...bpView(BPC.leg)};BPC.th=save;bpAnim(to,550)}
+  if(a==='flat'){BPC.flat=!BPC.flat;t.setAttribute('aria-pressed',BPC.flat);t.textContent=BPC.flat?'3D view':'Top view';const sv={p:BPC.p,zs:BPC.zs,th:BPC.th},tgt=BPC.flat?{p:1,zs:0,th:0}:{p:bpP(),zs:1,th:-.12};Object.assign(BPC,tgt);const cam=bpView(BPC.leg);Object.assign(BPC,sv);bpAnim({...tgt,...cam},700)}
+  if(a==='home')bpHomeView();
+  if(a==='leg'){BPC.tour=-1;bpGoLeg(v)}
   if(a==='open'){BPC.tour=-1;bpOpen(v,!t.closest('#bpPanel'))}
-  if(a==='close')bpClose();
   if(a==='tour'){BPC.tour=0;bpOpen(BPTOUR[0],true)}
-  if(a==='tnext'){if(BPC.tour>=BPTOUR.length-1){bpClose();return}BPC.tour++;bpOpen(BPTOUR[BPC.tour])}
+  if(a==='tnext'){if(BPC.tour>=BPTOUR.length-1){bpHomeView();return}BPC.tour++;bpOpen(BPTOUR[BPC.tour])}
   if(a==='tprev'&&BPC.tour>0){BPC.tour--;bpOpen(BPTOUR[BPC.tour])}}
 
 function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.view='welcome';else if(h==='welcome'||VIEWS.some(([k])=>k===h)||/^(deal|member|tender|msg|verify|contract|plan)-[a-z0-9-]+$/i.test(h)||h==='plan')S.view=h;
@@ -3020,7 +3057,7 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
   if(a==='reset'){clearInterval(AP.timer);for(const k in TS)clearInterval(TS[k]);TS={};TF=null;AP={me:null,state:'idle',runs:[]};MAPSEL=null;MAPCAM=null;S=seed();F.region='';F.q='';F.kind='all';go('home');toast('Demo reset')}
 });
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&BPC.sel&&S.view.startsWith('plan')&&!$('#modal.on'))bpClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(BPC.sel||BPC.leg)&&S.view.startsWith('plan')&&!$('#modal.on'))bpClose()});
 document.addEventListener('keydown',e=>{if(e.target.id==='agentq'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
 document.addEventListener('change',e=>{const el=e.target,k=el.dataset&&el.dataset.fk;if(!k)return;const f=fState(k);f[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();const r=$('#mres');if(r&&!r.hidden){r.hidden=true;return}if(MAPSEL)unpick()}});
@@ -3096,7 +3133,7 @@ $('#me').addEventListener('change',e=>{S.me=e.target.value;TF=null;SV=null;const
 document.addEventListener('change',e=>{if(e.target.id==='shipsCg'){SV=e.target.value;render()}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 {let first=true;try{first=!sessionStorage.getItem('fw-landed');sessionStorage.setItem('fw-landed','1')}catch(e){}
- if(first&&!/^#(deal|member|tender)-/.test(location.hash)){try{history.replaceState(null,'','#welcome')}catch(e){}S.view='welcome'}}
+ if(first&&!/^#((deal|member|tender|verify|plan)-|plan$)/.test(location.hash)){try{history.replaceState(null,'','#welcome')}catch(e){}S.view='welcome'}}
 render();for(const t of S.tenders||[])if(t.status==='live')tRun(t.id);
 }
 </script>
