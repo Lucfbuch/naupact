@@ -535,6 +535,20 @@ body:not(.lp) .demobox .who{flex-direction:column;align-items:stretch;gap:4px}bo
 body:not(.lp) .demorow{margin:0;justify-content:space-between}body:not(.lp) .demorow .btn{white-space:nowrap;padding:0 10px;font-size:13px;min-height:36px}body:not(.lp) .demobox .desksw{display:flex;width:100%}body:not(.lp) .demobox .desksw button{flex:1;padding:6px 4px}
 body:not(.lp) .gmap{height:100vh}
 }
+.clause{border-top:1px solid var(--line);padding:12px 0}.clause:first-of-type{border-top:0}
+.cltxt{margin:6px 0 0;line-height:1.55}
+.cltxt del{color:var(--red);background:var(--redbg);border-radius:3px;padding:0 2px}
+.cltxt ins{text-decoration:none;background:light-dark(#e6f3ec,#123326);color:light-dark(#14573a,#7fe0ad);border-radius:3px;padding:0 2px}
+.aiwhy{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--pribg);font-size:14px;line-height:1.5}
+.aiwhy b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;color:var(--pri)}
+.cldet summary{cursor:pointer;padding:10px 0 4px;color:var(--mute);font-weight:600}
+.excs{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0;display:grid;gap:6px}
+.excs legend{font:600 13px Inter,sans-serif;color:var(--mute);padding:0 4px}
+.form .excs label.chk{display:flex;flex-direction:row;align-items:center;gap:8px;font:400 15px Inter,sans-serif;color:var(--ink)}
+.excs input[type=checkbox]{width:18px;height:18px;flex:none}
+.clib{padding:8px 0;border-top:1px solid var(--line)}
+.chip.am{border-color:var(--warn);color:var(--warn)}.chip.g{border-color:var(--go);color:var(--go)}
+.mterms td{padding:6px 0}.mterms th{text-align:left;color:var(--mute);font-weight:600;padding:6px 12px 6px 0}
 </style>
 <script>
 // Copyright (c) 2009 Kazuhiko Arase
@@ -732,7 +746,7 @@ function estimate(o){const bal=route(o.open,o.load),lad=route(o.load,o.disch);
   return{bal,lad,bd,ld,pd,days,fuel,ports,canal,suez,fr,b:res(BROKER),f:res(FEE)}}
 function defaultsFrom(sh,cg){return{ship:sh?sh.id:'',open:sh?sh.port:'Aarhus',dwt:sh?sh.dwt:33500,load:cg?cg.load:'Szczecin',disch:cg?cg.disch:'Alexandria',qty:cg?cg.qty:30000,rate:cg?cg.idea:27,lr:cg?cg.lr:8000,dr:cg?cg.dr:5000,spd:12.5,cb:21,cl:23,cp:3.5,bunker:560,pl:55000,pdis:65000,canal:180000}}
 // views
-const VIEWS=[['home','Home'],['agent','Assistant'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['members','Members'],['admin','Admin']];
+const VIEWS=[['home','Home'],['agent','Assistant'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['contract','Contract terms'],['members','Members'],['admin','Admin']];
 const ADMINV=['home','map','market','members','admin'];
 function gate(){const m=me();if(!m||m.status==='verified')return'';
   return`<div class="note warn">${esc(m.name)} is ${m.status==='pending'?'waiting for verification':'not verified'}. You can browse, but only verified members can post, make offers or see matches. <a href="#passport">${m.status==='pending'?'See status':'Get verified'}</a></div>`}
@@ -785,20 +799,78 @@ function vDealsP(){const m=me();if(!m)return'';const ds=myDeals().slice().sort((
 <div class="row sp"><h3>${esc(sh.name)} × ${n0(cg.qty)} t ${esc(cg.what)}</h3>${stLabel(d)}</div><div class="demo" style="margin:6px 0">${esc(cg.load)} → ${esc(cg.disch)} · laycan ${range(cg.from,cg.to)}</div>
 <dl class="kv"><dt>With</dt><dd>${esc(other(d).name)}</dd><dt>Last offer</dt><dd>$${l.rate.toFixed(2)}/t by ${l.by===S.me?'you':esc(co(l.by).name)}</dd></dl>${needsMe(d)?`<span class="chip r">${esc(nextLabel(d))}</span>`:''}</a>`}).join('')||`<div class="empty">No deals yet. Find one on the ${m.type==='Owner'?'Cargoes':'Ships'} tab.</div>`}</div>`}
 function firmLeft(o){const ms=+new Date(o.firm)-Date.now();if(ms<=0)return'expired';const h=Math.floor(ms/36e5),mi=Math.floor(ms%36e5/6e4);return h>=48?`firm ${Math.round(h/24)} days`:`firm ${h}h ${mi}m`}
-const TERMS=[['rate','Freight $/t',v=>v.toFixed(2)],['dem','Demurrage $/day',n0],['lr','Load t/day SHINC',n0],['dr','Disch t/day SHINC',n0],['pay','Payment',esc],['subj','Subjects',esc]];
+const CPFORMS=['GENCON 1994','GENCON 2022','NORGRAIN 1989','SYNACOMEX 2000'],TOLS=['5% MOLOO','10% MOLOO','10% CHOPT'],LTS=['SHINC','SHEX','SSHEX'],ADDC=['2.5%','1.25%','Free of address'];
+const CL={ice:{t:'Ice',std:'Owners need not force ice. If the load port is icebound, Charterers nominate an ice-free alternative port.'},
+ holds:{t:'Hold cleanliness',std:'Holds clean, dry and free of loose rust, to the independent surveyor’s satisfaction. If holds are rejected, time lost until they pass does not count as laytime.'},
+ strike:{t:'Strikes',std:'Time lost through strikes or lockouts at the load or discharge port does not count as laytime.'},
+ fumig:{t:'Fumigation',std:'Fumigation at the load port is for Charterers’ account. Time used does not count as laytime.'},
+ draft:{t:'Draft survey',std:'Cargo quantity is fixed by draft survey at the load port. The cost is shared equally.'},
+ shift:{t:'Shifting',std:'Time shifting between berths counts as laytime. Shifting costs are for Charterers’ account.'},
+ sanc:{t:'Sanctions',std:'BIMCO Sanctions Clause for Voyage Charter Parties 2020 applies.'},
+ war:{t:'War risks',std:'BIMCO CONWARTIME 2013 applies.'},
+ ets:{t:'EU ETS',std:'BIMCO ETS Clause for Voyage Charter Parties 2023 applies.'},
+ law:{t:'Law and arbitration',std:'English law. Disputes go to LMAA arbitration in London.'}};
+const PFSEED={
+ c3:{form:'GENCON 1994',tol:'10% MOLOO',lt:'SHINC',addcom:'2.5%',rider:[{k:'ice'},{k:'holds'},{k:'fumig'},
+  {k:'strike',txt:'Time lost through strikes, lockouts or port congestion at the load or discharge port does not count as laytime.',ai:'Adds port congestion. Waiting at a congested port would no longer count as laytime, so the owner carries that delay instead of earning demurrage.'},
+  {k:'sanc'},{k:'ets'},{k:'law'},
+  {k:'xq',t:'Cargo contamination',txt:'Owners are liable for any contamination of the cargo found at discharge, unless Owners prove it was caused by the cargo itself.',ai:'Not in the library. It turns the usual burden of proof around: normally the cargo side must show the ship caused the damage. Here the owner must prove it did not.'}]},
+ c4:{form:'GENCON 2022',tol:'10% MOLOO',lt:'SHINC',addcom:'2.5%',rider:[
+  {k:'holds',txt:'Holds clean, dry and free of loose rust, to the independent surveyor’s satisfaction. If holds are rejected, time lost until they pass does not count as laytime, and all cleaning costs are for Owners’ account.',ai:'Adds the cleaning bill. The standard clause already puts lost time on the owner; this also makes the owner pay for the cleaning.'},
+  {k:'draft'},{k:'strike'},{k:'sanc'},{k:'war'},{k:'law'}]},
+ c5:{form:'GENCON 1994',tol:'5% MOLOO',lt:'SHEX',addcom:'1.25%',rider:[{k:'shift'},{k:'strike'},{k:'sanc'},{k:'ets'},{k:'law'},
+  {k:'xt',t:'Steel tally',txt:'Owners appoint a tally clerk at both ends. Remarks on the mate’s receipt must be agreed with Charterers before signing.',ai:'Not in the library. Common for steel, but it gives the charterer a say over what the master writes on the receipt. Owners usually limit this to “Charterers to be consulted”.'}]}};
+const PFDEF={form:'GENCON 1994',tol:'10% MOLOO',lt:'SHINC',addcom:'2.5%',rider:['ice','holds','strike','sanc','war','ets','law'].map(k=>({k}))};
+function dpf(d){return d.pf||pfOf(d.chrt)}
+function pfOf(cid){return(S.pf&&S.pf[cid])||PFSEED[cid]||PFDEF}
+function pfMine(){S.pf=S.pf||{};if(!S.pf[S.me])S.pf[S.me]=JSON.parse(JSON.stringify(pfOf(S.me)));return S.pf[S.me]}
+function clOf(r){const L=CL[r.k];return{k:r.k,t:r.t||(L&&L.t)||r.k,std:L&&L.std,txt:r.txt||(L&&L.std)||'',st:!L?'new':r.txt&&r.txt!==L.std?'edit':'std',ai:r.ai}}
+function clTitle(k){if(CL[k])return CL[k].t;for(const pf of[...Object.values(PFSEED),...Object.values(S.pf||{})]){const r=pf.rider.find(x=>x.k===k);if(r&&r.t)return r.t}return k}
+function pfCount(pf){const c={std:0,edit:0,new:0};pf.rider.forEach(r=>c[clOf(r).st]++);return c}
+function wdiff(a,b){const A=a.split(' '),B=b.split(' '),n=A.length,m=B.length,T=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ let i=0,j=0;const o=[];while(i<n&&j<m){if(A[i]===B[j]){o.push(esc(A[i]));i++;j++}else if(T[i+1][j]>=T[i][j+1])o.push(`<del>${esc(A[i++])}</del>`);else o.push(`<ins>${esc(B[j++])}</ins>`)}
+ while(i<n)o.push(`<del>${esc(A[i++])}</del>`);while(j<m)o.push(`<ins>${esc(B[j++])}</ins>`);return o.join(' ').replace(/<\/del> <del>/g,' ').replace(/<\/ins> <ins>/g,' ')}
+const STCHIP={std:'<span class="chip g">Standard</span>',edit:'<span class="chip am">Edited</span>',new:'<span class="chip r">Not in library</span>'};
+function clauseRow(c,extra=''){return`<div class="clause"><div class="row sp"><b>${esc(c.t)}</b><span class="row" style="gap:6px">${extra}${STCHIP[c.st]}</span></div>
+<p class="cltxt">${c.st==='edit'?wdiff(c.std,c.txt):esc(c.txt)}</p>${c.ai?`<div class="aiwhy"><b>What it changes</b>${esc(c.ai)}</div>`:''}</div>`}
+function withPf(x,pf){return{...x,tol:x.tol||pf.tol,lt:x.lt||pf.lt,addcom:x.addcom||pf.addcom,exc:x.exc||[]}}
+function contractCard(d){const pf=dpf(d),l=withPf(last(d),pf),cnt=pfCount(pf),cl=pf.rider.map(clOf),agreed=d.status!=='neg',who=co(last(d).by).name.split(' ')[0];
+ return`<div class="card"><div class="row sp"><h3>Contract</h3><span class="chip">${esc(pf.form)} + ${cl.length} rider clauses</span></div>
+<p class="demo" style="margin:6px 0 4px">${esc(co(d.chrt).name)}’s pro forma, used on every cargo they post. ${cnt.edit+cnt.new?`Compared with Naupact’s standard wording: <b>${cnt.edit} edited, ${cnt.new} not in the library.</b>`:'Every clause matches the standard wording.'}</p>
+${cl.filter(c=>c.st!=='std').map(c=>clauseRow(c,l.exc.includes(c.k)?`<span class="chip">${agreed?(c.st==='new'?'Agreed: deleted':'Agreed: standard wording'):last(d).by===d.chrt?esc(who)+' accepts '+(c.st==='new'?'deleting it':'standard wording'):esc(who)+(c.st==='new'?' asks to delete':' asks for standard')}</span>`:'')).join('')}
+<details class="cldet"><summary>${cnt.std} standard clauses</summary>${cl.filter(c=>c.st==='std').map(c=>clauseRow(c)).join('')}</details>
+<p class="demo" style="margin-top:8px">${d.status==='neg'?'To change a clause, counter and tick it under “Rider”. ':''}“What it changes” is the assistant’s plain-language reading, not legal advice. Clause texts are short demo summaries.</p></div>`}
+function vContract(id){const m=me(),cid=id||(m&&m.id),c=co(cid);if(!c)return'<div class="empty">Not found.</div>';const own=!id&&m&&m.type==='Charterer';
+ if(!own&&!id)return'<div class="empty">Contract terms are set by charterers. Open a cargo to read its charterer’s terms.</div>';
+ const pf=pfOf(cid),cl=pf.rider.map(clOf),cnt=pfCount(pf),inr=new Set(pf.rider.map(r=>r.k));
+ const sel=(n,opts,v)=>`<select name="${n}">${opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+ return`${id?'<div><a href="#cargoes" class="demo">← Cargo market</a></div>':''}<h1>${own?'Contract terms':esc(c.name)+': contract terms'}</h1>
+<p class="demo" style="margin:4px 0 16px;max-width:62ch">${own?'Your pro forma charter party. Set it once: every cargo you post uses it, and owners bid against it. Only the exceptions get negotiated. Deals already under way keep the terms they started with.':'The pro forma this charterer uses for every cargo. Owners bid against it and can ask to change a clause in their offer.'}</p>
+<div class="cols"><div class="stack"><div class="card"><h3>Main terms</h3>${own?`<form class="form" id="pfform" style="margin-top:10px"><div class="two">
+<label>Form${sel('form',CPFORMS,pf.form)}</label><label>Quantity${sel('tol',TOLS,pf.tol)}</label><label>Laytime${sel('lt',LTS,pf.lt)}</label><label>Address commission${sel('addcom',ADDC,pf.addcom)}</label></div>
+<div class="row"><button class="btn sm">Save main terms</button></div></form>`:`<table class="mterms" style="margin-top:8px">${[['Form',pf.form],['Quantity',pf.tol],['Laytime',pf.lt],['Address commission',pf.addcom]].map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join('')}</table>`}
+<p class="demo" style="margin-top:8px">Freight, demurrage, load and discharge rates are set per cargo.</p></div>
+<div class="card"><div class="row sp"><h3>Rider</h3><span class="demo">${cnt.std} standard · ${cnt.edit} edited · ${cnt.new} not in library</span></div>
+${cl.map(c=>clauseRow(c,own?`${c.st==='edit'?`<button class="btn ghost sm" data-act="clreset" data-k="${c.k}">Use standard</button>`:''}<button class="btn ghost sm" data-act="cldel" data-k="${c.k}">Remove</button>`:'')).join('')||'<div class="empty">No rider clauses.</div>'}</div></div>
+<div class="stack"><div class="card"><h3>Clause library</h3><p class="demo" style="margin:4px 0 8px">Naupact’s standard wording, the same for everyone.</p>
+${Object.entries(CL).map(([k,L])=>`<div class="row sp clib"><span>${esc(L.t)}</span>${inr.has(k)?'<span class="demo">In the rider</span>':own?`<button class="btn ghost sm" data-act="cladd" data-k="${k}">Add</button>`:''}</div>`).join('')}</div>
+<div class="card"><h3>Why a pro forma</h3><p style="margin-top:6px">No two deals are alike, but most of the difference sits in a few clauses. Fix the frame once, mark what differs from the standard, and negotiate only that.</p></div></div></div>`}
+const TERMS=[['rate','Freight $/t',v=>v.toFixed(2)],['tol','Quantity',esc],['dem','Demurrage $/day',n0],['lr','Load t/day',n0],['dr','Disch t/day',n0],['lt','Laytime',esc],['addcom','Address comm.',esc],['pay','Payment',esc],['subj','Subjects',esc],['exc','Rider changes',v=>v&&v.length?v.map(k=>esc(clTitle(k))).join(', '):'None']];
 function vDeal(id){const d=deal(id);if(!d||(d.owner!==S.me&&d.chrt!==S.me))return'<div class="empty">Deal not found for this account.</div>';markSeen(d);
-  const sh=ship(d.ship),cg=cargo(d.cargo),o=other(d),l=last(d);const mine=d.status==='neg'&&d.turn===S.me;const b=bench(sh.cls,cg.what);
+  const sh=ship(d.ship),cg=cargo(d.cargo),o=other(d),l=last(d);const mine=d.status==='neg'&&d.turn===S.me;const b=bench(sh.cls,cg.what);const OF=d.offers.map(x=>withPf(x,dpf(d)));
   return`<div><a href="#deals" class="demo">← All deals</a></div><div class="row sp"><h1>${esc(sh.name)} × ${n0(cg.qty)} t ${esc(cg.what)}</h1>${stLabel(d)}</div>
 ${d.agent?'<div class="note info">Negotiated by Naupact Autopilot agents. Each side’s principal approves before it’s fixed.</div>':''}<div class="demo">Ref NP-${d.id.toUpperCase()} · ${esc(cg.load)} → ${esc(cg.disch)} · laycan ${range(cg.from,cg.to)} · ${n0(sh.dwt)} dwt ${esc(sh.cls)}, built ${sh.built}</div>
 <div class="cols"><div class="stack">
 <div class="card"><div class="row sp"><h3>Offers</h3>${d.status==='neg'?`<span class="chip ${firmLeft(l)==='expired'?'r':''}">Last offer ${firmLeft(l)}</span>`:''}</div>
 <div class="scroll"><table><thead><tr><th>Term</th>${d.offers.map((x,i)=>`<th class="num">${i+1}. ${x.by===S.me?'You':esc(co(x.by).name.split(' ')[0])}<br><span class="demo">${dt(x.at)}</span></th>`).join('')}</tr></thead><tbody>
-${TERMS.map(([k,lab,f])=>`<tr><th>${lab}</th>${d.offers.map((x,i)=>`<td class="num ${i&&d.offers[i-1][k]!==x[k]?'chg':''}" ${k==='pay'||k==='subj'?'style="white-space:normal;min-width:9em"':''}>${f(x[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<div class="demo" style="margin-top:6px">Highlighted cells changed from the previous offer. C/P: GENCON 1994, English law, LMAA arbitration.</div>
+${TERMS.map(([k,lab,f])=>`<tr><th>${lab}</th>${OF.map((x,i)=>`<td class="num ${i&&JSON.stringify(OF[i-1][k])!==JSON.stringify(x[k])?'chg':''}" ${k==='pay'||k==='subj'||k==='exc'?'style="white-space:normal;min-width:9em"':''}>${f(x[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="demo" style="margin-top:6px">Highlighted cells changed from the previous offer. C/P: ${esc(dpf(d).form)} with ${esc(co(d.chrt).name)}’s rider, see Contract below.</div>
 ${mine?`<div class="row" style="margin-top:12px"><button class="btn sea" data-act="accept" data-deal="${d.id}">Accept, go on subjects</button><button class="btn ghost" data-act="counter" data-deal="${d.id}">Counter</button><button class="btn ghost" data-act="decline" data-deal="${d.id}">Decline</button></div>
 <div class="card" style="margin-top:12px;background:var(--bg)" id="aibox"><div class="row sp"><b>Counter-offer assistant</b><button class="btn sm ghost" data-act="suggest" data-deal="${d.id}">Suggest a counter</button></div><div class="demo" id="aiout">Looks at the offers, the fixture tape${b?` (average $${b.toFixed(2)}/t)`:''} and your rate idea.${AI?' Uses Claude.':''}</div></div>`:''}
 ${d.status==='neg'&&!mine?`<div class="demo" style="margin-top:10px">Waiting for ${esc(o.name)} to answer. Switch account at the top to answer as them.</div>`:''}
 ${d.status==='subs'?subsBlock(d):''}</div>
+${contractCard(d)}
 ${d.status==='fixed'?fixedBlock(d):''}</div>
 <div class="stack"><div class="card"><h3>Counterparty</h3><div style="margin-top:8px">${coLine(o)}</div>${contactBlock(o)}<div class="demo" style="margin-top:6px">${esc(o.about||'')}</div>${trackBars(o)}</div>
 <div class="card"><h3>Vessel check</h3>${riskTable(sh)}</div>
@@ -1509,9 +1581,9 @@ function vTender(id){const t=tnd(id),m=me();if(!t||!m)return'<div class="empty">
   return`${head}<div id="ttop" class="stack">${tLive(t,'top')}</div>${!isC&&t.status==='live'&&t.side==='owner'&&t.mine?tBidForm(t):''}<div id="tbody">${tLive(t,'body')}</div>`}
 // Desks: each type of member gets its own workspace and menu
 const DESK={Owner:'Fleet desk',Charterer:'Cargo desk',Broker:'Client desk'},PIPE=['Posted','Tender','Terms','Fixed','Delivered'],SHARE=.4;
-const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['savings','Savings'],['passport','Passport']]]],
+const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['contract','Contract terms'],['map','Map'],['savings','Savings'],['passport','Passport']]]],
   Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','Ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport']]]]};
-const NAVS={Charterer:[['home','Home'],['cargoes','Cargoes'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['ships','Ships'],['savings','Savings'],['map','Map'],['passport','Passport']],
+const NAVS={Charterer:[['home','Home'],['cargoes','Cargoes'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['ships','Ships'],['contract','Contract terms'],['savings','Savings'],['map','Map'],['passport','Passport']],
   Owner:[['home','Home'],['fleet','Fleet'],['tenders','Invitations'],['cargoes','Cargoes'],['deals','Deals'],['messages','Messages'],['autopilot','Autopilot'],['estimator','Estimator'],['map','Map'],['passport','Passport']],
   Broker:[['home','Home'],['clients','Clients'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['map','Map'],['passport','Passport']],
   admin:[['home','Overview'],['admin','Verification queue'],['members','Members'],['market','Market'],['map','Map']]};
@@ -1715,6 +1787,7 @@ function cdetModal(sh,cg){const m=me(),ownerSide=m&&m.type==='Owner',c=co(ownerS
 <p class="demo" style="margin:4px 0 14px">${ownerSide?`Laycan ${range(cg.from,cg.to)} · for ${esc(sh.name)}`:`${esc(sh.cls)} · ${n0(sh.dwt)} dwt · built ${sh.built} · ${esc(sh.flag||'')} · open ${esc(sh.port)} ${range(sh.from,sh.to)}`}</p>
 ${vizHtml(sh,cg)}<div class="bigfig"><div><span class="demo">${ownerSide?'You earn, after voyage costs':'Charterer’s rate idea'}</span><b>${ownerSide?usd(tce)+'/day':'$'+cg.idea.toFixed(2)+'/t'}</b></div><div><span class="demo">${ownerSide?'At the rate idea':'Ballast to '+esc(cg.load)}</span><b>${ownerSide?'$'+cg.idea.toFixed(2)+'/t':n0(route(sh.port,cg.load).nm)+' nm'}</b></div></div>
 <h3 class="sub">Fit check</h3><ul class="fitlist">${fc.map(x=>`<li class="${x.ok?'ok':'no'}"><span aria-hidden="true">${x.ok?'✓':'✕'}</span><b>${x.k}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>
+${ownerSide?(()=>{const pf=pfOf(cg.co),n=pfCount(pf);return`<h3 class="sub" style="margin-top:16px">Contract</h3><div class="row sp" style="gap:12px;margin-top:4px"><span>${esc(pf.form)} + ${pf.rider.length} rider clauses${n.edit+n.new?` · <b class="wrn" style="font-size:inherit">${n.edit} edited, ${n.new} not in library</b>`:' · all standard'}</span><button class="btn ghost sm" data-act="pfview" data-co="${cg.co}">Read their terms</button></div>`})():''}
 <div class="row sp" style="margin-top:18px;gap:24px">${ownerSide?`<button class="btn ghost" data-act="estimate" data-ship="${sh.id}" data-cargo="${cg.id}">Open in estimator</button>`:'<span></span>'}
 ${t?(inv?`<a class="btn" href="#tender-${t.id}">Go to tender</a>`:t.status==='scheduled'&&ownerSide&&ok?`<button class="btn" data-act="tjoin" data-t="${t.id}" data-ship="${sh.id}">Join the tender</button>`:'<span class="demo">Tender already bidding</span>'):ok?`<button class="btn" data-act="offer" data-ship="${sh.id}" data-cargo="${cg.id}">Make offer…</button>`:''}</div>
 ${t&&!inv&&ownerSide?'<p class="demo" style="margin:10px 0 0">Tenders are open to every verified owner with a ship that fits. The best matches are told first.</p>':''}`);requestAnimationFrame(()=>{VIZ=shipViz($('#shipcv'),sh,cg)})}
@@ -2194,13 +2267,13 @@ ${demo()}</div></section>
 function lpPaint(){const c=lpCalc();const k=$('#lpkeep');if(!k)return;$('#lpfr').textContent=usd(c.fr);$('#lpsv').textContent=usd(c.sv);$('#lpcm').textContent=usd(c.cm);
   const from=+(k.dataset.v||c.keep),to=c.keep;k.dataset.v=to;if(reduced()){k.textContent=usd(to);return}const t0=performance.now();cancelAnimationFrame(LPT);
   const st=t=>{const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);k.textContent=usd(from+(to-from)*e);if(p<1)LPT=requestAnimationFrame(st)};LPT=requestAnimationFrame(st)}
-function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.view='welcome';else if(h==='welcome'||VIEWS.some(([k])=>k===h)||/^(deal|member|tender|msg|verify)-[a-z0-9-]+$/i.test(h))S.view=h;
+function render(){const h=location.hash.slice(1);if(!h&&S.view!=='welcome')S.view='welcome';else if(h==='welcome'||VIEWS.some(([k])=>k===h)||/^(deal|member|tender|msg|verify|contract)-[a-z0-9-]+$/i.test(h))S.view=h;
   if(S.me==='admin'&&!ADMINV.includes(S.view)&&S.view!=='welcome'&&!S.view.startsWith('member-')&&!S.view.startsWith('verify-'))S.view='home';
   if(S.me!=='admin'&&S.view==='admin')S.view='home';
   {const[v0,i0]=S.view.split('-');if((v0==='deal'||v0==='msg')&&i0)markSeen(deal(i0))}
   renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome');$('#app').classList.toggle('full',v==='map'||v==='welcome');
-  const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin}[v];
-  $('#app').innerHTML=(v==='verify'?vVerify(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
+  const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin,contract:()=>vContract()}[v];
+  $('#app').innerHTML=(v==='verify'?vVerify(id):v==='contract'&&id?vContract(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
   const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}save()}
 function go(v){S.view=v;if(location.hash.slice(1)!==v){location.hash=v}else{render();window.scrollTo(0,0)}}
 // modals
@@ -2291,13 +2364,16 @@ function bind(o){BIND=o;modal(`<div class="bind"><h2>${esc(o.title)}</h2><dl cla
 <p class="binderr" id="binderr" role="alert"></p><p class="demo" id="bindh" style="margin:-6px 0 0">Demo PIN: ${DEMOPIN}. On a phone, Face ID or a fingerprint does the same.</p>
 <div class="bindact"><button type="button" class="btn ghost" data-act="close">Back</button><span><button type="button" class="btn ghost" data-act="bindfid">Use Face ID</button><button class="btn go">${esc(o.cta)}</button></span></div></form></div>`)}
 function bindDone(){const o=BIND;BIND=null;if(!o)return;S.audit=S.audit||[];S.audit.unshift({at:now(),t:`${co(S.me)?co(S.me).name:'User'} confirmed with PIN: ${o.title}`});o.run()}
-function offerForm(title,o,attrs){modal(`<h2>${title}</h2><form class="form" id="oform" style="margin-top:12px" ${attrs}><div class="two">
+function offerForm(title,o,attrs,chrt,pf0){const pf=pf0||pfOf(chrt);o=withPf(o,pf);const xs=pf.rider.map(clOf).filter(c=>c.st!=='std');const sel=(n,opts,v)=>`<select name="${n}">${opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+modal(`<h2>${title}</h2><form class="form" id="oform" style="margin-top:12px" ${attrs}><div class="two">
 <label>Freight, $/t<input name="rate" type="number" step="0.05" min="1" required value="${o.rate}"></label><label>Demurrage, $/day<input name="dem" type="number" step="500" min="0" required value="${o.dem}"></label>
-<label>Load rate, t/day SHINC<input name="lr" type="number" step="500" min="500" required value="${o.lr}"></label><label>Disch rate, t/day SHINC<input name="dr" type="number" step="500" min="500" required value="${o.dr}"></label>
-<label>Firm for<select name="hrs">${[2,4,8,24].map(h=>`<option value="${h}" ${h===4?'selected':''}>${h} hours</option>`).join('')}</select></label></div>
+<label>Quantity${sel('tol',TOLS,o.tol)}</label><label>Laytime${sel('lt',LTS,o.lt)}</label>
+<label>Load rate, t/day<input name="lr" type="number" step="500" min="500" required value="${o.lr}"></label><label>Disch rate, t/day<input name="dr" type="number" step="500" min="500" required value="${o.dr}"></label>
+<label>Address commission${sel('addcom',ADDC,o.addcom)}</label><label>Firm for<select name="hrs">${[2,4,8,24].map(h=>`<option value="${h}" ${h===4?'selected':''}>${h} hours</option>`).join('')}</select></label></div>
 <label>Payment<select name="pay">${['95% within 3 banking days of signing B/L','100% into Naupact escrow on signing B/L','100% before breaking bulk'].map(p=>`<option ${p===o.pay?'selected':''}>${p}</option>`).join('')}</select></label>
 <label>Subjects<input name="subj" value="${esc(o.subj)}"></label>
-<div class="demo">GENCON 1994, English law, LMAA arbitration. A firm offer: the other side can accept, counter or decline before it expires.</div>
+${xs.length?`<fieldset class="excs"><legend>Rider: what to change in ${esc(co(chrt).name.split(' ')[0])}’s pro forma</legend>${xs.map(c=>`<label class="chk"><input type="checkbox" name="exc" value="${c.k}" ${o.exc.includes(c.k)?'checked':''}> ${esc(c.t)}: ${c.st==='edit'?'use standard wording':'delete the clause'}</label>`).join('')}</fieldset>`:''}
+<div class="demo">${esc(pf.form)} with ${esc(co(chrt).name)}’s rider. A firm offer: the other side can accept, counter or decline before it expires.</div>
 <div class="row"><button class="btn">Send firm offer</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div></form>`)}
 function postForm(v){const m=me();v=v||{};const regs=Object.keys(P).map(p=>`<option>${p}</option>`).join('');
   if(m.type==='Owner')modal(`<h2>Post open ship</h2><form class="form" id="pform" style="margin-top:12px"><div class="two"><label>Vessel name<input name="name" required placeholder="MV ..." value="${esc(v.name||'')}"></label>
@@ -2436,8 +2512,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='bindfid'){const box=$('#bindf');if(box){box.innerHTML='<div class="fid" role="status"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20V12a4 4 0 0 1 4-4h8M44 8h8a4 4 0 0 1 4 4v8M56 44v8a4 4 0 0 1-4 4h-8M20 56h-8a4 4 0 0 1-4-4v-8M24 24v4M40 24v4M32 26v10h-3M25 43c4 3 10 3 14 0"/></svg><b>Face ID</b><span class="demo">Simulated in the demo</span></div>'}setTimeout(bindDone,reduced()?0:900)}
   if(a==='post')postForm();
   if(a==='parse')parseForm();
-  if(a==='offer'){const cg=cargo(t.dataset.cargo);offerForm('Send firm offer',{rate:cg.idea.toFixed(2),dem:12000,lr:cg.lr,dr:cg.dr,pay:'95% within 3 banking days of signing B/L',subj:'Sub shippers approval'},`data-ship="${t.dataset.ship}" data-cargo="${t.dataset.cargo}"`)}
-  if(a==='counter'){const l=last(d);offerForm('Counter-offer',{...l,rate:(t.dataset.rate||l.rate.toFixed(2)),dem:t.dataset.dem||l.dem},`data-deal="${d.id}"`)}
+  if(a==='cladd'){pfMine().rider.push({k:t.dataset.k});render();toast(clTitle(t.dataset.k)+' added to your rider')}
+  if(a==='clreset'){const r=pfMine().rider.find(x=>x.k===t.dataset.k);if(r){delete r.txt;delete r.ai}render();toast('Back to the standard wording')}
+  if(a==='cldel'){const P=pfMine();P.rider=P.rider.filter(x=>x.k!==t.dataset.k);render();toast('Clause removed')}
+  if(a==='pfview'){close();go('contract-'+t.dataset.co)}
+  if(a==='offer'){const cg=cargo(t.dataset.cargo);offerForm('Send firm offer',{rate:cg.idea.toFixed(2),dem:12000,lr:cg.lr,dr:cg.dr,pay:'95% within 3 banking days of signing B/L',subj:'Sub shippers approval'},`data-ship="${t.dataset.ship}" data-cargo="${t.dataset.cargo}"`,cg.co)}
+  if(a==='counter'){const l=last(d);offerForm('Counter-offer',{...l,rate:(t.dataset.rate||l.rate.toFixed(2)),dem:t.dataset.dem||l.dem},`data-deal="${d.id}"`,d.chrt,dpf(d))}
   if(a==='accept'&&!t.dataset.bound){const o=last(d),sh=ship(d.ship),cg=cargo(d.cargo);bind({title:'Accept main terms',cta:'Accept main terms',rows:[['With',other(d).name],['Ship',sh.name],['Cargo',`${n0(cg.qty)} t ${cg.what}, ${cg.load} → ${cg.disch}`],['Laycan',range(cg.from,cg.to)],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Subjects',o.subj||'None']],note:'The deal is fixed once both sides lift subjects.',run:()=>{const b=document.createElement('button');b.dataset.act='accept';b.dataset.deal=d.id;b.dataset.bound='1';document.body.appendChild(b);b.click();b.remove()}});return}
   if(a==='accept'){close();d.status='subs';d.subs={};if(d.sim){d.subs[d.owner]=1;const A=S.ag&&S.ag[S.me];if(A)A.msgs.push({by:'ai',t:`Main terms agreed at $${last(d).rate.toFixed(2)}/t. ${co(d.owner).name} has lifted their subjects. Lift yours to fix the deal.`,card:{k:'deal',id:d.id},at:now()})}const sh=ship(d.ship),cg=cargo(d.cargo);log(`${co(S.me).name} accepted main terms on ${sh.name} / ${cg.what} at $${last(d).rate.toFixed(2)}/t. On subjects.`,[d.owner,d.chrt]);render();toast('Main terms agreed. Now lift subjects.')}
   if(a==='decline'){d.status='declined';log(`${co(S.me).name} declined on ${ship(d.ship).name} / ${cargo(d.cargo).what}`,[d.owner,d.chrt]);render();toast('Declined')}
@@ -2532,15 +2612,17 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(f.id==='ltstopf'){const d=deal(f.dataset.deal);if(lts(v.to)<=lts(v.from)){toast('The stoppage must end after it starts');return}ltOf(d)[d.lt.tab].stops.push({from:v.from,to:v.to,why:v.why.slice(0,40),ex:+v.ex});ltOf(d)[d.lt.tab].stops.sort((a,b)=>lts(a.from)-lts(b.from));ltReset(d);ltRepaint(d);toast('Stoppage added');return}
   if(f.id==='ltform')return;
   if(f.id==='bindf'){if(v.pin!==DEMOPIN){$('#binderr').textContent='That PIN is not right. Try again.';const i=f.querySelector('input');i.value='';i.focus();return}bindDone();return}
+  if(f.id==='pfform'){Object.assign(pfMine(),{form:v.form,tol:v.tol,lt:v.lt,addcom:v.addcom});render();toast('Main terms saved. New offers use them.');return}
   if(f.id==='oform'){const firm=new Date(Date.now()+(+v.hrs)*36e5);firm.setMinutes(firm.getMinutes()-firm.getTimezoneOffset());
-    const o={by:S.me,rate:+v.rate,dem:+v.dem,lr:+v.lr,dr:+v.dr,pay:v.pay,subj:v.subj,firm:firm.toISOString().slice(0,16),at:now()};
+    if(v.excs===undefined)v.excs=new FormData(f).getAll('exc').join(',');delete v.exc;const exc=v.excs?v.excs.split(','):[];
+    const o={by:S.me,rate:+v.rate,dem:+v.dem,lr:+v.lr,dr:+v.dr,tol:v.tol,lt:v.lt,addcom:v.addcom,exc,pay:v.pay,subj:v.subj,firm:firm.toISOString().slice(0,16),at:now()};
     const dd0=f.dataset.deal&&deal(f.dataset.deal),sh0=dd0?ship(dd0.ship):ship(f.dataset.ship),cg0=dd0?cargo(dd0.cargo):cargo(f.dataset.cargo);
     if(!f.dataset.bound){const fd=f.dataset;bind({title:dd0?'Send counter-offer':'Send firm offer',cta:dd0?'Send counter-offer':'Send firm offer',
-      rows:[['To',dd0?other(dd0).name:co(S.me===sh0.co?cg0.co:sh0.co).name],['Ship',sh0.name],['Cargo',`${n0(cg0.qty)} t ${cg0.what}, ${cg0.load} → ${cg0.disch}`],['Laycan',range(cg0.from,cg0.to)],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg0.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Firm until',`${dd(o.firm)} ${o.firm.slice(11,16)}`]],
+      rows:[['To',dd0?other(dd0).name:co(S.me===sh0.co?cg0.co:sh0.co).name],['Ship',sh0.name],['Cargo',`${n0(cg0.qty)} t ${cg0.what}, ${cg0.load} → ${cg0.disch}`],['Laycan',range(cg0.from,cg0.to)],['Freight',`$${o.rate.toFixed(2)}/t · ${usd(o.rate*cg0.qty)}`],['Demurrage',`${usd(o.dem)}/day`],['Terms',`${o.tol} · ${o.lt} · add. comm. ${o.addcom}`],['Rider',exc.length?exc.map(clTitle).join(', ')+' changed':'As in their pro forma'],['Firm until',`${dd(o.firm)} ${o.firm.slice(11,16)}`]],
       note:'If they accept before it expires, the main terms are agreed. You can withdraw it until then.',
       run:()=>{const g=document.createElement('form');g.id='oform';Object.assign(g.dataset,fd,{bound:'1'});for(const[k,val]of Object.entries(v)){const i=document.createElement('input');i.name=k;i.value=val;g.appendChild(i)}document.body.appendChild(g);g.requestSubmit();g.remove()}});return}
     if(f.dataset.deal){const d=deal(f.dataset.deal);d.offers.push(o);d.turn=S.me===d.owner?d.chrt:d.owner;log(`${m.name} countered on ${ship(d.ship).name} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);close();render();toast('Counter-offer sent')}
-    else{const sh=ship(f.dataset.ship),cg=cargo(f.dataset.cargo);const d={id:nid('d'),ship:sh.id,cargo:cg.id,owner:sh.co,chrt:cg.co,status:'neg',turn:S.me===sh.co?cg.co:sh.co,stage:0,subs:{},rated:{},offers:[o],msgs:[]};S.deals.push(d);log(`${m.name} sent a firm offer on ${sh.name} / ${cg.what} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);close();go('deal-'+d.id);toast('Firm offer sent')}}
+    else{const sh=ship(f.dataset.ship),cg=cargo(f.dataset.cargo);const d={id:nid('d'),ship:sh.id,cargo:cg.id,owner:sh.co,chrt:cg.co,status:'neg',turn:S.me===sh.co?cg.co:sh.co,stage:0,subs:{},rated:{},offers:[o],msgs:[],pf:JSON.parse(JSON.stringify(pfOf(cg.co)))};S.deals.push(d);log(`${m.name} sent a firm offer on ${sh.name} / ${cg.what} at $${o.rate.toFixed(2)}/t`,[d.owner,d.chrt]);close();go('deal-'+d.id);toast('Firm offer sent')}}
   if(f.id==='pform'){const perr=t=>{const p=$('#perr');if(p)p.textContent=t;else toast(t)};if(v.to<v.from){perr('The end date is before the start date.');return}
     if(m.type==='Owner')S.ships.push({id:nid('p'),co:m.id,name:v.name,cls:v.cls,dwt:+v.dwt,built:+v.built,flag:v.flag,gear:v.gear,port:v.port,from:v.from,to:v.to,ais:0,st:'open'});
     else{if(v.load===v.disch){perr('Pick a discharge port that is different from the load port.');return}S.cargoes.push({id:nid('k'),co:m.id,what:v.what,qty:+v.qty,load:v.load,disch:v.disch,lr:+v.lr,dr:+v.dr,from:v.from,to:v.to,idea:+v.idea,st:'open'})}
