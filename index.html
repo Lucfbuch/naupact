@@ -2867,11 +2867,11 @@ function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-her
   const pb=$('#nxpause');if(pb){pb.setAttribute('aria-pressed',String(HERO.paused));pb.onclick=()=>{HERO.paused=!HERO.paused;pb.setAttribute('aria-pressed',String(HERO.paused));pb.setAttribute('aria-label',HERO.paused?'Play the background animation':'Pause the background animation');pb.innerHTML=HERO.paused?'▶':'❚❚'}}
   HERO.raf=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(HERO)HERO.vis=!document.hidden});
-function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why tenders</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
+function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why a marketplace</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
 <div class="nx-right"><button class="nx-planlink nx-qalink" data-act="lpto" data-to="rp-qa">Questions</button><a class="nx-planlink" href="#plan">Business plan</a><button type="button" class="nx-mic" data-act="cp" aria-label="Ask Naupact">✦</button><button type="button" class="nx-mic" data-act="support" aria-label="Call support 24/7">☎</button><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
 <section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
-<div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
+<div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: one marketplace where verified cargo owners and shipowners find each other, compete in sealed tenders, and fix, sign and settle in one place. Handysize dry bulk, Baltic and North Sea.</p>
 </div>
 <!-- Hero film: Adobe Stock #652253109 (licensed asset; no on-page credit needed) --></section>`}
 
@@ -2922,14 +2922,14 @@ ${vJourney()}
 ${sheet}
 </div></div></section>
 
-${A_(`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>Competition moves the rate more than commission does</h2>
+${A_(`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>A marketplace, not a phone list</h2>
 <div class="rp-rows">
-<div class="rp-row"><b>~6%</b><p>under the spot rate in BHP’s first online freight auction in 2017. Thirteen owners that BHP had vetted placed more than 50 bids in an hour.</p></div>
-<div class="rp-row"><b>$1.5k–3.5k</b><p>is the cost of onboarding one counterparty, and every company that trades with them pays it again.</p></div>
-<div class="rp-row"><b>2.5%</b><p>of freight goes to brokers when owner and charterer each use one. On Naupact the owner pays 0.5% and the charterer pays nothing.</p></div></div>
-<p class="rp-note">BHP could build its own platform and vet its own pool of owners. <b>Naupact gives every charterer one.</b></p></div></section>`,`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>Less commission, secured freight, new charterers</h2>
+<div class="rp-row"><b>Every owner</b><p>whose ship fits sees your cargo, not only the ones your broker happens to call. When BHP opened its first online freight auction in 2017, 13 vetted owners placed more than 50 bids in an hour and it fixed almost 6% under spot.</p></div>
+<div class="rp-row"><b>Checked once</b><p>Onboarding one counterparty costs $1.5k–3.5k today, and every company that trades with them pays it again. On Naupact each member is verified once, for everyone.</p></div>
+<div class="rp-row"><b>One place</b><p>Find, negotiate, sign, track and settle without leaving it: tender, recap, charter party, B/L, escrow and laytime. The owner pays 0.5% instead of 2.5% in commission, and the charterer pays nothing.</p></div></div>
+<p class="rp-note">BHP built its own marketplace and vetted its own pool of owners. <b>Naupact is that marketplace for every charterer.</b></p></div></section>`,`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>A marketplace for your open positions</h2>
 <div class="rp-rows">
-<div class="rp-row"><b>0.5%</b><p>is all you pay to fix a voyage on Naupact. With a broker on each side, about 2.5% of freight goes in commission today.</p></div>
+<div class="rp-row"><b>Every charterer</b><p>with a cargo that fits your ship can find you, not only the ones who already know you. Cargoes come to you as tender invitations, and you fix for 0.5% instead of the usual 2.5% in commission.</p></div>
 <div class="rp-row"><b>95%</b><p>of the freight is paid to you as soon as the escrow bank confirms the charterer’s money, at the moment the B/L is released. No chasing freight.</p></div>
 <div class="rp-row"><b>$1.5k–3.5k</b><p>is what a charterer spends checking a new counterparty. Your verified passport saves them that, so charterers who don’t know you yet can fix with you straight away.</p></div></div>
 <p class="rp-note">Big charterers already run online freight tenders with owners they have vetted. <b>Naupact puts your ships in front of all of them.</b></p></div></section>`)}
