@@ -888,6 +888,23 @@ body.lp .nx-right{gap:6px!important}body.lp .nx-right .nx-pill{flex:none;padding
 body.menuopen .top>*{margin-left:0!important;margin-right:0!important;width:auto}
 .wstrip{flex-wrap:wrap;align-items:flex-start}.wstrip>span:nth-child(2){flex:1 1 calc(100% - 30px);min-width:0}.wstrip .wdot{margin-top:5px}.wstrip .wgo{margin-left:auto}
 }
+@media(min-width:900px){
+body.lp .jy{padding:clamp(28px,6.5vh,64px) 0}
+body.lp .jy h2{font-size:clamp(26px,min(2.4vw,4.8vh),38px);margin-bottom:clamp(8px,1.6vh,14px)}
+body.lp .jy-kick{margin-bottom:clamp(6px,1.2vh,10px)}
+body.lp .jy-lead{font-size:clamp(15px,2.2vh,17px);margin-bottom:clamp(12px,2.6vh,22px)}
+body.lp .jy-item>summary{padding:clamp(7px,1.35vh,11px) 2px}
+body.lp .jy-ring{width:min(100%,440px,60vh)}
+body.lp .jy-in{max-width:1180px;padding:0 clamp(24px,5vw,72px);column-gap:clamp(32px,6vw,96px)}
+body.lp .jy-sup{margin-top:0}
+body.lp .rp-sec{padding:clamp(32px,7vh,68px) 0}
+body.lp .rp h2{font-size:clamp(26px,min(2.4vw,4.6vh),36px)}
+body.lp .rp .rp-wrap{padding-left:clamp(24px,5vw,72px);padding-right:clamp(24px,5vw,72px)}
+body.lp .corner{gap:10px}
+body.lp .supbtn,body.lp .cpbtn{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0}
+body.lp .supbtn span[aria-hidden],body.lp .cpbtn span{font-size:20px}body.lp .supbtn .cl,body.lp .supbtn .cs{display:none}
+}
+@media(max-width:1440px){.nx-nav button{white-space:nowrap}}@media(min-width:1181px) and (max-width:1440px){.nx-nav{gap:20px}.nx-nav button{font-size:15px}}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -918,7 +935,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </header>
 <nav id="tabbar" class="tabbar" aria-label="Quick menu"></nav>
 <main id="app"></main>
-<div class="corner"><button type="button" id="supbtn" class="supbtn" data-act="support"><span aria-hidden="true">☎</span><span class="cl">Call support 24/7</span><span class="cs">24/7</span></button><button type="button" id="cpbtn" class="cpbtn" data-act="cp" aria-expanded="false" aria-controls="cpanel"><span aria-hidden="true">✦</span> Ask Naupact</button></div>
+<div class="corner"><button type="button" id="supbtn" class="supbtn" data-act="support" title="Call support 24/7"><span aria-hidden="true">☎</span><span class="cl">Call support 24/7</span><span class="cs">24/7</span></button><button type="button" id="cpbtn" class="cpbtn" data-act="cp" aria-expanded="false" aria-controls="cpanel" title="Ask Naupact"><span aria-hidden="true">✦</span> Ask Naupact</button></div>
 <section id="cpanel" class="cpanel" hidden aria-label="Ask Naupact"></section>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mbody"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1580,18 +1597,17 @@ let JOPEN=null;
 function vJourney(openK){const ST=JSET[JR].steps,ok=openK||JOPEN||'verify',R=37,pos=JSTEPS.map((_,i)=>{const a=(-90+i*72)*Math.PI/180;return[50+R*Math.cos(a),50+R*Math.sin(a)]});
  return`<section class="jy" id="jy" aria-labelledby="jy-h"><div class="rp-wrap jy-in">
 <div class="jy-head"><p class="jy-kick">How Naupact works</p><h2 id="jy-h">One cargo, from first check to final payment</h2>
-<div class="jy-role" role="group" aria-label="Show it for"><button data-act="jyrole" data-r="chrt" aria-pressed="${JR==='chrt'}">I own cargo</button><button data-act="jyrole" data-r="owner" aria-pressed="${JR==='owner'}">I own a ship</button></div><p class="jy-lead">${JSET[JR].lead}</p></div>
+<p class="jy-lead">${JSET[JR].lead}</p></div>
 <div class="jy-list">${ST.map(([k,t,d,ls],i)=>`<details class="jy-item" data-j="${k}"${k===ok?' open':''}><summary><span class="jy-n">${i+1}</span>${t}<span class="jy-more">More</span></summary><p>${d}</p><div class="jy-links">${ls.map(jLink).join('')}</div></details>`).join('')}
-<details class="jy-item jy-always" data-j="watch"${ok==='watch'?' open':''}><summary><span class="jy-n">${jIco('watch')}</span>AI watch, at every step<span class="jy-more">More</span></summary><p>Reads every document, offer and message, and flags what may be worth checking: green looks fine, orange is worth checking, red means check now. Hints, not facts, and you decide.</p><div class="jy-links">${jLink(['Questions about the AI','qa','ai'])}</div></details>
-<details class="jy-item jy-always" data-j="support"${ok==='support'?' open':''}><summary><span class="jy-n">${jIco('support')}</span>A real person, 24/7<span class="jy-more">More</span></summary><p>Call the duty desk any time, weekends included.</p><div class="jy-links"><button class="jlink" data-act="support">Call support 24/7 →</button></div></details></div>
+</div>
 <div class="jy-right"><div class="jy-ring" role="group" aria-label="The five steps">
 <svg class="jy-svg" viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="jyar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 1L8 5 0 9z" fill="#9fd3ee"/></marker></defs>
 <circle cx="50" cy="50" r="${R}" class="jy-orbit"/>${pos.map((p,i)=>{const a1=(-90+i*72+19)*Math.PI/180,a2=(-90+i*72+53)*Math.PI/180;return`<path d="M${50+R*Math.cos(a1)} ${50+R*Math.sin(a1)}A${R} ${R} 0 0 1 ${50+R*Math.cos(a2)} ${50+R*Math.sin(a2)}" class="jy-arc" marker-end="url(#jyar)"/>`}).join('')}
 ${pos.map(p=>`<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}" class="jy-spoke"/>`).join('')}
 <circle r="1.6" class="jy-cargo"><animateMotion dur="14s" repeatCount="indefinite" path="M50 ${50-R}A${R} ${R} 0 1 1 49.99 ${50-R}"/></circle></svg>
 ${ST.map(([k,t],i)=>`<button class="jy-node${k===ok?' on':''}" data-act="jy" data-j="${k}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><span class="jy-ic">${jIco(k)}</span><span class="jy-lb">${t}</span></button>`).join('')}
-<button class="jy-node jy-mid${ok==='watch'?' on':''}" data-act="jy" data-j="watch" style="left:50%;top:50%"><span class="jy-ic">${jIco('watch')}</span><span class="jy-lb">AI watch</span></button></div>
-<button class="jy-sup" data-act="jy" data-j="support">${jIco('support')}<span>Real people, 24/7</span></button></div></div></section>`}
+<button class="jy-node jy-mid" data-act="qaopen" data-sub="ai" title="What AI watch does" style="left:50%;top:50%"><span class="jy-ic">${jIco('watch')}</span><span class="jy-lb">AI watch</span></button></div>
+<button class="jy-sup" data-act="support">${jIco('support')}<span>Real people, 24/7</span></button></div></div></section>`}
 function jySel(k){const sec=$('#jy');if(!sec)return;sec.querySelectorAll('.jy-node,.jy-sup').forEach(n=>n.classList.toggle('on',n.dataset.j===k));sec.querySelectorAll('.jy-item').forEach(d=>{d.open=d.dataset.j===k})}
 function qaOpenSub(sub){const box=$('#rp-qa')||$('#app');const d=box&&box.querySelector(`.qasub[data-sub="${sub}"]`);if(!d)return;d.open=true;d.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('jy-item')&&d.open){const k=d.dataset.j;$('#jy').querySelectorAll('.jy-node,.jy-sup').forEach(n=>n.classList.toggle('on',n.dataset.j===k));$('#jy').querySelectorAll('.jy-item').forEach(x=>{if(x!==d)x.open=false})}},true);
