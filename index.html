@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#173b5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Naupact">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Naupact prototype</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Crect x='2' y='5' width='22' height='14' rx='7' fill='none' stroke='%2311638a' stroke-width='3.5'/%3E%3Crect x='16' y='5' width='22' height='14' rx='7' fill='none' stroke='%23b8232f' stroke-width='3.5'/%3E%3Cpath d='M24 12A7 7 0 0 1 17 19' fill='none' stroke='%2311638a' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -837,6 +844,50 @@ body.lp .rp-board dd{font-size:26px}body.lp .rp-tapefoot b,body.lp .rp-terms dd{
 body.lp .rp-btn.rp-big{min-height:48px;font-size:16px}
 body.lp .qasub>summary{padding:11px 4px}body.lp .qat b{font-size:17px}body.lp .qat span{font-size:14px}
 }
+.mbtn,.tabbar,.nx-mic{display:none}
+.aphero .chips .chip{white-space:normal;text-align:left;height:auto;min-height:36px;max-width:100%;line-height:1.3;padding-top:6px;padding-bottom:6px}
+@media(max-width:760px){
+body:not(.lp):not(.pub) .top{position:sticky;top:0;z-index:30}
+body:not(.lp):not(.pub) .top .bar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;height:56px;padding:0 10px 0 14px;max-width:none}
+body:not(.lp):not(.pub) .logo{flex-wrap:nowrap}body:not(.lp):not(.pub) .logo svg{width:36px;height:22px}body:not(.lp):not(.pub) .logo b{font-size:19px}body:not(.lp):not(.pub) .logo small{display:none}
+body:not(.lp):not(.pub) .watchb{margin-left:auto;padding:7px 9px;gap:6px}body:not(.lp):not(.pub) .watchb .wtxt{display:none}
+body:not(.lp):not(.pub) .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:40px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 10px;cursor:pointer;font:700 12px Inter,sans-serif}
+.mm-i,.mm-i::before,.mm-i::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s}.mm-i::before,.mm-i::after{content:'';position:absolute;left:0}.mm-i::before{top:-6px}.mm-i::after{top:6px}
+body.menuopen .mm-i{background:transparent}body.menuopen .mm-i::before{top:0;transform:rotate(45deg)}body.menuopen .mm-i::after{top:0;transform:rotate(-45deg)}
+body:not(.lp):not(.pub) #nav,body:not(.lp):not(.pub) .demobox,body:not(.lp):not(.pub) .toplogout{display:none}
+body:not(.lp):not(.pub) .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0000000d}
+.tabbar a,.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;color:var(--mute);text-decoration:none;font:600 11px/1.1 Inter,sans-serif;background:none;border:0;cursor:pointer;border-radius:10px}
+.tabbar a.on,.tabbar button.on{color:var(--pri)}.tabbar a.on svg{stroke-width:2.1}
+.tabbar span{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar i{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font:700 10.5px/17px Inter,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+body:not(.lp):not(.pub) main#app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body:not(.lp):not(.pub) .corner{bottom:calc(72px + env(safe-area-inset-bottom));right:12px}
+body:not(.lp):not(.pub) .supbtn{display:none}
+.cpbtn{width:52px;height:52px;padding:0;justify-content:center;font-size:0;border-radius:50%}.cpbtn span{font-size:20px}
+body.lp .supbtn{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;font-size:0}body.lp .supbtn span[aria-hidden]{font-size:20px}body.lp .supbtn .cs,body.lp .supbtn .cl{display:none}
+body.lp .corner{flex-direction:column;gap:10px}
+body:not(.lp):not(.pub) .cpanel{top:56px;bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;height:auto;width:auto;border-radius:0;border-left:0;border-right:0}
+body.menuopen{overflow:hidden}
+body.menuopen .top{position:fixed!important;inset:0;overflow-y:auto;background:var(--paper);display:flex;flex-direction:column;align-items:stretch;z-index:80}body.menuopen .top>*{width:auto;max-width:none;align-self:stretch}
+body.menuopen #nav{display:flex!important;flex-direction:column;gap:14px;padding:8px 12px;max-width:none;overflow:visible}
+body.menuopen #nav .ng{display:flex;flex-direction:column;gap:2px}body.menuopen #nav .ngk{display:block;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:6px 12px}
+body.menuopen #nav a{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;border-radius:12px;border:0;font-size:17px;font-weight:500;color:var(--ink)}
+body.menuopen #nav a.on{background:var(--pri);color:var(--onpri);font-weight:600}
+body.menuopen .demobox{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;margin:8px 12px 24px;padding:14px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);max-width:none}
+body.menuopen .demobox .demobody{display:flex!important;flex-direction:column;gap:10px}body.menuopen .demok{pointer-events:none}body.menuopen .demok::after{content:''}
+body.menuopen .demobox .who{display:flex;flex-direction:column;gap:6px}body.menuopen .demobox .who select{width:100%;max-width:none;min-height:44px;font-size:16px}
+body.menuopen .demorow{display:flex;justify-content:space-between;align-items:center}
+body.menuopen .tabbar,body.menuopen .corner,body.menuopen .watchb{display:none!important}
+.scroll table th:first-child,.scroll table td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--line)}
+.cols[style*='grid-template-columns']{grid-template-columns:1fr!important}
+body.lp .corner{display:none}
+body.lp .cpanel{top:64px;bottom:0;left:0;right:0;height:auto;width:auto;border-radius:0}
+body.menuopen .msup{margin-left:auto}
+body.lp .nx-right{gap:6px!important}body.lp .nx-right .nx-pill{flex:none;padding:0 14px;white-space:nowrap}
+.nx-mic{display:inline-grid!important;place-items:center;flex:none;padding:0;min-height:0;line-height:1;width:38px;height:38px;border-radius:50%;border:1.5px solid #14181f;background:#fff;color:#14181f;font-size:16px;cursor:pointer;margin:0}
+body.menuopen .top>*{margin-left:0!important;margin-right:0!important;width:auto}
+.wstrip{flex-wrap:wrap;align-items:flex-start}.wstrip>span:nth-child(2){flex:1 1 calc(100% - 30px);min-width:0}.wstrip .wdot{margin-top:5px}.wstrip .wgo{margin-left:auto}
+}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -855,6 +906,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <b>Naupact</b><small id="desklab">Verified chartering</small></a>
     <button type="button" id="watchb" class="watchb" data-act="watch" hidden></button>
     <a class="toplogout" href="#welcome"><span aria-hidden="true">←</span> Log out to the homepage</a>
+    <button type="button" class="mbtn msup" data-act="support" aria-label="Call support 24/7"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><small>24/7</small></button>
+    <button type="button" class="mbtn mmenu" data-act="mmenu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mm-i" aria-hidden="true"></span></button>
   </div>
   <nav id="nav" aria-label="Main menu"></nav>
   <div class="demobox" role="group" aria-label="Demo controls">
@@ -863,6 +916,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <div class="demorow"><a class="aboutlink" href="#welcome">Log out</a><button type="button" class="btn ghost sm" data-act="reset">Reset demo</button></div></div>
   </div>
 </header>
+<nav id="tabbar" class="tabbar" aria-label="Quick menu"></nav>
 <main id="app"></main>
 <div class="corner"><button type="button" id="supbtn" class="supbtn" data-act="support"><span aria-hidden="true">☎</span><span class="cl">Call support 24/7</span><span class="cs">24/7</span></button><button type="button" id="cpbtn" class="cpbtn" data-act="cp" aria-expanded="false" aria-controls="cpanel"><span aria-hidden="true">✦</span> Ask Naupact</button></div>
 <section id="cpanel" class="cpanel" hidden aria-label="Ask Naupact"></section>
@@ -2228,6 +2282,14 @@ const tCgs=m=>S.cargoes.filter(x=>(m.type==='Broker'?(m.clients||[]).includes(x.
 const roleNote=(h,role)=>`<h1>${h}</h1><div class="note info">This page is part of the ${DESK[role].toLowerCase()}, for ${role==='Owner'?'shipowners':role==='Charterer'?'charterers':'brokers'}. <a href="#home">Back to your desk</a></div>`;
 function needsFor(dl,id){if(dl.status==='neg')return dl.turn===id;if(dl.status==='subs')return!dl.subs[id];
   if(dl.status==='fixed'){if(dl.stage<5){if(dl.stage===2&&dl.esc&&dl.esc.st==='pending')return false;const w=STAGES[dl.stage+1][2];return(w==='owner'&&dl.owner===id)||(w==='chrt'&&dl.chrt===id)}return!dl.rated[id]}return false}
+const TABI={home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',cargoes:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',fleet:'<path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V9h8l3 6M10 9V5"/>',ships:'<path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V9h8l3 6M10 9V5"/>',tenders:'<path d="M4 20h16"/><path d="M6 16V8M10 16V5M14 16v-6M18 16v-3"/>',deals:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',messages:'<path d="M4 5h16v11H9l-5 4z"/>',admin:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',support:'<path d="M5 13v-1a7 7 0 0114 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',members:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M21 20c0-3-1.8-5.3-4.5-5.9"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>',agent:'<path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+function renderTabs(list,base,badge,ad){const t=$('#tabbar');if(!t)return;const ks=list.map(x=>x[0]);
+ const want=ad?['home','admin','support','members']:['home',ks.includes('fleet')?'fleet':ks.includes('cargoes')?'cargoes':ks.includes('clients')?'clients':'agent','tenders','deals'];
+ const pick=want.filter(k=>ks.includes(k)).concat(ks.filter(k=>!want.includes(k))).slice(0,4);
+ const lab=k=>{const x=list.find(y=>y[0]===k);return x?x[1].replace('Verification queue','Queue').replace('Overview','Home'):k};
+ t.innerHTML=pick.map(k=>{const n=badge(k);return`<a href="#${k}" class="${base===k?'on':''}"${base===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABI[k]||TABI.more}</svg><span>${esc(lab(k))}</span>${n?`<i>${n}</i>`:''}</a>`}).join('')+`<button type="button" data-act="mmenu" class="${pick.includes(base)?'':'on'}" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${TABI.more}</svg><span>More</span></button>`}
+function mMenu(open){document.body.classList.toggle('menuopen',open);document.querySelectorAll('[data-act=mmenu]').forEach(b=>b.setAttribute('aria-expanded',open));if(open){const a=document.querySelector('#nav a.on')||document.querySelector('#nav a');if(a)a.focus()}}
+window.addEventListener('hashchange',()=>{if(document.body.classList.contains('menuopen'))mMenu(false)});
 function renderNav(){const ad=S.me==='admin',m=me(),c=co(S.me);const need=myDeals().filter(needsMe).length;
   const v0=S.view.split('-')[0],base=v0==='deal'?'deals':v0==='member'?(ad?'members':''):v0==='tender'?'tenders':v0==='msg'?'messages':S.view;
   const list=ad?NAVS.admin:NAVS[m?m.type:'Owner']||NAVS.Owner;
@@ -2236,6 +2298,7 @@ function renderNav(){const ad=S.me==='admin',m=me(),c=co(S.me);const need=myDeal
   $('#nav').innerHTML=grp.map(([g,items])=>`<div class="ng ${g==='Tools'?'tools':''}"><span class="ngk" aria-hidden="true">${g}</span>${items.map(([k,l])=>{const n=badge(k),q=k==='messages';return`<a href="#${k}" class="${base===k?'on':''}"${base===k?' aria-current="page"':''}>${l}${n?`<span class="n${q?' q':''}" aria-label="${n} ${q?'unread':'need you'}">${n}</span>`:''}</a>`}).join('')}</div>`).join('');
   $('#me').innerHTML=S.companies.map(x=>`<option value="${x.id}" ${S.me===x.id?'selected':''}>${esc(x.name)} (${x.roles&&x.roles.length>1?'Owner and charterer':x.type})</option>`).join('')+`<option value="admin" ${ad?'selected':''}>Naupact admin (verification team)</option>`;
   const ds=$('#desk'),roles=c&&c.roles||[];if(ds){ds.hidden=roles.length<2||S.view==='welcome';ds.innerHTML=roles.length<2?'':roles.map(r=>`<button type="button" data-act="desk" data-r="${r}" aria-pressed="${m&&m.type===r}">${DESK[r]}</button>`).join('')}
+  renderTabs(grp.flatMap(g=>g[1]),base,badge,ad);
   const lab=$('#desklab');if(lab)lab.textContent=ad?'Compliance desk':m?DESK[m.type]||'':'';document.body.dataset.desk=ad?'admin':m?m.type:'';watchBtn()}
 const pipeHtml=i=>`<span class="pipe" role="img" aria-label="Step ${i+1} of 5: ${PIPE[i]}">${PIPE.map((p,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span>`;
 function deskHead(m){const more=m.roles&&m.roles.length>1?` · also ${m.roles.filter(r=>r!==m.type).map(r=>r.toLowerCase()).join(', ')}`:'';
@@ -2806,7 +2869,7 @@ function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-her
 document.addEventListener('visibilitychange',()=>{if(HERO)HERO.vis=!document.hidden});
 function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why tenders</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
-<div class="nx-right"><button class="nx-planlink nx-qalink" data-act="lpto" data-to="rp-qa">Questions</button><a class="nx-planlink" href="#plan">Business plan</a><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
+<div class="nx-right"><button class="nx-planlink nx-qalink" data-act="lpto" data-to="rp-qa">Questions</button><a class="nx-planlink" href="#plan">Business plan</a><button type="button" class="nx-mic" data-act="cp" aria-label="Ask Naupact">✦</button><button type="button" class="nx-mic" data-act="support" aria-label="Call support 24/7">☎</button><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
 <section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
 <div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
 </div>
@@ -2819,7 +2882,7 @@ function lpChooser(){return`<section class="lpch${AUD?' done':''}" id="lpchoose"
 <div class="lpch-pills nx-pills nx-link" role="group" aria-label="Choose your side"><button class="nx-pill nx-blue${AUD==='chrt'?' sel':''}" data-act="aud" data-r="chrt" aria-pressed="${AUD==='chrt'}">I own cargo</button><button class="nx-pill nx-red${AUD==='owner'?' sel':''}" data-act="aud" data-r="owner" aria-pressed="${AUD==='owner'}">I own a ship</button></div>
 <p class="lpch-sub">${AUD?`Showing Naupact for ${AUD==='owner'?'shipowners':'cargo owners'}. You can switch at any time.`:'Pick one, and the rest of the page is written for you.'}</p>
 ${AUD?'<span class="lpch-down" aria-hidden="true">↓</span>':''}</div></section>`}
-function lpSetAud(r,scroll){AUD=r;JR=r;try{sessionStorage.setItem('np-aud',r)}catch(e){}const ch=$('#lpchoose'),m=$('#rpmain');if(!ch||!m){render();return}
+function lpSetAud(r,scroll){AUD=r;JR=r;document.body.classList.remove('lplocked');try{sessionStorage.setItem('np-aud',r)}catch(e){}const ch=$('#lpchoose'),m=$('#rpmain');if(!ch||!m){render();return}
  const op=document.querySelector('#jy .jy-item[open]');JOPEN=op?op.dataset.j:null;vWelcome();ch.outerHTML=lpChooser();$('#rpmain').outerHTML=lpMain();JOPEN=null;if(typeof drawDoubt==='function')drawDoubt();
  if(scroll){const j=$('#jy');if(j)setTimeout(()=>j.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'}),60)}}
 function lpCalc(){const fr=LPC.qty*LPC.rate,sv=fr*LPC.pct/100;if(AUD==='owner')return{fr,sv:fr*BROKER,cm:fr*FEE,keep:fr*(BROKER-FEE)*LPC.n};return{fr,sv,cm:fr*(BROKER-FEE),keep:sv*LPC.n}}
@@ -3099,7 +3162,7 @@ function render(){relSweep();const h=location.hash.slice(1);if(!h&&S.view!=='wel
   if(S.me==='admin'&&!ADMINV.includes(S.view)&&S.view!=='welcome'&&!S.view.startsWith('plan')&&!S.view.startsWith('member-')&&!S.view.startsWith('support-')&&!S.view.startsWith('verify-'))S.view='home';
   if(S.me!=='admin'&&S.view==='admin')S.view='home';
   {const[v0,i0]=S.view.split('-');if((v0==='deal'||v0==='msg')&&i0)markSeen(deal(i0))}
-  renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome'||v==='plan');document.body.classList.toggle('planpg',v==='plan');$('#app').classList.toggle('full',v==='map'||v==='welcome'||v==='plan');
+  renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome'||v==='plan');document.body.classList.toggle('lplocked',v==='welcome'&&!AUD);document.body.classList.toggle('planpg',v==='plan');$('#app').classList.toggle('full',v==='map'||v==='welcome'||v==='plan');
   const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin,help:vHelp,support:()=>vSupport(),contract:()=>vContract()}[v];
   $('#app').innerHTML=(v==='welcome'||v==='plan'||v==='verify'?'':supBanner())+(v==='plan'?vPlan(id):v==='support'&&id?vSupport(id):v==='verify'?vVerify(id):v==='contract'&&id?vContract(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'||v==='plan'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
   const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}if(v==='plan')planMount();save()}
@@ -3506,6 +3569,7 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
   if(a==='evview'){e.preventDefault&&e.preventDefault();evView(d,+t.dataset.s);return}
   if(a==='disp'){dispStart(d);return}
   if(a==='payhelp'){payHelp();return}
+  if(a==='mmenu'){mMenu(!document.body.classList.contains('menuopen'));return}
   if(a==='jy'){jySel(t.dataset.j);return}
   if(a==='jyrole'){lpSetAud(t.dataset.r,false);const b=$(`#jy [data-act=jyrole][data-r=${JR}]`);if(b)b.focus();return}
   if(a==='aud'){lpSetAud(t.dataset.r,true);return}
@@ -3614,7 +3678,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&BPOK&&(BPC.sel||BPC.leg)&&S.view.startsWith('plan')&&!$('#modal.on'))bpClose()});
 document.addEventListener('keydown',e=>{if(e.target.id==='agentq'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
 document.addEventListener('change',e=>{const el=e.target,k=el.dataset&&el.dataset.fk;if(!k)return;const f=fState(k);f[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;render()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(CP.open&&!$('#modal').classList.contains('show')){CP.open=false;cpRender();return}close();const r=$('#mres');if(r&&!r.hidden){r.hidden=true;return}if(MAPSEL)unpick()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('menuopen')){mMenu(false);return}if(CP.open&&!$('#modal').classList.contains('show')){CP.open=false;cpRender();return}close();const r=$('#mres');if(r&&!r.hidden){r.hidden=true;return}if(MAPSEL)unpick()}});
 window.addEventListener('resize',()=>{clearTimeout(sizeMap.t);sizeMap.t=setTimeout(sizeMap,120)});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));const m=me();
   if(f.id==='cpform'){const i=$('#cpq');cpAsk(i.value);return}
@@ -3701,6 +3765,7 @@ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#b9
 document.addEventListener('change',e=>{const lb=e.target.closest&&e.target.closest('label.pxf,label.pxmiss');if(lb&&e.target.tagName==='SELECT'){lb.classList.remove('pxf','pxmiss');lb.classList.add('pxedit');const sm=lb.querySelector('.pxsrc');if(sm)sm.textContent='Set by you.'}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 {let first=true;try{first=!sessionStorage.getItem('fw-landed');sessionStorage.setItem('fw-landed','1')}catch(e){}
+ if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)first=false;
  if(first&&!/^#((deal|member|tender|verify|plan)-|plan$)/.test(location.hash)){try{history.replaceState(null,'','#welcome')}catch(e){}S.view='welcome'}}
 render();for(const t of S.tenders||[])if(t.status==='live')tRun(t.id);
 }
