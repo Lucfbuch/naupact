@@ -551,6 +551,8 @@ body:not(.lp) .gmap{height:100vh}
 .mterms td{padding:6px 0}.mterms th{text-align:left;color:var(--mute);font-weight:600;padding:6px 12px 6px 0}
 .nx-nav a{padding:6px 0;font:500 16px/1 Archivo,Inter,system-ui,sans-serif;color:#14181f;text-decoration:none;border-bottom:1.5px solid transparent}
 .nx-nav a:hover,.nx-nav a[aria-current]{border-bottom-color:#14181f}
+@media (max-width:1180px){.nx-qalink{display:none!important}}@media (max-width:1180px){.nx-nav button{font-size:14px;white-space:nowrap}.nx-nav{gap:14px}}.nx-pill{white-space:nowrap}@media (max-width:420px){.nx-planlink{font-size:14px}}#rp-qa{scroll-margin-top:80px}
+.nx-qalink{background:none;border:0;border-bottom:1.5px solid transparent!important;cursor:pointer;margin-right:18px}.nx-qalink:hover{border-bottom-color:#14181f!important}
 .nx-planlink{font:500 15px/1 Archivo,Inter,system-ui,sans-serif;color:#14181f;text-decoration:none;padding:8px 2px;border-bottom:1.5px solid #14181f;white-space:nowrap}
 .bp{max-width:1440px;margin:0 auto;padding:0 max(4vw,20px) 64px;color:#14181f;font-family:Inter,system-ui,sans-serif}
 .bp-intro{max-width:880px;padding:44px 0 18px}
@@ -698,6 +700,16 @@ label.pxmiss .pxsrc{color:var(--warn);font-weight:600}label.pxedit .pxsrc{color:
 #mbody:has(.payhelp){width:min(760px,100%)}
 .payqa{margin-top:14px}.payqa details{border-top:1px solid var(--line);padding:10px 0}.payqa details:last-child{border-bottom:1px solid var(--line)}.payqa summary{cursor:pointer;font-weight:600}.payqa p{margin:8px 0 2px;color:var(--mute);max-width:60ch}
 #rp-pay .payqa details{border-color:var(--rline)}#rp-pay .payqa p{color:var(--rink);opacity:.85}.rp-vidfig{margin:0}.rp-vidfig figcaption{font-size:14px;opacity:.7;margin-top:8px}
+.qa{--qal:color-mix(in srgb,currentColor 16%,transparent)}.qasearch input{width:100%;padding:12px 14px;border:1px solid var(--qal);border-radius:10px;font:inherit;background:transparent;color:inherit;margin-bottom:10px}
+.qasub{border-top:1px solid var(--qal)}.qasub:last-of-type{border-bottom:1px solid var(--qal)}
+.qasub>summary{display:flex;align-items:center;gap:14px;padding:16px 4px;cursor:pointer;list-style:none}.qasub>summary::-webkit-details-marker{display:none}
+.qasub>summary::after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;opacity:.6;transition:transform .2s;flex:none}.qasub[open]>summary::after{transform:rotate(225deg);margin:4px 6px 0 0}
+.qat{flex:1;display:flex;flex-direction:column;gap:2px}.qat b{font-size:19px;font-weight:600}.qat span{font-size:15px;opacity:.7}
+.qan{font-size:13px;font-weight:600;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;background:var(--qal);flex:none}
+.qaqs{padding:0 0 12px 16px;border-left:2px solid var(--qal);margin:0 0 14px 6px}
+.qaq{border-bottom:1px solid var(--qal);padding:10px 0}.qaq:last-child{border-bottom:0}.qaq>summary{cursor:pointer;font-weight:600}.qaq p{margin:8px 0 2px;opacity:.8;max-width:62ch}
+.qanone{opacity:.7}.linkb{background:none;border:0;padding:0;font:inherit;color:var(--pri);text-decoration:underline;cursor:pointer}
+@media (max-width:600px){.qat b{font-size:17px}.qat span{font-size:14px}.qaqs{padding-left:12px;margin-left:2px}}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -897,7 +909,7 @@ function estimate(o){const bal=route(o.open,o.load),lad=route(o.load,o.disch);
   return{bal,lad,bd,ld,pd,days,fuel,ports,canal,suez,fr,b:res(BROKER),f:res(FEE)}}
 function defaultsFrom(sh,cg){return{ship:sh?sh.id:'',open:sh?sh.port:'Aarhus',dwt:sh?sh.dwt:33500,load:cg?cg.load:'Szczecin',disch:cg?cg.disch:'Alexandria',qty:cg?cg.qty:30000,rate:cg?cg.idea:27,lr:cg?cg.lr:8000,dr:cg?cg.dr:5000,spd:12.5,cb:21,cl:23,cp:3.5,bunker:560,pl:55000,pdis:65000,canal:180000}}
 // views
-const VIEWS=[['home','Home'],['agent','Assistant'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['contract','Contract terms'],['members','Members'],['admin','Admin']];
+const VIEWS=[['home','Home'],['agent','Assistant'],['tenders','Tenders'],['cargoes','Cargoes'],['ships','Ships'],['savings','Savings'],['fleet','Fleet'],['clients','Clients'],['autopilot','Autopilot'],['map','Map'],['market','Market'],['matches','Matches'],['deals','Deals'],['messages','Messages'],['estimator','Estimator'],['passport','Verification'],['contract','Contract terms'],['members','Members'],['admin','Admin'],['help','Questions']];
 const ADMINV=['home','map','market','members','admin'];
 function gate(){const m=me();if(!m||m.status==='verified')return'';
   return`<div class="note warn">${esc(m.name)} is ${m.status==='pending'?'waiting for verification':'not verified'}. You can browse, but only verified members can post, make offers or see matches. <a href="#passport">${m.status==='pending'?'See status':'Get verified'}</a></div>`}
@@ -1115,8 +1127,75 @@ const PAYQA=[['How does the safe swap work?','The cargo owner pays freight into 
  ['What if nobody does anything?','The 5% is released automatically 3 days after discharge, unless the charterer has raised a dispute.'],
  ['Can someone change the bank details by email?','No. The bank pays only to the account on the owner’s verified passport.']];
 const payVid=()=>`<figure class="payfig"><video class="payvid" controls playsinline preload="none" poster="safe-swap.jpg" aria-label="Animation: how the safe swap works (silent, 45 seconds)"><source src="safe-swap.mp4" type="video/mp4"></video><figcaption>Silent animation, 45 s</figcaption></figure>`;
-const payQA=()=>`<div class="payqa">${PAYQA.map(([q,a,v])=>`<details><summary>${q}</summary><p>${a}</p>${v?payVid():''}</details>`).join('')}</div>`;
-function payHelp(){modal(`<div class="payhelp"><div class="row sp"><h2>How payment works</h2><button class="btn sm ghost" data-act="close">Close</button></div><p class="demo" style="margin:4px 0 12px">The safe swap: money and the B/L change hands at the same moment, so nobody has to go first.</p>${payQA()}</div>`)}
+function payHelp(){modal(`<div class="payhelp"><div class="row sp"><h2>How payment works</h2><button class="btn sm ghost" data-act="close">Close</button></div><p class="demo" style="margin:4px 0 12px">The safe swap: money and the B/L change hands at the same moment, so nobody has to go first.</p>${qaBlock({only:'pay'})}<p class="demo" style="margin-top:12px"><button class="linkb" data-act="qaall">See all questions and answers</button></p></div>`)}
+// ---- Questions and answers: subjects → questions → answers ----
+const QA=[
+ {id:'start',t:'Getting started',d:'What Naupact is, who it’s for and what it costs',qs:[
+  ['What is Naupact?','A verified exchange for dry bulk voyage charters. Cargo owners post cargoes or run tenders, verified ship owners offer their ships, and the contract and payment run in the same place.'],
+  ['Who is it for?','Companies that charter ships for their cargo (charterers, traders, producers), and ship owners and operators with dry bulk ships.'],
+  ['Do I need a broker?','No. You deal with the other side directly. If you like working with a broker, you still can.'],
+  ['How do I join?','Your company uploads its documents once. Naupact checks them, and when the checks are done you can bid, offer and fix. See “Verification and the passport”.'],
+  ['What does it cost?','Charterers pay nothing. The ship owner pays 0.5% of freight on fixed deals, instead of the usual 2.5% in broker commissions. Pricing may change before launch.'],
+  ['Is this the real product?','This site is a prototype with fictional companies and simulated checks. Changes you make are saved in your browser only.']]},
+ {id:'verify',t:'Verification and the passport',d:'What we check, how often, and who sees your documents',qs:[
+  ['What do you check?','The certificate of incorporation, ownership and the ultimate owners, the P&I certificate of entry, a bank reference, and sanctions, PEP and adverse media lists. Names are matched to the company register.'],
+  ['How often is it checked again?','Sanctions lists are screened every night. Documents are checked again when they expire.'],
+  ['Who sees my documents?','Only the results show on your passport, such as “Checked” or “Clear”. The documents themselves are seen by Naupact’s reviewers, and you can see a log of who has looked at them.'],
+  ['What is the track record?','After each fixture, both sides rate each other: pays on time, cargo as described, fair on claims. The ratings build a public record, so trust comes from real voyages.'],
+  ['How can someone check my passport is real?','Every passport has a link and a QR code. Anyone can open it to see that it is genuine and still valid.'],
+  ['Does verification mean nothing can go wrong?','No. It proves who you are dealing with. The track record and the safe swap in escrow cover the rest.']]},
+ {id:'tender',t:'Tenders and bidding',d:'How a tender runs, who can bid and how the winner is picked',qs:[
+  ['How does a tender work?','The cargo owner posts the cargo, the dates and a ceiling rate. Every verified owner whose ship fits can bid. The ladder is live for an hour, and a late bid adds two minutes. Then the cargo owner awards.'],
+  ['Who can bid?','Every verified owner whose ship fits the cargo: size, dates, age, AIS record and ballast position. There is no cap on the number of bidders. The cargo owner can narrow the list.'],
+  ['Who sees the bids?','Bidders see only their own rank and the gap to first place. Names stay hidden. The ceiling stays hidden. The cargo owner sees everything.'],
+  ['How is the winner picked?','The lowest rate wins, unless the cargo owner set a quality rule before the tender opened. Then bids are ranked on a quality-adjusted rate. The cargo owner makes the final award.'],
+  ['Is my bid binding?','Nothing is firm until the owner lifts subjects and both sides confirm the recap with their PIN.'],
+  ['What is Autopilot?','A ship owner tells Naupact what the ship must earn per day. In a tender, the agent undercuts the leading bid a tick at a time and stops at the owner’s floor. Every bid is logged, and the owner approves the result.']]},
+ {id:'quality',t:'Ship quality',d:'How a better ship can win, even at a slightly higher rate',qs:[
+  ['What is the quality score?','A score for a ship’s safety and condition, built on data such as inspections and incidents. The plan is to get it from a specialist data partner. In the prototype the scores are examples.'],
+  ['How can a better ship win at a higher rate?','The cargo owner sets a rule before the tender, for example $0.20/t per point. A 4/5 ship at $24.00 then loses to a 5/5 ship at $24.15, because the better ship’s adjusted rate is $23.95.'],
+  ['Who sees the scores?','Each bidder sees their own score and rank. The cargo owner sees everything.'],
+  ['Can the cargo owner set a minimum?','Yes. They can require a minimum score, a price per point, or both. The rule is set before the tender opens, so every bidder knows it.']]},
+ {id:'ai',t:'The AI assistant',d:'What it does for you, and what it never does on its own',qs:[
+  ['What does the assistant do?','It reads emails, cargo orders and Baltic99 ship forms, fills in the fields for you, drafts the recap and the charter party, explains clauses in plain words, and checks voyage documents against the ship’s AIS track.'],
+  ['Can it agree to a deal for me?','No. Nothing binding happens until you confirm with your PIN. Autopilot can bid inside limits you set, and you still approve the result.'],
+  ['How do I know where a value came from?','Every field it fills in shows the line it came from, such as “From: Laycan 7–12 Dec”. You check it before anything is sent.'],
+  ['What if an email tries to trick it?','Instructions hidden in an email or document are ignored and flagged. New bank details in an email are flagged and never used. Payment only goes to the account on a verified passport.'],
+  ['Can I paste in anything?','Yes. Paste an email, a cargo order or a position list, and it fills in the form. Anything it couldn’t read is marked so you can add it.']]},
+ {id:'contract',t:'Contracts and the charter party',d:'Standard forms, your own clauses, the recap and signing',qs:[
+  ['Which charter party forms can I use?','GENCON 1994, GENCON 2022, NORGRAIN 1989 and SYNACOMEX 2000, with your own rider clauses on top.'],
+  ['Can I use my own clauses?','Yes. Save your pro forma once: standard clauses, edited ones and your own. Each change shows what it does in plain words.'],
+  ['How do I see what was changed?','Every edited clause is compared word by word with the standard text, so the other side sees exactly what is different.'],
+  ['What is the recap?','A summary of every agreed term, each with where it came from. Both sides approve it with their PIN, and the charter party is drafted from it.'],
+  ['Is the plain-language reading legal advice?','No. It helps you read the clause. For legal questions, ask your lawyer or your P&I club.']]},
+ {id:'pay',t:'Payment and escrow',d:'The safe swap: money and the B/L change hands at the same moment',qs:null},
+ {id:'voyage',t:'During the voyage',d:'The B/L, the statement of facts and the AIS check',qs:[
+  ['Why do I have to add the B/L?','“Loaded” can’t be confirmed on the owner’s word alone. The bill of lading is read and checked against the fixture and the ship’s AIS track at the load port. It is also what the safe swap releases to the cargo owner.'],
+  ['What is the statement of facts?','The SOF records the times at the port: arrival, notice of readiness, berthing, start and end of discharge. The owner adds it, or the port agent emails it to the deal’s own address.'],
+  ['What does the AIS check do?','It compares the port and the times in the document with the ship’s own position reports. The charterer sees the result next to the document.'],
+  ['What if they don’t match?','The difference is flagged for both sides. It doesn’t block the step, but the charterer can dispute the 5% balance.'],
+  ['How are laytime and demurrage worked out?','From the recap terms and the SOF times. Naupact drafts the laytime statement, both sides agree it, and it is settled with the 5% balance.']]},
+ {id:'disputes',t:'Disputes',d:'What happens when something goes wrong',qs:[
+  ['What can I dispute?','After discharge: short or damaged cargo, discharge not completed, laytime and demurrage, or something else.'],
+  ['What happens to the money?','Only the 5% balance stays in escrow. The 95% was already paid at the swap.'],
+  ['Who decides?','You both agree, or an arbitrator decides under the law and arbitration clause in your charter party. Naupact doesn’t take sides.'],
+  ['What goes in the file?','The recap, the charter party, the B/L, the statement of facts, the AIS track and your messages. Both sides get the same file.']]},
+ {id:'about',t:'Naupact and your data',d:'Whose side we’re on, how we make money, and who sees what',qs:[
+  ['Is Naupact a broker?','No. Naupact doesn’t negotiate for either side. It checks who you are dealing with and gives both sides the same tools.'],
+  ['How does Naupact make money?','From a fee on fixed deals, paid by the ship owner. It doesn’t depend on the rate, so Naupact has no reason to push the rate up or down.'],
+  ['Who sees my cargo?','Cargoes in the market are shown to verified members. A tender is shown to verified owners whose ships fit. Bids are seen only by the cargo owner.'],
+  ['Can I get my data deleted?','Yes, apart from records the law says must be kept, such as anti-money-laundering checks.']]}
+];
+const qaQs=s=>s.qs||PAYQA;
+function qaBlock(o={}){const subs=o.only?QA.filter(s=>s.id===o.only):QA;
+ if(o.only)return`<div class="qa qaflat">${qaQs(subs[0]).map(([q,a,v])=>`<details class="qaq"><summary>${q}</summary><p>${a}</p>${v?payVid():''}</details>`).join('')}</div>`;
+ return`<div class="qa">${o.only?'':`<label class="qasearch"><span class="sr">Search the questions</span><input type="search" placeholder="Search, e.g. demurrage" data-qasearch></label><p class="qanone" hidden>No questions match. Try another word.</p>`}
+ ${subs.map(s=>`<details class="qasub" data-sub="${s.id}"${o.open?' open':''}><summary><span class="qat"><b>${s.t}</b><span>${s.d}</span></span><span class="qan">${qaQs(s).length}</span></summary><div class="qaqs">${qaQs(s).map(([q,a,v])=>`<details class="qaq"><summary>${q}</summary><p>${a}</p>${v?payVid():''}</details>`).join('')}</div></details>`).join('')}</div>`}
+function qaFilter(inp){const box=inp.closest('.qa'),w=inp.value.trim().toLowerCase();let any=0;
+ box.querySelectorAll('.qasub').forEach(s=>{let n=0;s.querySelectorAll('.qaq').forEach(q=>{const m=!w||q.textContent.toLowerCase().includes(w);q.hidden=!m;if(m)n++});const sm=!w||n>0;s.hidden=!sm;if(w)s.open=n>0;if(sm)any=1});
+ box.querySelector('.qanone').hidden=!!any}
+document.addEventListener('input',e=>{if(e.target.matches('[data-qasearch]'))qaFilter(e.target)});
+function vHelp(){return`<div><h1>Questions and answers</h1><p class="demo" style="margin:6px 0 16px;max-width:46em">Open a subject to see its questions, or search them all.</p></div><section class="card">${qaBlock()}</section>`}
 function feeTable(fr){return`<table><tr><th>Gross freight</th><td class="num">${usd(fr)}</td></tr><tr><th>Broker chain, 2.5%</th><td class="num bad">${usd(fr*BROKER)}</td></tr><tr><th>Naupact fee, 0.5%</th><td class="num ok">${usd(fr*FEE)}</td></tr><tr><th><b>Saved</b></th><td class="num ok"><b>${usd(fr*(BROKER-FEE))}</b></td></tr></table>`}
 function riskTable(sh){const r=risk(sh),age=2026-sh.built;return`<table style="margin-top:6px"><tr><td>Overall</td><td class="num ${r.lvl?'bad':'ok'}">${r.label}</td></tr><tr><td>Age</td><td class="num ${age>=20?'bad':''}">${age} years</td></tr><tr><td>Flag</td><td class="num">${esc(sh.flag||'–')}</td></tr><tr><td>AIS gaps, 12 months</td><td class="num ${sh.ais?'bad':''}">${sh.ais||0}</td></tr><tr><td>P&I</td><td class="num ok">IG club entered</td></tr></table><div class="demo" style="margin-top:6px">Simulated data. A real version would pull AIS history and registry data.</div>`}
 function trackBars(c){if(!c.r)return'<div class="empty">No track record yet.</div>';const L=labels(c);return c.r.map((v,i)=>`<div style="margin-top:9px"><div class="row sp" style="font-size:14px"><span>${L[i]}</span><b>${v.toFixed(1)} / 5</b></div><div class="meter"><i style="width:${v*20}%"></i></div></div>`).join('')}
@@ -1790,8 +1869,8 @@ function vTender(id){const t=tnd(id),m=me();if(!t||!m)return'<div class="empty">
   return`${head}<div id="ttop" class="stack">${tLive(t,'top')}</div>${!isC&&t.status==='live'&&t.side==='owner'&&t.mine?tBidForm(t):''}<div id="tbody">${tLive(t,'body')}</div>`}
 // Desks: each type of member gets its own workspace and menu
 const DESK={Owner:'Fleet desk',Charterer:'Cargo desk',Broker:'Client desk'},PIPE=['Posted','Tender','Terms','Fixed','Delivered'],SHARE=.4;
-const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['contract','Contract terms'],['map','Map'],['savings','Savings'],['passport','Passport']]]],
-  Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','My ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport']]]]};
+const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['contract','Contract terms'],['map','Map'],['savings','Savings'],['passport','Passport'],['help','Questions']]]],
+  Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','My ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport'],['help','Questions']]]]};
 const NAVS={Charterer:[['home','Home'],['cargoes','Cargoes'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['ships','Ships'],['contract','Contract terms'],['savings','Savings'],['map','Map'],['passport','Passport']],
   Owner:[['home','Home'],['fleet','Fleet'],['tenders','Invitations'],['cargoes','Cargoes'],['deals','Deals'],['messages','Messages'],['autopilot','Autopilot'],['estimator','Estimator'],['map','Map'],['passport','Passport']],
   Broker:[['home','Home'],['clients','Clients'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['map','Map'],['passport','Passport']],
@@ -2382,7 +2461,7 @@ function drawHero(){killHero();const cv=$('#sea'),sh=$('#nxship'),box=$('.nx-her
 document.addEventListener('visibilitychange',()=>{if(HERO)HERO.vis=!document.hidden});
 function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav class="nx-nav" aria-label="Sections"><button data-act="lpto" data-to="rp-why">Why tenders</button><button data-act="lpto" data-to="rp-tender">How it works</button><button data-act="lpto" data-to="rp-trust">Verification</button><button data-act="lpto" data-to="rp-calc">Savings</button></nav>
 <a class="nx-mark" href="#welcome" aria-label="Naupact home"><span class="nx-markrow">${LOGO(26,'var(--sea)','var(--red)')}<b>NAUPACT</b></span><small>Verified chartering</small></a>
-<div class="nx-right"><a class="nx-planlink" href="#plan">Business plan</a><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
+<div class="nx-right"><button class="nx-planlink nx-qalink" data-act="lpto" data-to="rp-qa">Questions</button><a class="nx-planlink" href="#plan">Business plan</a><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
 <section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
 <div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
 <div class="nx-pills nx-link"><button class="nx-pill nx-blue" data-act="lpas" data-co="c3" data-go="tenders">I own cargo</button><button class="nx-pill nx-red" data-act="lpas" data-co="c2" data-go="home">I own a ship</button></div></div>
@@ -2456,9 +2535,9 @@ ${fig}</div></div></section>
 <table><tbody><tr><td>Certificate of incorporation</td><td class="rn">Checked</td></tr><tr><td>Ownership and ultimate owners</td><td class="rn">Checked</td></tr><tr><td>P&amp;I certificate of entry</td><td class="rn">Checked</td></tr><tr><td>Bank reference</td><td class="rn">Checked</td></tr><tr><td>Sanctions, PEP and adverse media</td><td class="rn">Clear</td></tr></tbody></table>
 <div class="rp-track"><div><span>Pays on time</span><b>4.8</b></div><div><span>Cargo as described</span><b>4.9</b></div><div><span>Fair on claims</span><b>4.7</b></div><div><span>Fixtures</span><b>31</b></div></div></figure></div></div></section>
 
-<section class="rp-sec" id="rp-pay"><div class="rp-wrap"><h2>Payment: a safe swap, so nobody goes first</h2><div class="rp-payw">
-<p>Freight and the bill of lading change hands at the same moment, through a licensed escrow bank.</p>
-${payQA()}</div></div></section>
+<section class="rp-sec" id="rp-qa"><div class="rp-wrap"><h2>Questions and answers</h2><div class="rp-payw">
+<p>Open a subject to see its questions, or search them all.</p>
+${qaBlock()}</div></div></section>
 <section class="rp-sec rp-calc" id="rp-calc"><div class="rp-wrap"><h2>What tendering could save in a year</h2>
 <form class="rp-sentence" id="lpcalc">A cargo of <label><span class="vh">Cargo in tonnes</span><input type="number" name="qty" min="1000" step="1000" value="${LPC.qty}"></label> tonnes at $<label><span class="vh">Freight per tonne in dollars</span><input type="number" name="rate" min="1" step="0.25" value="${LPC.rate}"></label> a tonne, tendered <label><span class="vh">Tenders per year</span><input type="number" name="n" min="1" max="500" step="1" value="${LPC.n}"></label> times a year, fixing <label><span class="vh">Percent under the index</span><input type="number" name="pct" min="0.5" max="15" step="0.5" value="${LPC.pct}"></label>% under the index.</form>
 <div class="rp-keep"><span>You save</span><b id="lpkeep" aria-live="polite">${usd(c.keep)}</b></div>
@@ -2658,7 +2737,7 @@ function render(){relSweep();const h=location.hash.slice(1);if(!h&&S.view!=='wel
   if(S.me!=='admin'&&S.view==='admin')S.view='home';
   {const[v0,i0]=S.view.split('-');if((v0==='deal'||v0==='msg')&&i0)markSeen(deal(i0))}
   renderNav();const v=S.view.split('-')[0],id=S.view.slice(v.length+1);document.body.classList.toggle('pub',v==='verify');killMap();killHero();document.body.classList.toggle('lp',v==='welcome'||v==='plan');$('#app').classList.toggle('full',v==='map'||v==='welcome'||v==='plan');
-  const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin,contract:()=>vContract()}[v];
+  const V={welcome:vWelcome,home:vHome,agent:vAgent,tenders:vTenders,cargoes:vCargoes,ships:vShips,savings:vSavings,fleet:vFleet,clients:vClients,autopilot:vAutopilot,map:vMap,market:vMarket,matches:vMatches,deals:vDeals,messages:()=>vMessages(),estimator:vEstimator,passport:vPassport,members:vMembers,admin:vAdmin,help:vHelp,contract:()=>vContract()}[v];
   $('#app').innerHTML=(v==='plan'?vPlan(id):v==='verify'?vVerify(id):v==='contract'&&id?vContract(id):v==='deal'?vDeal(id):v==='member'?vMember(id):v==='tender'?vTender(id):v==='msg'?vMessages(id):(V||vHome)())+(v==='map'||v==='welcome'||v==='verify'||v==='plan'?'':`<div class="demo" style="margin-top:20px">Prototype with fictional companies and simulated checks. Changes are saved in this browser only.</div>`);
   const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;const cl=$('#chatlog');if(cl){cl.scrollTop=cl.scrollHeight;if(AGFOCUS){const q=$('#agentq');if(q)q.focus({preventScroll:true});AGFOCUS=false}}if(v==='map')drawMap();if(v==='welcome'){drawHero();drawDoubt()}if(v==='plan')planMount();save()}
 function go(v){S.view=v;if(location.hash.slice(1)!==v){location.hash=v}else{render();window.scrollTo(0,0)}}
@@ -3064,6 +3143,7 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
   if(a==='evview'){e.preventDefault&&e.preventDefault();evView(d,+t.dataset.s);return}
   if(a==='disp'){dispStart(d);return}
   if(a==='payhelp'){payHelp();return}
+  if(a==='qaall'){close();go('help');return}
   if(a==='dispoff'){d.disp=null;if(d.rel<addH(now(),24))d.rel=addH(now(),24);(d.msgs=d.msgs||[]).push({by:S.me,text:'Dispute withdrawn.',at:now()});log(`${co(S.me).name} withdrew the dispute on ${ship(d.ship).name}`,[d.owner,d.chrt]);save();render();toast('Dispute withdrawn');return}
   if(a==='reldemo'){d.rel=now();relSweep();save();render();toast('Deadline passed with no dispute. The balance is paid out.');return}
   if(a==='vsend')vcSend(t);
