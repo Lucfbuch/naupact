@@ -780,10 +780,25 @@ body.planpg .corner,body.planpg .cpanel{display:none}
 .jy-ic{width:64px;height:64px;border-radius:14px;background:#e8f4fa;color:#0c2f4c;display:grid;place-items:center;box-shadow:0 6px 18px #0004;transition:transform .2s,background .2s,color .2s}
 .jy-lb{font:600 13px/1.15 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;max-width:120px;text-shadow:0 1px 6px #0006}
 .jy-node.on .jy-ic,.jy-node:hover .jy-ic,.jy-node:focus-visible .jy-ic{background:#d0313f;color:#fff;transform:scale(1.08)}
-.jy-mid .jy-ic{width:84px;height:84px;border-radius:50%;background:#0c2f4c;color:#9fd3ee;border:2px solid #9fd3ee}.jy-mid.on .jy-ic{background:#9fd3ee;color:#0c2f4c}
+.jy-mid .jy-ic{width:84px;height:84px;border-radius:50%;background:#0c2f4c;color:#9fd3ee;border:2px solid #9fd3ee}.jy-mid.on .jy-ic,.jy-mid:hover .jy-ic,.jy-mid:focus-visible .jy-ic{background:#d0313f;color:#fff;border-color:#d0313f}
 .jy-sup{display:inline-flex;align-items:center;gap:10px;background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:10px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.jy-sup svg{width:20px;height:20px}.jy-sup.on{background:#fff;color:#0c2f4c}
 @media(max-width:900px){.jy-in{grid-template-columns:1fr;grid-template-areas:'head' 'right' 'list';row-gap:20px}.jy-ring{width:min(100%,380px)}.jy-ic{width:50px;height:50px;border-radius:12px}.jy-ic svg{width:22px;height:22px}.jy-mid .jy-ic{width:64px;height:64px}.jy-lb{font-size:11px;max-width:96px}}
 @media(prefers-reduced-motion:reduce){.jy-cargo{display:none}}
+.nx-hero{height:max(480px,calc(100svh - 72px - 150px));min-height:0}
+.lpch{background:linear-gradient(180deg,#050d1f 0%,#0c2f4c 45%,#0f4a72 100%);color:#fff;padding:26px 0 0;min-height:46vh;display:flex;align-items:flex-start}
+.lpch.done{min-height:0;padding-bottom:28px;background:linear-gradient(180deg,#050d1f 0%,#0c2f4c 100%)}
+.lpch-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;width:100%}
+.lpch h2{font:500 22px/1.2 Archivo,Inter,sans-serif;margin:0;color:#d5e8f3;letter-spacing:.01em}
+.lpch .nx-pill{height:64px;min-height:64px;font-size:20px}.lpch .nx-pill.nx-blue{padding:0 56px 0 34px}.lpch .nx-pill.nx-red{padding:0 34px 0 56px}
+.lpch .nx-pill.nx-blue::after{width:64px;height:64px;clip-path:polygon(32px 32px,64px 32px,64px 64px,32px 64px)}
+.lpch .nx-pill.sel{background:var(--c)}.lpch .nx-pill.sel:hover{background:var(--c)}
+.lpch-sub{margin:0;color:#b9d6e8;font-size:16px}.lpch-down{font-size:22px;color:#9fd3ee;animation:lpbob 1.8s infinite}
+@keyframes lpbob{50%{transform:translateY(5px)}}
+.lpch.nudge .lpch-pills{animation:lpnudge .6s 2}@keyframes lpnudge{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#rpmain.rp-locked{display:none}
+.lpch.done+#rpmain .jy{background:linear-gradient(135deg,#0c2f4c 0%,#0f4a72 55%,#13628f 100%)}
+@media(max-width:600px){.nx-hero{height:max(420px,calc(100svh - 64px - 215px))}.lpch .nx-pill{height:56px;min-height:56px;font-size:17px}.lpch .nx-pill.nx-blue{padding:0 44px 0 24px}.lpch .nx-pill.nx-red{padding:0 24px 0 44px}.lpch .nx-pill.nx-blue::after{width:56px;height:56px;clip-path:polygon(28px 28px,56px 28px,56px 56px,28px 56px)}}
+@media(prefers-reduced-motion:reduce){.lpch-down,.lpch.nudge .lpch-pills{animation:none}}
 .bp-mapwrap{position:relative}
 </style>
 <script>
@@ -1453,7 +1468,8 @@ const JI={verify:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><p
  watch:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v3M20 12h-3M12 20v-3M4 12h3"/>',
  support:'<path d="M5 13v-1a7 7 0 0114 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'};
 const jIco=k=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${JI[k]}</svg>`;
-let JR='chrt';
+let AUD=(()=>{try{return sessionStorage.getItem('np-aud')}catch(e){return null}})();let JR=AUD||'chrt';
+const A_=(c,o)=>AUD==='owner'?o:c;
 const JSET={chrt:{co:'c3',lead:'Five steps, in one place. An AI keeps watch over every step, and a person answers day and night.',steps:[
  ['verify','Verify','Your company is checked once, and so is every shipowner you deal with: registration, owners, P&I insurance, bank and sanctions. No unknown counterparties.',[['How verification works','scroll','rp-trust'],['See a verified passport','app','passport']]],
  ['tender','Tender','Post the cargo. Every verified owner whose ship fits bids sealed for an hour, and you award. The best ship wins, not the best-connected one.',[['How a tender runs','scroll','rp-tender'],['Run a demo tender','app','tenders']]],
@@ -1468,7 +1484,8 @@ const JSET={chrt:{co:'c3',lead:'Five steps, in one place. An AI keeps watch over
  ['track','Track record','Every voyage adds ratings from the charterer, so good ships and reliable owners get found by new charterers.',[['Questions about the passport','qa','verify'],['See your track record','app','passport']]]]}};
 const JSTEPS=JSET.chrt.steps;
 function jLink([l,k,x]){const co_=JSET[JR].co;return k==='scroll'?`<button class="jlink" data-act="lpto" data-to="${x}">${l} ↓</button>`:k==='qa'?`<button class="jlink" data-act="qaopen" data-sub="${x}">${l} ↓</button>`:`<button class="jlink" data-act="lpas" data-co="${co_}" data-go="${x}">${l} →</button>`}
-function vJourney(openK){const ST=JSET[JR].steps,ok=openK||'verify',R=37,pos=JSTEPS.map((_,i)=>{const a=(-90+i*72)*Math.PI/180;return[50+R*Math.cos(a),50+R*Math.sin(a)]});
+let JOPEN=null;
+function vJourney(openK){const ST=JSET[JR].steps,ok=openK||JOPEN||'verify',R=37,pos=JSTEPS.map((_,i)=>{const a=(-90+i*72)*Math.PI/180;return[50+R*Math.cos(a),50+R*Math.sin(a)]});
  return`<section class="jy" id="jy" aria-labelledby="jy-h"><div class="rp-wrap jy-in">
 <div class="jy-head"><p class="jy-kick">How Naupact works</p><h2 id="jy-h">One cargo, from first check to final payment</h2>
 <div class="jy-role" role="group" aria-label="Show it for"><button data-act="jyrole" data-r="chrt" aria-pressed="${JR==='chrt'}">I own cargo</button><button data-act="jyrole" data-r="owner" aria-pressed="${JR==='owner'}">I own a ship</button></div><p class="jy-lead">${JSET[JR].lead}</p></div>
@@ -2754,15 +2771,23 @@ function heroBlock(){return`<header class="nx-head"><div class="nx-headrow"><nav
 <div class="nx-right"><button class="nx-planlink nx-qalink" data-act="lpto" data-to="rp-qa">Questions</button><a class="nx-planlink" href="#plan">Business plan</a><a class="nx-pill line" href="#home">Sign in</a></div></div></header>
 <section class="nx-hero photo vid" aria-label="Naupact"><video class="nx-vid" id="nxvid" muted autoplay loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"></video><div class="nx-tint" aria-hidden="true"></div>
 <div class="nx-herotext"><h1>The future of chartering<br>is already sailing.</h1><p>Chartering is a closed market. Naupact opens it: verified cargo owners and shipowners competing in sealed tenders, with freight, escrow and laytime settled in one place. Handysize dry bulk, Baltic and North Sea.</p>
-<div class="nx-pills nx-link"><button class="nx-pill nx-blue" data-act="lpas" data-co="c3" data-go="tenders">I own cargo</button><button class="nx-pill nx-red" data-act="lpas" data-co="c2" data-go="home">I own a ship</button></div></div>
+</div>
 <!-- Hero film: Adobe Stock #652253109 (licensed asset; no on-page credit needed) --></section>`}
 
 const LOGO=(s,c1,c2)=>`<svg width="${s*1.7}" height="${s}" viewBox="0 0 40 24" aria-hidden="true"><rect x="2" y="5" width="22" height="14" rx="7" fill="none" stroke="${c1||'currentColor'}" stroke-width="3.5"/><rect x="16" y="5" width="22" height="14" rx="7" fill="none" stroke="${c2||'var(--rr)'}" stroke-width="3.5"/><path d="M24 12A7 7 0 0 1 17 19" fill="none" stroke="${c1||'currentColor'}" stroke-width="3.5"/></svg>`;
 const LPC={qty:30000,rate:27,n:12,pct:3};
-function lpCalc(){const fr=LPC.qty*LPC.rate,sv=fr*LPC.pct/100;return{fr,sv,cm:fr*(BROKER-FEE),keep:sv*LPC.n}}
+function lpChooser(){return`<section class="lpch${AUD?' done':''}" id="lpchoose" aria-labelledby="lpch-h"><div class="rp-wrap lpch-in">
+<h2 id="lpch-h">Which side are you on?</h2>
+<div class="lpch-pills nx-pills nx-link" role="group" aria-label="Choose your side"><button class="nx-pill nx-blue${AUD==='chrt'?' sel':''}" data-act="aud" data-r="chrt" aria-pressed="${AUD==='chrt'}">I own cargo</button><button class="nx-pill nx-red${AUD==='owner'?' sel':''}" data-act="aud" data-r="owner" aria-pressed="${AUD==='owner'}">I own a ship</button></div>
+<p class="lpch-sub">${AUD?`Showing Naupact for ${AUD==='owner'?'shipowners':'cargo owners'}. You can switch at any time.`:'Pick one, and the rest of the page is written for you.'}</p>
+${AUD?'<span class="lpch-down" aria-hidden="true">↓</span>':''}</div></section>`}
+function lpSetAud(r,scroll){AUD=r;JR=r;try{sessionStorage.setItem('np-aud',r)}catch(e){}const ch=$('#lpchoose'),m=$('#rpmain');if(!ch||!m){render();return}
+ const op=document.querySelector('#jy .jy-item[open]');JOPEN=op?op.dataset.j:null;vWelcome();ch.outerHTML=lpChooser();$('#rpmain').outerHTML=lpMain();JOPEN=null;if(typeof drawDoubt==='function')drawDoubt();
+ if(scroll){const j=$('#jy');if(j)setTimeout(()=>j.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'}),60)}}
+function lpCalc(){const fr=LPC.qty*LPC.rate,sv=fr*LPC.pct/100;if(AUD==='owner')return{fr,sv:fr*BROKER,cm:fr*FEE,keep:fr*(BROKER-FEE)*LPC.n};return{fr,sv,cm:fr*(BROKER-FEE),keep:sv*LPC.n}}
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function vWelcome(){const c=lpCalc(),now_=new Date(),pt=(S.tenders||[]).find(t=>t.past&&t.award);
-  const demo=(cls,txt)=>`<button class="rp-btn ${cls||''}" data-act="lpas" data-co="c3" data-go="tenders">${txt||'Run a demo tender'}</button>`;
+  const demo=(cls,txt)=>`<button class="rp-btn ${cls||''}" data-act="lpas" data-co="${A_('c3','c1')}" data-go="tenders">${txt||A_('Run a demo tender','See a tender invitation')}</button>`;
   let sheet='',fig='';
   if(pt){const lad=tLadder(pt),cg=tCargo(pt),w=pt.award,firsts=[...new Set(pt.bids.map(b=>b.ship))].map(id=>pt.bids.find(b=>b.ship===id).rate);
     sheet=`<aside class="rp-tape" aria-label="The last tender on Naupact"><div class="rp-tapehead"><b>Last tender</b><span>${dd(pt.created)} · ${n0(cg.qty)} t ${esc(cg.what.toLowerCase())}, ${esc(cg.load)} → ${esc(cg.disch)}</span></div>
@@ -2773,49 +2798,57 @@ ${lad.map((x,i)=>`<tr class="${w.ship===x.ship?'rp-win':''}"><td>Owner ${String.
     fig=`<figure class="rp-doc" aria-label="How the bids fell in tender ${tNo(pt)}"><div class="rp-dochead"><b>Tender ${tNo(pt)}</b><span>${n0(cg.qty)} t ${esc(cg.what.toLowerCase())}, ${esc(cg.load)} → ${esc(cg.disch)} · ${pt.invited.length} owners · ${pt.bids.length} bids</span></div>
 ${tChart(pt,null,false,true)}<div class="rp-key"><span><i class="k1"></i>Winning owner</span><span><i class="k2"></i>Other owners</span><span><i class="k3"></i>Naupact index</span></div>
 <dl class="rp-terms"><div><dt>Highest opening bid</dt><dd>$${Math.max(...firsts).toFixed(2)}</dd></div><div><dt>Awarded</dt><dd>$${w.rate.toFixed(2)}</dd></div><div><dt>Against the index</dt><dd>${sgnPct(w.rate,pt.idx)}</dd></div><div><dt>Saved</dt><dd>${usd((pt.idx-w.rate)*cg.qty)}</dd></div></dl></figure>`}
-  return`<div class="rp">
+  LPSHEET=sheet;LPFIG=fig;LPDEMO=demo;return`<div class="rp">
 ${heroBlock()}
-<div class="rp-main">
+${lpChooser()}
+${lpMain()}</div>`}
+let LPSHEET='',LPFIG='',LPDEMO=null;
+function lpMain(){const c=lpCalc(),sheet=LPSHEET,fig=LPFIG,demo=LPDEMO;return`<div id="rpmain" class="${AUD?'':'rp-locked'}"><div class="rp-main">
 ${vJourney()}
 <section class="rp-doubt" id="rp-doubt" aria-labelledby="rp-doubt-h"><canvas id="dcv" aria-hidden="true"></canvas><div class="dlive"><button type="button" id="dpause" class="dpause" aria-label="Pause the animation" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button><span id="dcap"></span></div><div class="rp-wrap">
 <p class="rp-dq" id="rp-doubt-h">“Brokers can’t be replaced.”</p>
 <p class="rp-dsub">You have heard it. So have we. Here is what a broker does on a voyage, and what Naupact does instead.</p>
 <div class="rp-dgrid">
 <div><h3>What a broker does</h3><p>Finds a ship, passes offers back and forth, vouches for the other side, writes the recap and chases the paperwork and the freight. For about 1.25% of freight per broker, on every voyage.</p></div>
-<div><h3>What Naupact does</h3><p>Verified owners bid sealed for your cargo within an hour. Every counterparty checked once, the recap and charter party drafted, laytime calculated from the facts and freight paid through a safe swap in escrow: money and B/L change hands at the same moment. Owners pay 0.5%. Charterers pay nothing.</p></div>
+<div><h3>What Naupact does</h3><p>${A_('Verified owners bid sealed for your cargo within an hour. Every counterparty checked once, the recap and charter party drafted, laytime calculated from the facts and freight paid through a safe swap in escrow: money and B/L change hands at the same moment. Owners pay 0.5%. Charterers pay nothing.','Cargoes from verified charterers come to you as tender invitations that fit your ship. Bid yourself or let Autopilot bid to your floor. The recap and charter party are drafted, laytime is calculated from the facts, and the bank confirms the freight before the B/L is released. You pay 0.5%, not 2.5%.')}</p></div>
 </div>
-<p class="rp-dend">You don’t need a middleman to trust the other side. Every member is verified, every bid is sealed, and freight and the B/L change hands at the same moment through escrow. <b>Run one tender and judge for yourself.</b></p>
+<p class="rp-dend">${A_('You don’t need a middleman to trust the other side. Every member is verified, every bid is sealed, and freight and the B/L change hands at the same moment through escrow. <b>Run one tender and judge for yourself.</b>','You don’t need a middleman to find cargo or to trust who you carry for. Every charterer is verified, and the bank confirms the freight before the B/L is released. <b>Bid in one tender and judge for yourself.</b>')}</p>
 <div class="rp-ctas">${demo('rp-big')}</div>
 </div></section>
-<section class="rp-hero" data-enter><div class="rp-wrap"><h2 class="rp-h1 rp-h1b">Freight tenders with verified shipowners.</h2><div class="rp-herogrid">
-<div class="rp-herotext"><p class="rp-lead">Post a cargo and verified owners <b>bid against each other</b> for an hour. You watch the ladder fall, award the lowest bid under your ceiling, and the deal room takes it to a charter party.</p>
+<section class="rp-hero" data-enter><div class="rp-wrap"><h2 class="rp-h1 rp-h1b">${A_('Freight tenders with verified shipowners.','Cargoes from verified charterers.')}</h2><div class="rp-herogrid">
+<div class="rp-herotext"><p class="rp-lead">${A_('Post a cargo and verified owners <b>bid against each other</b> for an hour. You watch the ladder fall, award the lowest bid under your ceiling, and the deal room takes it to a charter party.','Charterers post their cargoes as tenders. If your ship fits the size, dates and position, you’re invited. Bid sealed for an hour and see your rank as the ladder moves. <b>The best ship wins</b>, not the best-connected one.')}</p>
 <div class="rp-ctas">${demo('rp-big')}<button class="rp-link" data-act="lpto" data-to="rp-tender">See how a tender runs →</button></div></div>
 ${sheet}
 </div></div></section>
 
-<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>Competition moves the rate more than commission does</h2>
+${A_(`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>Competition moves the rate more than commission does</h2>
 <div class="rp-rows">
 <div class="rp-row"><b>~6%</b><p>under the spot rate in BHP’s first online freight auction in 2017. Thirteen owners that BHP had vetted placed more than 50 bids in an hour.</p></div>
 <div class="rp-row"><b>$1.5k–3.5k</b><p>is the cost of onboarding one counterparty, and every company that trades with them pays it again.</p></div>
 <div class="rp-row"><b>2.5%</b><p>of freight goes to brokers when owner and charterer each use one. On Naupact the owner pays 0.5% and the charterer pays nothing.</p></div></div>
-<p class="rp-note">BHP could build its own platform and vet its own pool of owners. <b>Naupact gives every charterer one.</b></p></div></section>
+<p class="rp-note">BHP could build its own platform and vet its own pool of owners. <b>Naupact gives every charterer one.</b></p></div></section>`,`<section class="rp-sec" id="rp-why"><div class="rp-wrap"><h2>Less commission, secured freight, new charterers</h2>
+<div class="rp-rows">
+<div class="rp-row"><b>0.5%</b><p>is all you pay to fix a voyage on Naupact. With a broker on each side, about 2.5% of freight goes in commission today.</p></div>
+<div class="rp-row"><b>95%</b><p>of the freight is paid to you as soon as the escrow bank confirms the charterer’s money, at the moment the B/L is released. No chasing freight.</p></div>
+<div class="rp-row"><b>$1.5k–3.5k</b><p>is what a charterer spends checking a new counterparty. Your verified passport saves them that, so charterers who don’t know you yet can fix with you straight away.</p></div></div>
+<p class="rp-note">Big charterers already run online freight tenders with owners they have vetted. <b>Naupact puts your ships in front of all of them.</b></p></div></section>`)}
 
 <section class="rp-sec" id="rp-tender"><div class="rp-wrap"><h2>How a tender runs</h2><div class="rp-two">
 <div>
-<ol class="rp-steps"><li><b>Post the cargo and a ceiling.</b> The ceiling stays hidden from the bidders.</li><li><b>Naupact invites the ships that fit.</b> It checks size, dates, age, AIS record and ballast, and only verified owners get in.</li><li><b>Owners bid for an hour.</b> The ladder is live, names stay hidden, and a late bid adds two minutes.</li><li><b>You award.</b> The owner lifts subjects and the deal room takes it to the charter party.</li></ol>
+<ol class="rp-steps">${A_(`<li><b>Post the cargo and a ceiling.</b> The ceiling stays hidden from the bidders.</li><li><b>Naupact invites the ships that fit.</b> It checks size, dates, age, AIS record and ballast, and only verified owners get in.</li><li><b>Owners bid for an hour.</b> The ladder is live, names stay hidden, and a late bid adds two minutes.</li><li><b>You award.</b> The owner lifts subjects and the deal room takes it to the charter party.</li>`,`<li><b>Get invited.</b> Naupact checks your ship’s size, dates, age, AIS record and ballast against the cargo. Only verified owners get in.</li><li><b>Bid for an hour.</b> Bids are sealed. You see your rank and the gap to first place, and a late bid adds two minutes.</li><li><b>Or let Autopilot bid.</b> It undercuts a tick at a time and stops at the floor you set.</li><li><b>Win and lift subjects.</b> The deal room takes it to the charter party.</li>`)}</ol>
 ${demo()}</div>
 ${fig}</div></div></section>
 
-<section class="rp-sec" id="rp-auto"><div class="rp-wrap"><h2>Autopilot bids and negotiates inside your limits</h2><div class="rp-two">
+${AUD==='owner'?`<section class="rp-sec" id="rp-auto"><div class="rp-wrap"><h2>Autopilot bids and negotiates inside your limits</h2><div class="rp-two">
 <div>
 <p>Tell Naupact what the ship must earn per day. In a tender, your agent undercuts the leading bid a tick at a time and stops at your floor. Outside tenders, it negotiates with several counterparties’ agents at once.</p>
 <ol class="rp-steps"><li><b>Set your limits.</b> A target and a walk-away, in plain words.</li><li><b>Agents bid and negotiate.</b> Every bid, offer and counter is logged.</li><li><b>You approve.</b> Nothing is firm until both principals sign off.</li></ol>
-<a class="rp-btn" href="#autopilot">Try Autopilot</a></div>
+<button class="rp-btn" data-act="lpas" data-co="c1" data-go="autopilot">Try Autopilot</button></div>
 <figure class="rp-doc" aria-label="An Autopilot negotiation transcript"><div class="rp-dochead"><b>Negotiation NP-D301</b><span>MV Nordhavn Star × 28,000 t ammonium nitrate, Gdynia → Casablanca</span></div>
 <table class="rp-neg"><thead><tr><th>Round</th><th class="rn">Your agent</th><th class="rn">Vistula Agro’s agent</th></tr></thead><tbody>
 <tr><td>1</td><td class="rn">26.10</td><td class="rn">22.95</td></tr><tr><td>2</td><td class="rn">25.60</td><td class="rn">23.55</td></tr><tr><td>3</td><td class="rn">25.05</td><td class="rn">24.05</td></tr><tr class="rp-agreed"><td>4</td><td class="rn">24.30</td><td class="rn">Accepted</td></tr></tbody></table>
 <dl class="rp-terms"><div><dt>Agreed freight</dt><dd>$24.30/t</dd></div><div><dt>Demurrage</dt><dd>$12,000/day</dd></div><div><dt>Earnings</dt><dd>$21,863/day</dd></div><div><dt>Naupact fee, 0.5%</dt><dd>$3,402</dd></div></dl>
-<p class="rp-docnote">Run alongside a wheat cargo at $27.20/t and steel plate at $22.40/t. Autopilot recommended this one: lower $/t, higher earnings per day.</p></figure></div></div></section>
+<p class="rp-docnote">Run alongside a wheat cargo at $27.20/t and steel plate at $22.40/t. Autopilot recommended this one: lower $/t, higher earnings per day.</p></figure></div></div></section>`:''}
 
 <section class="rp-sec" id="rp-trust"><div class="rp-wrap"><h2>Verification done once, relied on by every member</h2><div class="rp-two">
 <div>
@@ -2829,20 +2862,21 @@ ${fig}</div></div></section>
 <section class="rp-sec" id="rp-qa"><div class="rp-wrap"><h2>Questions and answers</h2><div class="rp-payw">
 <p>Open a subject to see its questions, or search them all.</p>
 ${qaBlock()}</div></div></section>
-<section class="rp-sec rp-calc" id="rp-calc"><div class="rp-wrap"><h2>What tendering could save in a year</h2>
-<form class="rp-sentence" id="lpcalc">A cargo of <label><span class="vh">Cargo in tonnes</span><input type="number" name="qty" min="1000" step="1000" value="${LPC.qty}"></label> tonnes at $<label><span class="vh">Freight per tonne in dollars</span><input type="number" name="rate" min="1" step="0.25" value="${LPC.rate}"></label> a tonne, tendered <label><span class="vh">Tenders per year</span><input type="number" name="n" min="1" max="500" step="1" value="${LPC.n}"></label> times a year, fixing <label><span class="vh">Percent under the index</span><input type="number" name="pct" min="0.5" max="15" step="0.5" value="${LPC.pct}"></label>% under the index.</form>
-<div class="rp-keep"><span>You save</span><b id="lpkeep" aria-live="polite">${usd(c.keep)}</b></div>
-<dl class="rp-calcrows"><div><dt>Freight per voyage</dt><dd id="lpfr">${usd(c.fr)}</dd></div><div><dt>Saved per tender</dt><dd id="lpsv">${usd(c.sv)}</dd></div><div><dt>Commission owners no longer pay, per voyage</dt><dd id="lpcm">${usd(c.cm)}</dd></div></dl>
-<p class="rp-small">3% is a cautious default: BHP’s first auction came in almost 6% under spot. Commission has its own line because owners pay it today, though not paying it leaves them room to bid lower.</p>
+<section class="rp-sec rp-calc" id="rp-calc"><div class="rp-wrap"><h2>${A_('What tendering could save in a year','What your ship could keep in a year')}</h2>
+<form class="rp-sentence" id="lpcalc">${A_('A cargo of','A ship carrying')} <label><span class="vh">Cargo in tonnes</span><input type="number" name="qty" min="1000" step="1000" value="${LPC.qty}"></label> tonnes at $<label><span class="vh">Freight per tonne in dollars</span><input type="number" name="rate" min="1" step="0.25" value="${LPC.rate}"></label> a tonne, ${A_('tendered','fixing')} <label><span class="vh">${A_('Tenders','Voyages')} per year</span><input type="number" name="n" min="1" max="500" step="1" value="${LPC.n}"></label> ${A_(`times a year, fixing <label><span class="vh">Percent under the index</span><input type="number" name="pct" min="0.5" max="15" step="0.5" value="${LPC.pct}"></label>% under the index.`,'voyages a year.')}</form>
+<div class="rp-keep"><span>${A_('You save','You keep')}</span><b id="lpkeep" aria-live="polite">${usd(c.keep)}</b></div>
+<dl class="rp-calcrows"><div><dt>Freight per voyage</dt><dd id="lpfr">${usd(c.fr)}</dd></div><div><dt>${A_('Saved per tender','Broker commission today, 2.5%')}</dt><dd id="lpsv">${usd(c.sv)}</dd></div><div><dt>${A_('Commission owners no longer pay, per voyage','Naupact fee, 0.5%')}</dt><dd id="lpcm">${usd(c.cm)}</dd></div></dl>
+<p class="rp-small">${A_('3% is a cautious default: BHP’s first auction came in almost 6% under spot. Commission has its own line because owners pay it today, though not paying it leaves them room to bid lower.','Commission only. Getting 95% of the freight when the B/L is released, instead of chasing it, is on top.')}</p>
 ${demo()}</div></section>
 
 <section class="rp-sec" id="rp-who"><div class="rp-wrap"><h2>Who uses Naupact</h2>
 <table class="rp-who"><thead><tr><th>Member</th><th>What they do on Naupact</th><th>Fee</th></tr></thead><tbody>
-<tr><td>Charterers<button class="rp-mini" data-act="lpas" data-co="c3" data-go="home">Open the cargo desk →</button></td><td>Run tenders among verified owners, keep the ceiling to themselves, award the winner and pay freight through the escrow swap.</td><td>Free</td></tr>
-<tr><td>Shipowners<button class="rp-mini" data-act="lpas" data-co="c2" data-go="home">Open the fleet desk →</button></td><td>Get invited to tenders that fit the ship’s size, dates and position. Bid yourself or let Autopilot bid down to your floor.</td><td>0.5% of freight</td></tr>
+${A_(`<tr><td>Charterers<button class="rp-mini" data-act="lpas" data-co="c3" data-go="home">Open the cargo desk →</button></td><td>Run tenders among verified owners, keep the ceiling to themselves, award the winner and pay freight through the escrow swap.</td><td>Free</td></tr>
+<tr><td>Shipowners<button class="rp-mini" data-act="lpas" data-co="c2" data-go="home">Open the fleet desk →</button></td><td>Get invited to tenders that fit the ship’s size, dates and position. Bid yourself or let Autopilot bid down to your floor.</td><td>0.5% of freight</td></tr>`,`<tr><td>Shipowners<button class="rp-mini" data-act="lpas" data-co="c2" data-go="home">Open the fleet desk →</button></td><td>Get invited to tenders that fit the ship’s size, dates and position. Bid yourself or let Autopilot bid down to your floor.</td><td>0.5% of freight</td></tr>
+<tr><td>Charterers<button class="rp-mini" data-act="lpas" data-co="c3" data-go="home">Open the cargo desk →</button></td><td>Run tenders among verified owners, keep the ceiling to themselves, award the winner and pay freight through the escrow swap.</td><td>Free</td></tr>`)}
 </tbody></table></div></section>
 
-<section class="rp-close"><div class="rp-wrap"><h2>Run your next cargo as a tender.</h2><p>The demo runs on sample companies, ships and cargoes. Nothing to install.</p>${demo('rp-inv')}</div></section>
+<section class="rp-close"><div class="rp-wrap"><h2>${A_('Run your next cargo as a tender.','Fill your next open position.')}</h2><p>The demo runs on sample companies, ships and cargoes. Nothing to install.</p>${demo('rp-inv')}</div></section>
 </div>
 <footer class="rp-foot"><div class="rp-wrap"><div class="rp-footrow"><a href="#welcome" class="rp-logo">${LOGO(18)}<b>NAUPACT</b></a><nav><a href="#home">Demo</a><a href="#tenders">Tenders</a><a href="#map">Map</a><a href="#autopilot">Autopilot</a><a href="#members">Members</a></nav></div>
 <p>Sources: BHP’s first freight auction, <a href="https://www.bhp.com/news/media-centre/releases/2017/02/bhp-billiton-launches-a-shipping-platform-to-buoy-productivity">BHP</a> and <a href="https://splash247.com/?p=62445">Splash 247</a>; commission rates, <a href="https://www.handybulk.com/shipbrokers-commission/">Handybulk</a>; onboarding cost, <a href="https://www.marinelink.com/news/rising-sanctions-compliance-complexity-536506">MarineLink</a>. Prototype: the companies, ships, tenders and figures in the demo are fictional.</p><p>The name: Naupaktos was an ancient Greek port whose name joins <i>naus</i>, ship, and <i>pēg-</i>, to fix. Fixing a ship, with no one in between.</p></div></footer></div>`}
@@ -3435,7 +3469,8 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
   if(a==='disp'){dispStart(d);return}
   if(a==='payhelp'){payHelp();return}
   if(a==='jy'){jySel(t.dataset.j);return}
-  if(a==='jyrole'){JR=t.dataset.r;const sec=$('#jy'),op=sec.querySelector('.jy-item[open]');sec.outerHTML=vJourney(op?op.dataset.j:'verify');const b=$(`#jy [data-act=jyrole][data-r=${JR}]`);if(b)b.focus();return}
+  if(a==='jyrole'){lpSetAud(t.dataset.r,false);const b=$(`#jy [data-act=jyrole][data-r=${JR}]`);if(b)b.focus();return}
+  if(a==='aud'){lpSetAud(t.dataset.r,true);return}
   if(a==='qaopen'){qaOpenSub(t.dataset.sub);return}
   if(a==='supask'){const c=t.dataset.c;(S.share=S.share||{})[c]={st:'asked',at:now()};supLog(c,'Asked to see the screen');save();render();return}
   if(a==='supdemoaccept'||a==='shareok'||a==='shareme'){const c=a==='supdemoaccept'?t.dataset.c:S.me;(S.share=S.share||{})[c]={st:'on',at:now(),until:addH(now(),.5)};(S.supLog=S.supLog||[]).unshift({at:now(),cid:c,who:co(c).name,what:'Allowed support to see the screen for 30 minutes, read-only'});if(a==='shareme')close();save();render();toast(a==='shareme'?'Support can now see your screen, read-only. Your code: '+(1000+Math.floor(Math.random()*9000)):'Allowed');return}
@@ -3503,7 +3538,7 @@ document.addEventListener('click',async e=>{{const b=e.target.closest('[data-bp]
     if(a==='mglobe'){unpick();MAP.flyTo({center:[0,25],zoom:narrow()?.6:1.1,pitch:0,bearing:0,duration:reduced()?0:1800})}
     if(a==='mfly')MAP.flyTo({center:[+t.dataset.lng,+t.dataset.lat],zoom:8,pitch:45,duration:reduced()?0:1800});
     if(a==='mroute'){MROUTE=[t.dataset.a,t.dataset.b];setSel(MAPSEL);fitLine(pts(t.dataset.a,t.dataset.b))}}
-  if(a==='lpto'){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:reduced()?'auto':'smooth'})}
+  if(a==='lpto'){if(!AUD&&$('#lpchoose')){const ch=$('#lpchoose');ch.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'end'});ch.classList.remove('nudge');void ch.offsetWidth;ch.classList.add('nudge');return}const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:reduced()?'auto':'smooth'})}
   if(a==='lppause'){HGpause=!HGpause;t.setAttribute('aria-pressed',HGpause);t.textContent=HGpause?'Play':'Pause';t.setAttribute('aria-label',HGpause?'Play the globe':'Pause the globe')}
   if(a==='lpnegpause'){const f=$('#lpneg');const p=!f.classList.contains('paused');f.classList.toggle('paused',p);t.setAttribute('aria-pressed',p);t.textContent=p?'Play':'Pause';t.setAttribute('aria-label',p?'Play the animation':'Pause the animation')}
   if(a==='tnew'&&TF)tNew(TF);
