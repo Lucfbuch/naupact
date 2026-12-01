@@ -1789,7 +1789,7 @@ function vTender(id){const t=tnd(id),m=me();if(!t||!m)return'<div class="empty">
 // Desks: each type of member gets its own workspace and menu
 const DESK={Owner:'Fleet desk',Charterer:'Cargo desk',Broker:'Client desk'},PIPE=['Posted','Tender','Terms','Fixed','Delivered'],SHARE=.4;
 const GROUPS={Charterer:[['Work',[['home','Today'],['agent','Assistant'],['cargoes','Cargoes'],['ships','Ships'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['contract','Contract terms'],['map','Map'],['savings','Savings'],['passport','Passport']]]],
-  Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','Ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport']]]]};
+  Owner:[['Work',[['home','Today'],['agent','Assistant'],['fleet','My ships'],['cargoes','Cargo market'],['tenders','Tenders'],['deals','Deals'],['messages','Messages']]],['Tools',[['map','Map'],['estimator','Estimator'],['autopilot','Autopilot'],['passport','Passport']]]]};
 const NAVS={Charterer:[['home','Home'],['cargoes','Cargoes'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['ships','Ships'],['contract','Contract terms'],['savings','Savings'],['map','Map'],['passport','Passport']],
   Owner:[['home','Home'],['fleet','Fleet'],['tenders','Invitations'],['cargoes','Cargoes'],['deals','Deals'],['messages','Messages'],['autopilot','Autopilot'],['estimator','Estimator'],['map','Map'],['passport','Passport']],
   Broker:[['home','Home'],['clients','Clients'],['tenders','Tenders'],['deals','Deals'],['messages','Messages'],['map','Map'],['passport','Passport']],
