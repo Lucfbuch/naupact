@@ -2895,7 +2895,7 @@ const LOGO=(s,c1,c2)=>`<svg width="${s*1.7}" height="${s}" viewBox="0 0 40 24" a
 const LPC={qty:30000,rate:27,n:12,pct:3};
 function lpChooser(){return`<section class="lpch${AUD?' done':''}" id="lpchoose" aria-labelledby="lpch-h"><div class="rp-wrap lpch-in">
 <h2 id="lpch-h">Which side are you on?</h2>
-<div class="lpch-pills nx-pills nx-link" role="group" aria-label="Choose your side"><button class="nx-pill nx-blue${AUD==='chrt'?' sel':''}" data-act="aud" data-r="chrt" aria-pressed="${AUD==='chrt'}">I own cargo</button><button class="nx-pill nx-red${AUD==='owner'?' sel':''}" data-act="aud" data-r="owner" aria-pressed="${AUD==='owner'}">I own a ship</button></div>
+<div class="lpch-pills nx-pills nx-link" role="group" aria-label="Choose your side"><button class="nx-pill nx-blue${AUD==='chrt'?' sel':''}" data-act="aud" data-r="chrt" aria-pressed="${AUD==='chrt'}">Cargo owner</button><button class="nx-pill nx-red${AUD==='owner'?' sel':''}" data-act="aud" data-r="owner" aria-pressed="${AUD==='owner'}">Shipowner</button></div>
 <p class="lpch-sub">${AUD?`Showing Naupact for ${AUD==='owner'?'shipowners':'cargo owners'}. You can switch at any time.`:'Pick one, and the rest of the page is written for you.'}</p>
 ${AUD?'<span class="lpch-down" aria-hidden="true">↓</span>':''}</div></section>`}
 function lpSetAud(r,scroll){AUD=r;JR=r;document.body.classList.remove('lplocked');try{sessionStorage.setItem('np-aud',r)}catch(e){}const ch=$('#lpchoose'),m=$('#rpmain');if(!ch||!m){render();return}
